@@ -314,7 +314,7 @@ function buildPrompt(c,p){
 function deriveSceneAudio(c){
  const source=[c.title,c.visual,c.shot,c.motion].filter(Boolean).join(' ').toLowerCase();
  const hasWater=/lubuk|sungai|perairan|air|mandi|pesisir|tepi\\s+air/.test(source);
- const hasPalace=/istana|balairung|kerajaan|pengawal|pelayan/.test(source);
+ const hasPalace=/interior istana|di dalam istana|ruang istana|balairung|aula kerajaan|ruang tahta|ruang singgasana/.test(source);
  const hasVegetation=/pepohonan|vegetasi|hutan|pepohonan|alam|tropis|jalur alam/.test(source);
  const hasWalk=/berjalan|melintas|perjalanan|meninggalkan|langkah|keberangkatan|berangkat/.test(source);
  const hasBath=/mandi|berendam|mencuci/.test(source);
