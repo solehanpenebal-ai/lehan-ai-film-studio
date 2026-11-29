@@ -60,16 +60,21 @@
   async function uploadBackup(){
     const bridge=window.LPPStudioDriveBridge;
     if(!bridge?.exportWorkspace)throw new Error('Data workspace belum siap untuk dicadangkan.');
-    const json=bridge.exportWorkspace();
+    const json=await bridge.exportWorkspace();
     const parsed=JSON.parse(json);
     if(!Array.isArray(parsed.projects)||!parsed.projects.length)throw new Error('Belum ada proyek untuk dicadangkan.');
     const existing=await findBackup();
-    const boundary='lpp_drive_backup_'+Date.now();
-    const metadata={name:BACKUP_NAME,mimeType:'application/json',appProperties:{application:'lehan-ai-film-studio',schemaVersion:'2'}};
-    const endpoint='https://www.googleapis.com/upload/drive/v3/files'+(existing?'/'+encodeURIComponent(existing.id):'')+'?'+new URLSearchParams({uploadType:'multipart',fields:'id,name,modifiedTime,size'});
-    const response=await driveRequest(endpoint,{method:existing?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body:multipartBody(metadata,json,boundary)});
-    const saved=await response.json();
-    status('Backup berhasil disimpan di Google Drive: '+saved.name+' · '+(saved.modifiedTime?new Date(saved.modifiedTime).toLocaleString('id-ID'):'waktu tersimpan tersedia')+'. Data lokal tetap dipertahankan.');
+    const metadata={name:BACKUP_NAME,mimeType:'application/json',appProperties:{application:'lehan-ai-film-studio',schemaVersion:'3'}};
+    const endpoint='https://www.googleapis.com/upload/drive/v3/files'+(existing?'/'+encodeURIComponent(existing.id):'')+'?'+new URLSearchParams({uploadType:'resumable',fields:'id,name,modifiedTime,size'});
+    const access=await getToken();
+    const session=await fetch(endpoint,{method:existing?'PATCH':'POST',headers:{Authorization:'Bearer '+access,'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':'application/json','X-Upload-Content-Length':String(new Blob([json]).size)},body:JSON.stringify(metadata)});
+    if(!session.ok){let detail='';try{detail=(await session.json()).error?.message||'';}catch{}throw new Error('Google Drive gagal memulai upload ('+session.status+'): '+(detail||session.statusText));}
+    const uploadUrl=session.headers.get('Location');
+    if(!uploadUrl)throw new Error('Google Drive tidak mengembalikan alamat sesi upload.');
+    const uploaded=await fetch(uploadUrl,{method:'PUT',headers:{Authorization:'Bearer '+access,'Content-Type':'application/json'},body:json});
+    if(!uploaded.ok){let detail='';try{detail=(await uploaded.json()).error?.message||'';}catch{}throw new Error('Upload backup gagal ('+uploaded.status+'): '+(detail||uploaded.statusText));}
+    const saved=await uploaded.json();
+    status('Backup berhasil disimpan di Google Drive: '+saved.name+' · '+(saved.modifiedTime?new Date(saved.modifiedTime).toLocaleString('id-ID'):'waktu tersimpan tersedia')+'. '+(parsed.referenceAssets?.length||0)+' gambar referensi ikut dicadangkan. Data lokal tetap dipertahankan.');
     return saved;
   }
   async function restoreBackup(){
@@ -77,8 +82,8 @@
     if(!file){status('Belum ditemukan file backup Lehan AI Film Studio pada Drive akun ini.',true);return;}
     const response=await driveRequest('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(file.id)+'?alt=media');
     const raw=await response.text();
-    const count=window.LPPStudioDriveBridge.restoreWorkspace(raw);
-    status('Pemulihan selesai: '+count+' proyek dari backup Drive telah digabungkan. Proyek lokal dengan ID yang sama diperbarui dari backup. Periksa Dashboard.');
+    const restored=await window.LPPStudioDriveBridge.restoreWorkspace(raw);
+    status('Pemulihan selesai: '+restored.projects+' proyek dan '+restored.referenceAssets+' gambar referensi dari backup Drive telah dipulihkan/digabungkan. Periksa Dashboard dan Master Reference Library.');
   }
   function bindUI(){
     const input=$('#driveClientId');
