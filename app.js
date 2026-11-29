@@ -581,9 +581,9 @@ $('#importFile').onchange=async e=>{
    (p.characters||[]).forEach(c=>{
     const addEmbedded=(value,label,category)=>{
      if(typeof value!=='string'||!/^data:image\/(png|jpeg|webp);base64,/i.test(value))return;
-     let assetId=embeddedByData.get(value);
+     const embeddedKey=p.id+'::'+value;let assetId=embeddedByData.get(embeddedKey);
      if(!assetId){
-      assetId='embedded-'+uid()+'-'+assets.length;embeddedByData.set(value,assetId);
+      assetId='embedded-'+uid()+'-'+assets.length;embeddedByData.set(embeddedKey,assetId);
       assets.push({id:assetId,projectId:p.id,title:(c.name||'Karakter')+' — '+label,category,episode:'all',clips:'',characters:c.name||'',status:'Menunggu verifikasi',note:'Dipulihkan dari referensi gambar yang tertanam dalam data karakter pada backup.',sourceType:'Foto referensi produksi',sourceName:'Backup Workspace',verifiedBy:'',createdAt:new Date().toISOString(),dataUrl:value});
      }
     };
