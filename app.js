@@ -281,6 +281,13 @@ function repairAllPutriTujuhCharacters(options={}){
      filled++;
     }
    }
+   // Correct the malformed envoy accessories field only when it still
+   // contains a character-description paragraph rather than accessories.
+   const isEnvoy=/utusan pangeran/i.test(name)||String(c.voice||'').toLowerCase()==='rasalgethi';
+   if(isEnvoy&&/^laki-laki melayu dewasa/i.test(String(c.accessories||'').trim())){
+    c.accessories='Tanjak hijau bermotif emas dan kain samping songket hijau sebagai kelengkapan busana Episode 2. Tepak sirih atau kotak hantaran kerajaan hanya dibawa ketika adegan penyerahan pinangan; jangan tampilkan sebagai properti permanen pada setiap klip.';
+    filled++;
+   }
    c.episodeCostumes=ep;
    if(!c.referenceFront&&c.referenceImage){c.referenceFront=c.referenceImage;filled++;}
    if(!c.referenceImage&&c.referenceFront){c.referenceImage=c.referenceFront;filled++;}
