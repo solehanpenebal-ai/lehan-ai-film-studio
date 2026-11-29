@@ -291,17 +291,18 @@ function promptQualityAudit(c,p){
  if(/\b(asphalt|aspal|trotoar|sidewalk|tiang listrik|kabel listrik|lampu jalan|pagar besi|beton|concrete|kendaraan|mobil|motor|marka jalan|jembatan modern|perahu motor)\b/i.test(textToCheck))issues.push({level:'danger',title:'Indikasi unsur lingkungan modern',detail:'Storyboard menyebut unsur yang berpotensi tidak sesuai latar Melayu masa lampau. Pastikan unsur tersebut memang disengaja; prompt menolak infrastruktur modern kecuali secara eksplisit menjadi bagian cerita.'});
  if(/sungai|lubuk|perairan/i.test(textToCheck)&&!/tepi|tepian|vegetasi|pepohonan|hutan|jalur tanah|tanah alami|aliran|air/i.test(textToCheck))issues.push({level:'warning',title:'Detail lingkungan perairan belum cukup',detail:'Tambahkan ciri visual yang benar-benar ditetapkan untuk lokasi: bentuk tepian, vegetasi, jalur akses atau karakter aliran. Jangan mengarang detail geografis spesifik.'});
  const prince=selected.find(x=>String(x.name||'').toLowerCase().includes('pangeran empang kuala')||String(x.voice||'').toLowerCase()==='alnilam');
- const princeText=prince?[prince.costume,prince.hair,prince.accessories,prince.visual,prince.rules].filter(Boolean).join(' ').toLowerCase():'';
+ const episode=Number(c.episodeNumber)||1;
  if(prince){
-  const ep=Number(c.episodeNumber)||1,approvedCostume=episodeCostumeFor(prince,ep);
-  if(!approvedCostume)issues.push({level:'warning',title:'Kostum episode belum ditetapkan',detail:'Tetapkan kostum Pangeran untuk episode ini berdasarkan Master Storyline dan referensi kostum yang disetujui. Warna tidak boleh diasumsikan otomatis.'});
-  if(/dilarang\s+(?:menggunakan|memakai)[^.!?]{0,180}(?:busana|pakaian|kostum)[^.!?]*(?:marun|merah tua|hijau|green|burgundy)/i.test(String(c.visual||'')))issues.push({level:'danger',title:'Kalimat larangan kostum lama masih ada di storyboard',detail:'Prompt hasil salinan membersihkan frasa larangan yang kontradiktif. Tinjau storyboard sumber secara manual agar catatan produksi juga rapi.'});
-  const epText=String(prince.episodeCostumes?.[String(ep)]||'').toLowerCase(),baseText=String(prince.costume||'').toLowerCase();
-  const colorWords=t=>[...t.matchAll(/marun|merah|hijau|biru|ungu|kuning|cokelat|emas|pink|merah muda|lavender/g)].map(m=>m[0]);
+  if(!episodeCostumeFor(prince,episode))issues.push({level:'warning',title:'Kostum episode belum ditetapkan',detail:'Tetapkan kostum Pangeran berdasarkan Master Storyline dan referensi yang disetujui. Warna tidak boleh diasumsikan otomatis.'});
+  if(/dilarang\s+(?:menggunakan|memakai)[^.!?]{0,180}(?:busana|pakaian|kostum)[^.!?]*(?:marun|merah tua|hijau|green|burgundy)/i.test(String(c.visual||'')))issues.push({level:'danger',title:'Kalimat larangan kostum lama masih ada di storyboard',detail:'Prompt hasil salinan membersihkan frasa larangan yang kontradiktif. Tinjau storyboard sumber manual agar catatan produksi juga rapi.'});
+ }
+ const colorWords=t=>[...String(t||'').toLowerCase().matchAll(/marun|merah|hijau|biru|ungu|kuning|cokelat|emas|pink|merah muda|lavender/g)].map(m=>m[0]);
+ selected.filter(x=>!isNarrator(x)).forEach(character=>{
+  const epText=String(character.episodeCostumes?.[String(episode)]||'').trim(),baseText=String(character.costume||'').trim();
   const baseColors=colorWords(baseText),episodeColors=colorWords(epText);
   const hasDistinctCostume=!!epText&&episodeColors.some(color=>!baseColors.includes(color));
-  if(hasDistinctCostume&&!episodeCostumeReferenceFor(prince,ep))issues.push({level:'warning',title:'Referensi kostum khusus Episode '+ep+' belum tersimpan',detail:'Deskripsi episode tampak berbeda dari busana dasar Master Character. Jika perubahan ini memang disetujui, unggah gambar kostum episode. Jika tidak, samakan deskripsi episode dengan referensi dasar.'});
- }
+  if(hasDistinctCostume&&!episodeCostumeReferenceFor(character,episode))issues.push({level:'warning',title:'Referensi kostum khusus '+character.name+' · Episode '+episode+' belum tersimpan',detail:'Deskripsi episode berbeda warna dari busana dasar Master Character. Jika perubahan ini disetujui, unggah gambar kostum episode; jika tidak, samakan deskripsi dengan referensi dasar.'});
+ });
  if(has(/\b(siang|pagi|fajar|matahari|daylight|sunlit)\b/)&&has(/\b(malam|tengah malam|nighttime|moonlit|gelap gulita)\b/))issues.push({level:'warning',title:'Kemungkinan konflik waktu',detail:'Arahan memuat petunjuk siang/pagi sekaligus malam. Pastikan ini memang transisi yang disengaja.'});
  if(has(/\b(dalam ruangan|interior|di dalam|indoor)\b/)&&has(/\b(luar ruangan|eksterior|di luar|outdoor)\b/))issues.push({level:'warning',title:'Kemungkinan konflik lokasi',detail:'Arahan memuat interior sekaligus eksterior. Perjelas apakah adegan berpindah lokasi atau hanya satu ruang.'});
  const rows=issues.length?issues.map(x=>'<div class="audit-row"><span class="audit-level '+x.level+'">'+(x.level==='danger'?'PRIORITAS':'PERIKSA')+'</span><div><b>'+esc(x.title)+'</b><p>'+esc(x.detail)+'</p></div></div>').join(''):'<div class="empty"><strong>Tidak ditemukan konflik dasar.</strong> Tetap tinjau prompt dan hasil render secara manual.</div>';
