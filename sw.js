@@ -1,4 +1,4 @@
-const CACHE='lpp-film-studio-v65';
+const CACHE='lpp-film-studio-v66';
 const FILES=['./','./index.html','./styles.css','./reference-library.js','./app.js','./google-drive.js','./backup-guard.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
