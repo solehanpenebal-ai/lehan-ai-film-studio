@@ -273,7 +273,7 @@ function repairAllPutriTujuhCharacters(options={}){
    // contains a character-description paragraph rather than accessories.
    const isEnvoyProfile=/utusan pangeran/i.test(name)||String(c.voice||'').toLowerCase()==='rasalgethi';
    if(isEnvoyProfile&&/^laki-laki melayu dewasa/i.test(String(c.accessories||'').trim())){
-    c.accessories='Tanjak hijau bermotif emas dan kain samping songket hijau sebagai kelengkapan busana Episode 2. Tepak sirih atau kotak hantaran kerajaan hanya dibawa ketika adegan penyerahan pinangan; jangan tampilkan sebagai properti permanen pada setiap klip.';
+    c.accessories='Destar songket merah marun bermotif emas dan kain samping songket sebagaimana potret resmi Utusan Pangeran pada Master Character Sheet Revisi 02. Tepak sirih atau kotak hantaran kerajaan hanya dibawa ketika adegan penyerahan pinangan; jangan tampilkan sebagai properti permanen pada setiap klip.';
     filled++;
    }
    if(isEnvoyProfile&&/(hijau tua|busana hijau|tanjak hijau)/i.test(String(c.rules||''))){
