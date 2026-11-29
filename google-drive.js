@@ -98,5 +98,4 @@
   }
   const observer=new MutationObserver(bindUI);
   window.addEventListener('DOMContentLoaded',()=>{const app=$('#app');if(app)observer.observe(app,{childList:true,subtree:true});bindUI();});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){token='';tokenExpiry=0;}});
 })();
