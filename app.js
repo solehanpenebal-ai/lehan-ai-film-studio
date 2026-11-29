@@ -429,18 +429,22 @@ $('#importFile').onchange=async e=>{
  }catch(err){toast(err.message||'File JSON tidak valid.');}
  finally{e.target.value='';}
 };
-/* Google Drive backup bridge: preserve local state; restore merges by project ID. */
+/* Google Drive backup bridge: include IndexedDB reference images and preserve local state. */
 window.LPPStudioDriveBridge={
- exportWorkspace(){return JSON.stringify({schemaVersion:2,exportedAt:new Date().toISOString(),activeProjectId:state.activeProjectId,projects:state.projects},null,2)},
- restoreWorkspace(raw){
+ async exportWorkspace(){
+  const referenceAssets=window.LPPReferenceLibrary?.exportAll?await window.LPPReferenceLibrary.exportAll():[];
+  return JSON.stringify({schemaVersion:3,exportedAt:new Date().toISOString(),activeProjectId:state.activeProjectId,projects:state.projects,referenceAssets},null,2);
+ },
+ async restoreWorkspace(raw){
   const data=JSON.parse(raw),incoming=Array.isArray(data?.projects)?data.projects:[data];
   const valid=p=>p&&typeof p==='object'&&!Array.isArray(p)&&typeof p.name==='string'&&p.name.trim()&&Array.isArray(p.characters)&&Array.isArray(p.clips)&&p.characters.every(c=>c&&typeof c==='object'&&!Array.isArray(c))&&p.clips.every(c=>c&&typeof c==='object'&&!Array.isArray(c));
   if(!incoming.length||!incoming.every(valid))throw new Error('File backup tidak memiliki struktur proyek Lehan AI Film Studio yang valid.');
   const candidate=structuredClone(state);
   incoming.forEach(source=>{const copy=structuredClone(source),index=candidate.projects.findIndex(p=>p.id&&p.id===copy.id);if(index>=0)candidate.projects[index]=copy;else candidate.projects.push(copy)});
   if(data.activeProjectId&&candidate.projects.some(p=>p.id===data.activeProjectId))candidate.activeProjectId=data.activeProjectId;
-  if(!save(candidate))throw new Error('Pemulihan dibatalkan: ruang penyimpanan lokal tidak cukup. Data aktif tidak diganti.');
-  state=candidate;setView('dashboard');return incoming.length;
+  if(Array.isArray(data.referenceAssets)&&window.LPPReferenceLibrary?.importAll)await window.LPPReferenceLibrary.importAll(data.referenceAssets);
+  if(!save(candidate))throw new Error('Pemulihan dibatalkan: ruang penyimpanan lokal tidak cukup. Data proyek aktif tidak diganti; aset referensi yang baru diunduh mungkin perlu ditinjau.');
+  state=candidate;setView('dashboard');return {projects:incoming.length,referenceAssets:Array.isArray(data.referenceAssets)?data.referenceAssets.length:0};
  }
 };
 function downloadDataUrl(name,dataUrl){const a=document.createElement('a');a.href=dataUrl;a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Referensi gambar disiapkan untuk diunduh.')}
