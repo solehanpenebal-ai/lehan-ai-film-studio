@@ -259,18 +259,16 @@ function repairAllPutriTujuhCharacters(options={}){
    // only those malformed fields; preserve all face and image references.
    const isJin=/jin hulu sungai umai/i.test(name)||String(c.voice||'').toLowerCase()==='algenib';
    if(isJin){
-    const ep2Text=String(ep['2']||'');
-    if(/sosok laki-laki gaib|berwujud pria melayu|penjaga gaib lubuk|jubah kerajaan gaib|mahkota emas/i.test(ep2Text)){
-     ep['2']='Pertahankan busana pertapa Melayu sesuai papan referensi resmi: tengkuluk/serban, kain serong/selendang bahu, ikat pinggang lilit kain tradisional, dan kain songket motif Melayu Riau. Palet cokelat tanah, hijau lumut, dan abu-abu alami.';
-     filled++;
-    }
-    if(/mahkota kerajaan|jubah hijau|permata hijau|ornamen kerajaan/i.test(String(c.accessories||''))){
-     c.accessories='Tongkat kayu sebagai simbol kewibawaan, bungkusan perlengkapan pertapa, tasbih kayu, ikat pinggang lilit kain tradisional, tengkuluk/serban ikat kepala pertapa, kain serong/selendang bahu, dan kain songket motif Melayu Riau. Jangan menambah atau menghilangkan properti tanpa dasar referensi resmi.';
-     filled++;
-    }
-    if(/mahkota|jubah kerajaan|busana hijau|jubah hijau/i.test(String(c.costume||''))){c.costume=characterRecoveryProfile(c).costume;filled++;}
+    if(/penjaga gaib lubuk sarang umai/i.test(String(c.identity||''))){c.identity=characterRecoveryProfile(c).identity;filled++;}
+    if(/wajah laki-laki tua sesuai potret/i.test(String(c.face||''))){c.face=characterRecoveryProfile(c).face;filled++;}
+    if(/rambut panjang berwarna abu-abu dan janggut panjang abu-abu/i.test(String(c.hair||''))){c.hair=characterRecoveryProfile(c).hair;filled++;}
+    if(/postur laki-laki tua yang tegap/i.test(String(c.body||''))){c.body=characterRecoveryProfile(c).body;filled++;}
+    const canonicalJinCostume=characterRecoveryProfile(c).costume;
+    ['1','2'].forEach(k=>{const epText=String(ep[k]||'');if(/sosok laki-laki gaib|berwujud pria melayu|penjaga gaib lubuk|jubah kerajaan gaib|mahkota emas|jubah hijau|busana hijau/i.test(epText)){ep[k]=canonicalJinCostume+' Palet cokelat tanah sebagai warna utama, hijau lumut sebagai pelengkap, dan abu-abu alami sebagai aksen. Pertahankan busana sesuai papan referensi resmi Jin Hulu Sungai Umai.';filled++;}});
+    if(/mahkota kerajaan|jubah hijau|permata hijau|ornamen kerajaan|mahkota atau penutup kepala keemasan/i.test(String(c.accessories||''))){c.accessories=characterRecoveryProfile(c).accessories;filled++;}
+    if(/mahkota|jubah kerajaan|jubah hijau|busana hijau/i.test(String(c.costume||''))){c.costume=canonicalJinCostume;filled++;}
     if(/mahkota|jubah kerajaan|jubah hijau|busana hijau/i.test(String(c.rules||''))){c.rules=characterRecoveryProfile(c).rules;filled++;}
-    if(/mahkota|jubah kerajaan|jubah hijau|busana hijau/i.test(String(c.visual||''))){c.visual='Pertapa gaib Melayu dari Hulu Sungai Umai, usia visual sekitar 60–70 tahun, rambut panjang beruban, janggut panjang, sorot mata tajam. Mengenakan tengkuluk/serban pertapa, kain serong/selendang bahu, ikat pinggang lilit kain tradisional, dan kain songket motif Melayu Riau. Membawa tongkat kayu, bungkusan perlengkapan pertapa, dan tasbih kayu. Palet cokelat tanah, hijau lumut, abu-abu alami. Ikuti papan referensi resmi.';filled++;}
+    if(/mahkota|jubah kerajaan|jubah hijau|busana hijau/i.test(String(c.visual||''))){c.visual='Pertapa gaib Melayu dari Hulu Sungai Umai, usia visual sekitar 60–70 tahun, rambut panjang beruban putih keabu-abuan, janggut panjang, dan sorot mata tajam. Mengenakan tengkuluk/serban pertapa, kain serong/selendang bahu, ikat pinggang lilit kain tradisional, dan kain songket motif Melayu Riau. Membawa tongkat kayu, bungkusan perlengkapan pertapa, dan tasbih kayu. Palet cokelat tanah, hijau lumut, abu-abu alami. Ikuti papan referensi resmi.';filled++;}
    }
    // Correct the malformed envoy accessories field only when it still
    // contains a character-description paragraph rather than accessories.
