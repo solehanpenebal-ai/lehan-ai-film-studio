@@ -571,30 +571,53 @@ $('#importFile').onchange=async e=>{
   const validProject=p=>p&&typeof p==='object'&&!Array.isArray(p)&&typeof p.name==='string'&&p.name.trim()&&Array.isArray(p.characters)&&Array.isArray(p.clips)&&p.characters.every(c=>c&&typeof c==='object'&&!Array.isArray(c))&&p.clips.every(c=>c&&typeof c==='object'&&!Array.isArray(c));
   if(!sourceProjects.every(validProject))throw new Error('Struktur JSON tidak valid. Setiap proyek harus memiliki nama, daftar karakter, dan daftar klip yang benar.');
   const candidate=structuredClone(state),projectIdMap=new Map(),restored=[];
+  const assets=Array.isArray(data.referenceAssets)?data.referenceAssets.slice():[];
+  const embeddedByData=new Map();
+  const imageFields=['referenceImage','referenceFront','referenceSide','referenceFullBody'];
   sourceProjects.forEach(source=>{
    const p=structuredClone(source),oldProjectId=p.id;
    p.id=oldProjectId||uid();
    if(oldProjectId)projectIdMap.set(oldProjectId,p.id);
+   (p.characters||[]).forEach(c=>{
+    const addEmbedded=(value,label,category)=>{
+     if(typeof value!=='string'||!/^data:image\/(png|jpeg|webp);base64,/i.test(value))return;
+     let assetId=embeddedByData.get(value);
+     if(!assetId){
+      assetId='embedded-'+uid()+'-'+assets.length;embeddedByData.set(value,assetId);
+      assets.push({id:assetId,projectId:p.id,title:(c.name||'Karakter')+' — '+label,category,episode:'all',clips:'',characters:c.name||'',status:'Menunggu verifikasi',note:'Dipulihkan dari referensi gambar yang tertanam dalam data karakter pada backup.',sourceType:'Foto referensi produksi',sourceName:'Backup Workspace',verifiedBy:'',createdAt:new Date().toISOString(),dataUrl:value});
+     }
+    };
+    imageFields.forEach(field=>{addEmbedded(c[field],field==='referenceSide'?'referensi samping':field==='referenceFullBody'?'referensi seluruh tubuh':'referensi depan','Karakter');if(typeof c[field]==='string'&&/^data:image\//i.test(c[field]))c[field]='';});
+    if(c.episodeCostumeReferences&&typeof c.episodeCostumeReferences==='object'){
+     Object.keys(c.episodeCostumeReferences).forEach(k=>{const value=c.episodeCostumeReferences[k];addEmbedded(value,'referensi kostum Episode '+k,'Kostum dan tekstil');if(typeof value==='string'&&/^data:image\//i.test(value))c.episodeCostumeReferences[k]='';});
+    }
+   });
+   const stripInlineImages=value=>{
+    if(Array.isArray(value))return value.map(stripInlineImages);
+    if(value&&typeof value==='object'){Object.keys(value).forEach(k=>{value[k]=stripInlineImages(value[k]);});return value;}
+    return typeof value==='string'&&/^data:image\/(png|jpeg|webp);base64,/i.test(value)?'':value;
+   };
+   stripInlineImages(p);
    const existingIndex=candidate.projects.findIndex(x=>x.id===p.id);
-   if(existingIndex>=0)candidate.projects[existingIndex]=p;
-   else candidate.projects.push(p);
+   if(existingIndex>=0)candidate.projects[existingIndex]=p;else candidate.projects.push(p);
    restored.push(p);
   });
   const requestedActive=data.activeProjectId?projectIdMap.get(data.activeProjectId)||data.activeProjectId:'';
   if(requestedActive&&candidate.projects.some(p=>p.id===requestedActive))candidate.activeProjectId=requestedActive;
   else if(restored.length)candidate.activeProjectId=restored[restored.length-1].id;
-  if(!save(candidate))throw new Error('Pemulihan dibatalkan karena penyimpanan perangkat tidak cukup. Data proyek lama tetap dipertahankan; jangan hapus data browser.');
-  state=candidate;
+  const mappedAssets=assets.map(asset=>({...asset,projectId:projectIdMap.get(asset.projectId)||asset.projectId}));
   let restoredAssets=0;
-  if(Array.isArray(data.referenceAssets)&&data.referenceAssets.length&&window.LPPReferenceLibrary?.importAll){
-   const mappedAssets=data.referenceAssets.map(asset=>({...asset,projectId:projectIdMap.get(asset.projectId)||asset.projectId}));
-   restoredAssets=await window.LPPReferenceLibrary.importAll(mappedAssets);
-  }
+  if(mappedAssets.length&&window.LPPReferenceLibrary?.importAll)restoredAssets=await window.LPPReferenceLibrary.importAll(mappedAssets);
+  else if(mappedAssets.length)throw new Error('Pustaka referensi belum siap. Muat ulang aplikasi dan coba lagi; proyek lama tidak diubah.');
+  if(!save(candidate))throw new Error('Pemulihan dibatalkan karena penyimpanan data proyek tidak cukup. Data proyek lama tetap dipertahankan; gambar referensi yang diimpor tersimpan terpisah dan aman di pustaka browser.');
+  state=candidate;
   setView('dashboard');
   const imageCount=restored.reduce((n,p)=>n+p.characters.filter(c=>typeof(c.referenceFront||c.referenceImage)==='string'&&!!(c.referenceFront||c.referenceImage)).length,0);
-  toast('Pemulihan berhasil: '+restored.length+' proyek diperbarui/ditambahkan tanpa membuat salinan; '+imageCount+' referensi karakter dan '+restoredAssets+' aset pustaka dipulihkan.');
+  toast('Pemulihan berhasil: '+restored.length+' proyek diperbarui/ditambahkan tanpa duplikasi; '+restoredAssets+' gambar tersimpan di pustaka referensi.');
+  syncApprovedCharacterReferences().catch(err=>console.warn('Sinkronisasi referensi karakter ditunda:',err));
  }catch(err){toast(err.message||'File JSON tidak valid.');}
  finally{e.target.value='';}
+
 };
 /* Google Drive backup bridge: include IndexedDB reference images and preserve local state. */
 window.LPPStudioDriveBridge={
