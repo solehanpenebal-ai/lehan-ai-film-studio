@@ -266,6 +266,21 @@ function repairAllPutriTujuhCharacters(options={}){
     fill(ep,'1',base+' Pertahankan desain sesuai referensi resmi Episode 1.');
     fill(ep,'2',base+' Pertahankan desain yang sama dengan referensi resmi; jangan membuat variasi kostum tanpa ketetapan storyline.');
    }
+   // Targeted correction: the inspected Jin Episode 2 costume field contained
+   // identity prose, and the accessories field repeated that prose. Correct
+   // only those malformed fields; preserve all face and image references.
+   const isJin=/jin hulu sungai umai/i.test(name)||String(c.voice||'').toLowerCase()==='algenib';
+   if(isJin){
+    const ep2Text=String(ep['2']||'');
+    if(/sosok laki-laki gaib|berwujud pria melayu|penjaga gaib lubuk/i.test(ep2Text)){
+     ep['2']='Jubah kerajaan gaib Melayu berwarna hijau tua dengan sulaman dan ornamen emas, ikat pinggang kerajaan berhias emas serta batu permata hijau. Pertahankan bentuk, warna, dan detail busana sesuai referensi resmi Jin Hulu Sungai Umai pada Master Character Sheet Revisi 02.';
+     filled++;
+    }
+    if(/sosok laki-laki gaib|berwujud pria melayu|berusia lanjut dengan wajah/i.test(String(c.accessories||''))){
+     c.accessories='Mahkota kerajaan berwarna emas dengan permata hijau, ikat pinggang kerajaan berhias emas dan batu permata hijau, serta ornamen yang tampak pada referensi resmi Jin Hulu Sungai Umai. Jangan menambah atau menghilangkan aksesori tanpa dasar referensi.';
+     filled++;
+    }
+   }
    c.episodeCostumes=ep;
    if(!c.referenceFront&&c.referenceImage){c.referenceFront=c.referenceImage;filled++;}
    if(!c.referenceImage&&c.referenceFront){c.referenceImage=c.referenceFront;filled++;}
