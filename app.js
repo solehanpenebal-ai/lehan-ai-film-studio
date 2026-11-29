@@ -288,6 +288,10 @@ function repairAllPutriTujuhCharacters(options={}){
     c.accessories='Tanjak hijau bermotif emas dan kain samping songket hijau sebagai kelengkapan busana Episode 2. Tepak sirih atau kotak hantaran kerajaan hanya dibawa ketika adegan penyerahan pinangan; jangan tampilkan sebagai properti permanen pada setiap klip.';
     filled++;
    }
+   if(isEnvoyProfile&&/destar marun|busana marun bersulam emas|kain kuning/i.test(String(c.rules||''))){
+    c.rules='KUNCI IDENTITAS: wajah, bentuk wajah, rambut, kumis, janggut, postur, dan usia tampak harus selalu mengikuti referensi resmi Utusan Pangeran pada Master Character Sheet Revisi 02. Kostum Episode 2 wajib mengikuti busana Melayu hijau tua bersulam emas sederhana, kain samping songket hijau, dan tanjak hijau bermotif emas. Untuk Episode 1, pertahankan persis kostum yang telah disetujui pada arsip produksi Episode 1; jangan menebak atau mencampur kostum antar episode. Tepak sirih/kotak hantaran hanya menjadi properti pada adegan penyerahan pinangan, bukan aksesori permanen. Jangan mengubah wajah atau menambahkan aksesori tanpa referensi.';
+    filled++;
+   }
    c.episodeCostumes=ep;
    if(!c.referenceFront&&c.referenceImage){c.referenceFront=c.referenceImage;filled++;}
    if(!c.referenceImage&&c.referenceFront){c.referenceImage=c.referenceFront;filled++;}
