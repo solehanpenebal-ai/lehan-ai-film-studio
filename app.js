@@ -190,7 +190,7 @@ function officialCharacterReferenceAudit(p){
 function normalizeStructuredCharacterProfiles(p){
  const chars=p?.characters||[];let changed=0;
  const voiceByName={'ratu cik sima':'Gacrux','pangeran empang kuala':'Alnilam','utusan pangeran':'Rasalgethi','jin hulu sungai umai':'Algenib','putri pertama':'Kore','putri kedua':'Sulafat','putri ketiga':'Erinome','putri keempat':'Aoede','putri kelima':'Laomedeia','putri keenam':'Leda','narator':'Charon'};
- const same=(a,b)=>String(a??'').trim()===String(b??'').trim();
+ const same=(a,b)=>a&&b&&typeof a==='object'&&typeof b==='object'?JSON.stringify(a)===JSON.stringify(b):String(a??'').trim()===String(b??'').trim();
  const malformed=v=>{const t=String(v||'').trim();return !t||(/^(perempuan melayu muda|putri sulung|putri bungsu|laki-laki melayu dewasa|identitas:)/i.test(t)&&t.length>240)||/^(?:wajah|rambut|postur|busana|kostum):/i.test(t)&&t.length>350;};
  chars.forEach(c=>{
   const name=String(c.name||'').trim(),key=name.toLowerCase().replace(/\\s+/g,' ');
