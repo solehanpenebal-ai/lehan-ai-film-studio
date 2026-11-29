@@ -20,7 +20,7 @@ function repairUtusanPangeranLocalData(data){let changed=0;const canonical='Busa
 
 const princeLocalRepair={changed:false,details:[]};
 function load(){let data;try{data=JSON.parse(localStorage.getItem(KEY))||structuredClone(starter);}catch{return structuredClone(starter);}try{data.projects=(data.projects||[]).map(p=>({...p,workspaceType:p.workspaceType||(/putri tujuh/i.test(p.name||'')?'lpp':'creator'),generationMode:p.generationMode||'hybrid',masterBible:{setting:'',visualStyle:'',languageRules:'',continuity:'',...(p.masterBible||{})},characters:p.characters||[],clips:(p.clips||[]).map(c=>({...c,characterIds:c.characterIds||[],voiceCharacterIds:c.voiceCharacterIds||[]}))}));const princeRepair=repairPrinceEmpangKualaLocalData(data),envoyRepair=repairUtusanPangeranLocalData(data),jinRepair=repairJinHuluSungaiUmaiLocalData(data),workflowRepair=repairPutriTujuhWorkflowBibleLocalData(data);if(princeRepair.changed||envoyRepair.changed||jinRepair.changed||workflowRepair.changed){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(err){console.warn('Character metadata migration could not be persisted; original project remains loaded in memory.',err);}}return data;}catch(err){console.warn('Project normalization skipped; preserving parsed project data.',err);return data;}}
-function compactWorkspaceForStorage(source){const data=structuredClone(source);(data.projects||[]).forEach(p=>(p.characters||[]).forEach(c=>{if(typeof c.referenceFront==='string'&&c.referenceFront&&c.referenceImage===c.referenceFront)delete c.referenceImage;}));return data;}
+function compactWorkspaceForStorage(source){const data=structuredClone(source);(data.projects||[]).forEach(p=>(p.characters||[]).forEach(c=>{['referenceImage','referenceFront','referenceSide','referenceFullBody'].forEach(k=>{if(typeof c[k]==='string'&&/^(?:data:image\\/(?:png|jpeg|webp);base64,|blob:)/i.test(c[k]))c[k]='';});if(c.episodeCostumeReferences&&typeof c.episodeCostumeReferences==='object')Object.keys(c.episodeCostumeReferences).forEach(k=>{const v=c.episodeCostumeReferences[k];if(typeof v==='string'&&/^(?:data:image\\/(?:png|jpeg|webp);base64,|blob:)/i.test(v))c.episodeCostumeReferences[k]='';});}));return data;}
 function save(nextState=state){try{const compact=compactWorkspaceForStorage(nextState);localStorage.setItem(KEY,JSON.stringify(compact));return true}catch(err){console.warn('Workspace save failed:',err);toast('Penyimpanan perangkat penuh atau tidak tersedia. Data aktif tidak diganti. Unduh backup dan kurangi ukuran gambar referensi bila perlu.');return false}}
 function project(){const p=state.projects.find(p=>p.id===state.activeProjectId)||state.projects[0];if(p)normalizeBible(p);return p}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -650,6 +650,21 @@ document.addEventListener('click',function(event){
  }
 },true);
 
+async function migrateInlineCharacterImagesToLibrary(){
+ const lib=window.LPPReferenceLibrary;if(!lib?.importAll)return {migrated:0};
+ const assets=[],seen=new Map(),clear=[];
+ for(const p of (state.projects||[]))for(const c of (p.characters||[])){
+  const fields=[['referenceFront','Referensi depan','Karakter'],['referenceImage','Referensi depan','Karakter'],['referenceSide','Referensi samping','Karakter'],['referenceFullBody','Referensi seluruh tubuh','Karakter']];
+  for(const [field,label,category] of fields){const value=c[field];if(typeof value==='string'&&/^data:image\\/(png|jpeg|webp);base64,/i.test(value)){const key=p.id+'::'+c.id+'::'+value;if(!seen.has(key)){const id='migrated-'+p.id+'-'+c.id+'-'+field;seen.set(key,id);assets.push({id,projectId:p.id,title:c.name+' — '+label,category,episode:'all',clips:'',characters:c.name,status:'Menunggu verifikasi',note:'Dipindahkan otomatis dari data karakter lokal ke pustaka IndexedDB untuk mengurangi pemakaian localStorage; gambar asli dipertahankan.',sourceType:'Foto referensi produksi',sourceName:'Migrasi penyimpanan lokal',verifiedBy:'',createdAt:new Date().toISOString(),dataUrl:value});}clear.push([c,field]);}}
+  const refs=c.episodeCostumeReferences||{};for(const k of ['1','2']){const value=refs[k];if(typeof value==='string'&&/^data:image\\/(png|jpeg|webp);base64,/i.test(value)){const id='migrated-'+p.id+'-'+c.id+'-costume-'+k;assets.push({id,projectId:p.id,title:c.name+' — Referensi kostum Episode '+k,category:'Kostum dan tekstil',episode:k,clips:'',characters:c.name,status:'Menunggu verifikasi',note:'Dipindahkan otomatis dari data karakter lokal ke pustaka IndexedDB; gambar asli dipertahankan.',sourceType:'Foto referensi produksi',sourceName:'Migrasi penyimpanan lokal',verifiedBy:'',createdAt:new Date().toISOString(),dataUrl:value});clear.push([refs,k]);}}
+ }
+ if(assets.length)await lib.importAll(assets);
+ const previous=structuredClone(state);
+ clear.forEach(([obj,key])=>{obj[key]='';});
+ (state.projects||[]).forEach(p=>(p.characters||[]).forEach(c=>{['referenceFront','referenceImage','referenceSide','referenceFullBody'].forEach(k=>{if(typeof c[k]==='string'&&/^blob:/i.test(c[k]))c[k]='';});}));
+ if(!save()){state=previous;throw new Error('Migrasi gambar berhasil disiapkan, tetapi data proyek belum dapat disimpan.');}
+ return {migrated:assets.length};
+}
 async function syncApprovedCharacterReferences(){
  const p=project();if(!p||!window.LPPReferenceLibrary?.findApprovedCharacterReference)return;
  let linked=0,replaced=0,missing=[];
@@ -663,8 +678,7 @@ async function syncApprovedCharacterReferences(){
  if(missing.length)console.warn('Approved character references not found:',missing);
 }
 render();
-// Blank-only Master Character migration runs locally; it never replaces populated text or images.
-if(project()&&/putri tujuh/i.test(project().name||'')){repairAllPutriTujuhCharacters({silent:true});render();}
-syncApprovedCharacterReferences().catch(err=>console.warn('Approved reference sync skipped:',err));
+// Move large inline character images into IndexedDB before repairing text or saving workspace data.
+(async()=>{try{const result=await migrateInlineCharacterImagesToLibrary();if(result.migrated)console.info('Character images moved to IndexedDB:',result.migrated);if(project()&&/putri tujuh/i.test(project().name||'')){repairAllPutriTujuhCharacters({silent:true});render();}await syncApprovedCharacterReferences();}catch(err){console.error('Character image migration failed:',err);toast(err.message||'Migrasi gambar karakter gagal. Backup tetap disarankan.');}})();
 if(princeLocalRepair.changed)toast('Koreksi kontinuitas Pangeran Empang Kuala tersimpan di proyek lokal.');
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
