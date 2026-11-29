@@ -13,9 +13,9 @@ let state=load();let editingProject=null,editingCharacter=null,editingClip=null,
 /* Safe, one-time-style local migration: align Prince Empang Kuala metadata and
    only conflicting visual descriptions. Storyline, faces, references and other
    characters are intentionally untouched. */
-function repairPrinceEmpangKualaLocalData(){return {changed:false,details:['Automatic project mutation disabled. Character and storyboard source data are preserved.']};}
+function repairPrinceEmpangKualaLocalData(data){const report={changed:0,details:[]},canonical='Busana kerajaan Melayu merah marun tua dengan sulaman emas, sesuai Master Character Sheet Revisi 02. Ikat kepala songket merah marun bermotif emas dengan permata biru di bagian depan; detail aksesori mengikuti referensi resmi.';const wrong=v=>/(hijau|kehijauan|green|greenish|teal|biru|blue)/i.test(String(v||''))&&!/(marun|burgundy|merah tua)/i.test(String(v||''));(data?.projects||[]).forEach(p=>(p.characters||[]).forEach(c=>{if(!isPrinceEmpang(c))return;if(wrong(c.costume)||!String(c.costume||'').trim()){c.costume=canonical;report.changed++;}const ep={...(c.episodeCostumes||{})};let epChanged=false;['1','2'].forEach(k=>{if(!String(ep[k]||'').trim()||wrong(ep[k])){ep[k]=canonical;epChanged=true;}});if(epChanged){c.episodeCostumes=ep;report.changed++;}const v=String(c.visual||'');if(/(?:busana|pakaian|kostum|jubah)[^.;]{0,100}(?:hijau|kehijauan|green|teal|biru|blue)/i.test(v)&&!/(?:busana|pakaian|kostum|jubah)[^.;]{0,100}(?:marun|burgundy|merah tua)/i.test(v)){c.visual=v.replace(/((?:busana|pakaian|kostum|jubah)[^.;]{0,100}?)(?:hijau tua|hijau|kehijauan|greenish|green|teal|biru tua|biru|blue)([^.;]*)/gi,'$1merah marun tua bersulam emas$2');report.changed++;}if(c.princeMaroonReferenceApproved!==true)c.princeMaroonReferenceApproved=false;}));return report;}
 const princeLocalRepair={changed:false,details:[]};
-function load(){try{const data=JSON.parse(localStorage.getItem(KEY))||structuredClone(starter);data.projects=(data.projects||[]).map(p=>({...p,workspaceType:p.workspaceType||(/putri tujuh/i.test(p.name||'')?'lpp':'creator'),generationMode:p.generationMode||'hybrid',masterBible:{setting:'',visualStyle:'',languageRules:'',continuity:'',...(p.masterBible||{})},characters:p.characters||[],clips:(p.clips||[]).map(c=>({...c,characterIds:c.characterIds||[],voiceCharacterIds:c.voiceCharacterIds||[]}))}));return data}catch{return structuredClone(starter)}}
+function load(){try{const data=JSON.parse(localStorage.getItem(KEY))||structuredClone(starter);data.projects=(data.projects||[]).map(p=>({...p,workspaceType:p.workspaceType||(/putri tujuh/i.test(p.name||'')?'lpp':'creator'),generationMode:p.generationMode||'hybrid',masterBible:{setting:'',visualStyle:'',languageRules:'',continuity:'',...(p.masterBible||{})},characters:p.characters||[],clips:(p.clips||[]).map(c=>({...c,characterIds:c.characterIds||[],voiceCharacterIds:c.voiceCharacterIds||[]}))}));const princeRepair=repairPrinceEmpangKualaLocalData(data);if(princeRepair.changed)localStorage.setItem(KEY,JSON.stringify(data));return data}catch{return structuredClone(starter)}}
 function save(nextState=state){try{localStorage.setItem(KEY,JSON.stringify(nextState));return true}catch(err){toast('Penyimpanan perangkat penuh atau tidak tersedia. Data aktif tidak diganti. Unduh backup dan kurangi ukuran gambar referensi bila perlu.');return false}}
 function project(){const p=state.projects.find(p=>p.id===state.activeProjectId)||state.projects[0];if(p)normalizeBible(p);return p}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -363,22 +363,20 @@ function engines(){return `${head('AI CONNECTIVITY','AI Engine','Pilih alur kerj
 function empty(title,desc){return `<div class="empty"><strong>${title}</strong>${desc}</div>`}
 function isPrinceEmpang(x){return /pangeran empang kuala/i.test(String(x?.name||''))||String(x?.voice||'').toLowerCase()==='alnilam';}
 function episodeCostumeFor(x,episode){
+ if(isPrinceEmpang(x))return 'WAJIB: busana kerajaan Melayu MERAH MARUN TUA / BURGUNDY dengan sulaman emas mewah, sesuai Master Character Sheet Revisi 02. Tidak ada variasi warna kostum Pangeran antar episode. Ikat kepala songket merah marun bermotif emas; permata biru di bagian depan sesuai referensi.';
  const key=String(Number(episode)||1),custom=x?.episodeCostumes?.[key];
  if(custom&&String(custom).trim())return String(custom).trim();
- if(isPrinceEmpang(x))return 'Busana kerajaan Melayu merah marun tua bersulam emas, mengikuti gambar referensi resmi Pangeran Empang Kuala pada Master Character Sheet Revisi 02. Perubahan kostum khusus episode hanya berlaku jika ditetapkan eksplisit pada Master Storyline dan kolom kostum episode yang disetujui.';
  return String(x?.costume||'Kostum mengikuti referensi resmi karakter.');
 }
-function episodeCostumeReferenceFor(x,episode){return x?.episodeCostumeReferences?.[String(Number(episode)||1)]||'';}
+function episodeCostumeReferenceFor(x,episode){if(isPrinceEmpang(x))return '';return x?.episodeCostumeReferences?.[String(Number(episode)||1)]||'';}
 function compactCharacterProfile(x){
  const fields=['face','hair','body','costume','accessories'].map(k=>String(x?.[k]||'').trim()).filter(Boolean);
  const repeated=fields.length>=3&&fields.filter(v=>v===fields[0]&&v.length>250).length>=3;
  return repeated?{consolidated:String(x.visual||x.face||fields[0]),face:'Gunakan profil terpadu dan referensi depan resmi.',hair:'Ikuti profil terpadu dan referensi resmi.',body:'Ikuti proporsi pada referensi resmi.',costume:x.costume||'Ikuti kostum resmi.',accessories:'Ikuti profil terpadu dan referensi resmi.'}:{face:x.face||'Ikuti referensi depan resmi.',hair:x.hair||'Ikuti referensi resmi.',body:x.body||'Ikuti proporsi referensi resmi.',costume:x.costume||'Ikuti kostum resmi.',accessories:x.accessories||'Ikuti aksesori referensi resmi.'};
 }
 function cleanSceneTextForPrompt(value){
- return String(value||'')
- .replace(/KONTINUITAS WAJIB PANGERAN EMPANG KUALA:[^.!?]*(?:\.|$)/gi,'')
- .replace(/Dilarang\s+(?:menggunakan|memakai)[^.!?]{0,180}(?:busana|pakaian|kostum)[^.!?]*(?:marun|merah tua|hijau|green|burgundy)[^.!?]*[.!?]?/gi,'')
- .replace(/\s{2,}/g,' ').trim();
+ // Preserve user-authored visual constraints; only normalize repeated horizontal whitespace.
+ return String(value||'').replace(/[ \\t]{2,}/g,' ').trim();
 }
 function buildPrompt(c,p){
  const b=normalizeBible(p),chars=p.characters||[];
@@ -397,13 +395,14 @@ function buildPrompt(c,p){
    'Accessories: '+profile.accessories,
    'Visual description: '+(profile.consolidated||x.visual||'Follow official character reference.'),
    'Continuity rules: '+(x.rules||'Pertahankan identitas wajah, usia tampak, rambut, postur, busana dasar, dan aksesori sesuai Master Character Sheet Revisi 02. Terapkan perubahan kostum hanya jika ditetapkan pada kolom kostum episode dan referensi yang disetujui.'),
+   ...(prince?['MASTER CHARACTER SHEET REVISI 02 — HARD COSTUME LOCK: Pangeran Empang Kuala wajib memakai busana merah marun tua/burgundy bersulam emas mewah. Ikat kepala songket merah marun bermotif emas dengan permata biru di bagian depan. Pertahankan wajah, rambut hitam sebahu, kumis dan janggut tipis persis sesuai acuan.','NEGATIVE COSTUME LOCK: jangan gunakan busana hijau, hijau kehitaman, teal, biru, atau warna lain pada pakaian Pangeran. Warna hijau hanya milik Jin Hulu Sungai Umai pada sheet karakter; bukan Pangeran.'] : []),
    'Reference priority: front reference controls face identity; Episode '+episode+' costume reference controls clothing only. Costume reference must never replace or alter the face.',
    'Episode costume image status: '+(costumeRef?'saved in app; manually attach before render':'not yet uploaded; manually attach the approved episode costume image before render')+'.'
   ].join('\n');
  }).join('\n\n'):'NO SELECTED ON-SCREEN CHARACTERS. Show only people explicitly required by the scene description; do not invent, duplicate, or import characters from another scene.';
  const referenceHandoff=visualChars.length?visualChars.map(x=>{
-  const ep=Number(c.episodeNumber)||1,views=[x.referenceFront||x.referenceImage,x.referenceSide,x.referenceFullBody].filter(Boolean).length,epRef=episodeCostumeReferenceFor(x,ep),epText=String(x.episodeCostumes?.[String(ep)]||'').toLowerCase(),baseText=String(x.costume||'').toLowerCase(),colors=t=>[...t.matchAll(/marun|merah|hijau|biru|ungu|kuning|cokelat|emas|pink|merah muda|lavender/g)].map(m=>m[0]),needsCostumeRef=!!epText&&colors(epText).some(color=>!colors(baseText).includes(color));
-  return '- '+x.name+': official face reference '+(x.referenceFront||x.referenceImage?'saved':'MISSING')+'; '+views+'/3 character views saved; Episode '+ep+' costume reference '+(needsCostumeRef?(epRef?'saved':'REQUIRED for approved costume change'):'not separately required; use approved Master Character costume')+'. Attach face reference first. Attach a separate costume image only for an approved episode-specific costume change. App does not upload images to Google Flow automatically.';
+  const ep=Number(c.episodeNumber)||1,isPrince=isPrinceEmpang(x),views=[x.referenceFront||x.referenceImage,x.referenceSide,x.referenceFullBody].filter(Boolean).length,epRef=episodeCostumeReferenceFor(x,ep),epText=isPrince?'merah marun tua bersulam emas':String(x.episodeCostumes?.[String(ep)]||'').toLowerCase(),baseText=isPrince?'merah marun tua bersulam emas':String(x.costume||'').toLowerCase(),colors=t=>[...t.matchAll(/marun|merah|hijau|biru|ungu|kuning|cokelat|emas|pink|merah muda|lavender/g)].map(m=>m[0]),needsCostumeRef=!isPrince&&!!epText&&colors(epText).some(color=>!colors(baseText).includes(color));
+  return '- '+x.name+': official face reference '+(x.referenceFront||x.referenceImage?'saved':'MISSING')+'; '+views+'/3 character views saved; Episode '+ep+' costume reference '+(needsCostumeRef?(epRef?'saved':'REQUIRED for approved costume change'):'not separately required; use approved Master Character costume')+'. '+(isPrince?'IMPORTANT: do NOT attach any old green/black-green Pangeran image. Use the maroon Pangeran portrait from Master Character Sheet Revisi 02 as the face-and-costume anchor until the local character reference is replaced.':'Attach face reference first. Attach a separate costume image only for an approved episode-specific costume change.')+' App does not upload images to Google Flow automatically.';
  }).join('\n'):'No on-screen character reference attachment is selected for this clip.';
  return [
  'PROMPT ENGINE 2.2 — INTEGRATED VISUAL + SCENE AUDIO BRIEF',
