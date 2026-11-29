@@ -218,7 +218,7 @@ function repairAllPutriTujuhCharacters(options={}){
  chars.forEach(c=>{
   checked++;
   const name=String(c.name||'').trim();
-  const key=name.toLowerCase().replace(/\\s+/g,' ');
+  const key=name.toLowerCase().replace(/\s+/g,' ');
   const officialVoice=voiceByName[key]||'';
   fill(c,'voice',officialVoice);
   const narrator=/^narator$/i.test(name)||String(c.voice||'').toLowerCase()==='charon';
