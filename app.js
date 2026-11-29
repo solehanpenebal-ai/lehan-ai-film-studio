@@ -187,6 +187,58 @@ function officialCharacterReferenceAudit(p){
  const tr=rows.map(x=>'<tr><td><b>'+esc(x.ref.name)+'</b><br><small>Master voice: '+esc(x.ref.voice)+'</small></td><td>'+ (x.status==='ok'?'<span class="tag">Sesuai teks</span>':x.status==='missing'?'<span class="tag tag-danger">Tidak ditemukan</span>':'<span class="tag tag-warning">Perlu ditinjau</span>')+'</td><td>'+esc(x.detail)+'</td></tr>').join('');
  return '<section class="panel"><div class="section-head"><div><h3>Official Character Reference Validator</h3><p class="small-note">Pembanding tekstual terhadap Master Character Sheet Revisi 02. Pemeriksaan gambar/wajah secara visual belum dilakukan.</p></div></div><div class="stats"><div class="stat"><span>Sesuai teks</span><strong>'+ok+'/12</strong></div><div class="stat"><span>Perlu ditinjau</span><strong>'+review+'</strong></div><div class="stat"><span>Tidak ditemukan</span><strong>'+missing+'</strong></div></div><div style="overflow-x:auto"><table class="data-table"><thead><tr><th>Karakter / voice resmi</th><th>Status</th><th>Temuan</th></tr></thead><tbody>'+tr+'</tbody></table></div><p class="small-note">Status “Sesuai teks” bukan verifikasi kemiripan wajah. Warna/ciri yang tidak tertulis jelas ditandai untuk ditinjau, bukan otomatis dianggap salah. Validator tidak mengubah data karakter.</p></section>';
 }
+function normalizeStructuredCharacterProfiles(p){
+ const chars=p?.characters||[];let changed=0;
+ const voiceByName={'ratu cik sima':'Gacrux','pangeran empang kuala':'Alnilam','utusan pangeran':'Rasalgethi','jin hulu sungai umai':'Algenib','putri pertama':'Kore','putri kedua':'Sulafat','putri ketiga':'Erinome','putri keempat':'Aoede','putri kelima':'Laomedeia','putri keenam':'Leda','narator':'Charon'};
+ const same=(a,b)=>String(a??'').trim()===String(b??'').trim();
+ const malformed=v=>{const t=String(v||'').trim();return !t||(/^(perempuan melayu muda|putri sulung|putri bungsu|laki-laki melayu dewasa|identitas:)/i.test(t)&&t.length>240)||/^(?:wajah|rambut|postur|busana|kostum):/i.test(t)&&t.length>350;};
+ chars.forEach(c=>{
+  const name=String(c.name||'').trim(),key=name.toLowerCase().replace(/\\s+/g,' ');
+  const narrator=/^narator$/i.test(name)||String(c.voice||'').toLowerCase()==='charon';
+  if(narrator){
+   const n={identity:'Narator utama PUTRI TUJUH; berfungsi sebagai suara narasi, bukan tokoh visual.',face:'Tidak berlaku — Narator Charon tidak divisualisasikan sebagai karakter.',hair:'Tidak berlaku — Narator Charon tidak divisualisasikan sebagai karakter.',body:'Tidak berlaku — Narator Charon tidak divisualisasikan sebagai karakter.',costume:'Tidak berlaku — Narator Charon adalah karakter suara, bukan tokoh layar.',accessories:'Tidak berlaku — Narator Charon tidak memiliki properti visual.',visual:'Narasi Bahasa Indonesia baku dengan nuansa Melayu Riau. Suara Charon direkam dan ditambahkan terpisah di CapCut; Google Flow hanya menghasilkan visual senyap.',rules:'VOICE LOCK: gunakan Charon secara konsisten. Narator tidak tampil di layar kecuali secara eksplisit ditetapkan storyboard. Jangan memasukkan narasi, dialog, musik, ambience, SFX, Foley, atau lip-sync ke render visual Google Flow.',episodeCostumes:{'1':'Tidak berlaku — narator hanya suara.','2':'Tidak berlaku — narator hanya suara.'}};
+   Object.entries(n).forEach(([k,v])=>{if(!same(c[k],v)){c[k]=v;changed++;}});
+   return;
+  }
+  const profile=characterRecoveryProfile(c)||{};
+  if(!profile.identity||!profile.costume)return;
+  const fields=['identity','face','hair','body','costume','accessories'];
+  const fieldValues={...profile};
+  // Repair copied full-paragraph text only; preserve concise, already structured user-authored fields.
+  const group=['face','hair','body','costume'];
+  const vals=group.map(k=>String(c[k]||'').trim());
+  const duplicate=vals.filter(Boolean).length>=3&&new Set(vals.filter(Boolean)).size<=2;
+  fields.forEach(k=>{
+   const current=String(c[k]||'').trim(),target=String(fieldValues[k]||'').trim();
+   if(target&&(malformed(current)||duplicate&&group.includes(k)||(!current&&target))&&!same(current,target)){c[k]=target;changed++;}
+  });
+  const rules='HARD IDENTITY LOCK: wajah, bentuk wajah, usia tampak, rambut, dan proporsi tubuh wajib mengikuti potret resmi karakter pada Master Character Sheet Revisi 02. Jangan mengganti identitas wajah, membuat wajah baru, atau menyeragamkan wajah antarkarakter. HARD COSTUME LOCK: warna, potongan, bahan, lapisan, motif, dan aksesori mengikuti referensi resmi karakter; jangan menukar warna atau menambah/menghilangkan aksesori. Perubahan khusus episode hanya berlaku jika dinyatakan dalam Master Storyline yang disetujui dan didukung referensi kostum episode.';
+  const currentRules=String(c.rules||'').trim();
+  if(malformed(currentRules)||currentRules.length<90||/Episode 1 hijau|kostum Episode 1 hijau|busana hijau tua/i.test(currentRules)&&!/jin hulu sungai umai/i.test(name)){c.rules=profile.rules+' '+rules;changed++;}
+  const visual=[c.identity,c.face,c.hair,c.body,c.costume,c.accessories].filter(Boolean).join(' ');
+  if(malformed(c.visual)||String(c.visual||'').length<100||/laki-laki melayu dewasa/i.test(String(c.visual||''))&&/utusan pangeran/i.test(name)&&!/(kotak hantaran|destar)/i.test(c.visual)){c.visual=visual;changed++;}
+  const ep={...(c.episodeCostumes||{})};
+  ['1','2'].forEach(k=>{
+   const t=String(ep[k]||'').trim();
+   const colorConflict=/putri pertama/i.test(name)?/(ungu|merah muda|kuning)/i.test(t):
+    /putri kedua/i.test(name)?/(biru tua|merah muda|kuning)/i.test(t):
+    /putri ketiga/i.test(name)?/(hijau|biru tua|kuning)/i.test(t):
+    /putri keempat/i.test(name)?/(ungu tua|biru tua|kuning)/i.test(t):
+    /putri kelima/i.test(name)?/(biru tua|merah muda|kuning)/i.test(t):
+    /putri keenam/i.test(name)?/(biru tua|merah muda|kuning)/i.test(t):
+    /mayang/i.test(name)?/(biru tua|ungu tua|merah muda)/i.test(t):
+    /pangeran empang kuala/i.test(name)?/(hijau tua|hitam kehijauan|teal)/i.test(t):
+    /utusan pangeran/i.test(name)?/(hijau tua|hitam kehijauan|teal)/i.test(t):
+    /jin hulu sungai umai/i.test(name)?/(marun|burgundy|merah tua)/i.test(t):false;
+   const duplicated= t.length>500 || /^(perempuan melayu muda|laki-laki melayu dewasa|sosok laki-laki gaib)/i.test(t);
+   if(!t||colorConflict||duplicated){ep[k]=profile.costume+' Pertahankan desain yang sama dengan referensi resmi untuk episode ini. Perubahan hanya boleh mengikuti Master Storyline yang disetujui dan harus memiliki referensi kostum episode.';changed++;}
+  });
+  c.episodeCostumes=ep;
+  if(!c.referenceFront&&c.referenceImage){c.referenceFront=c.referenceImage;changed++;}
+  if(!c.referenceImage&&c.referenceFront){c.referenceImage=c.referenceFront;changed++;}
+ });
+ return changed;
+}
 function repairAllPutriTujuhCharacters(options={}){
  const silent=options===true||options.silent===true;
  const p=project();
@@ -201,6 +253,7 @@ function repairAllPutriTujuhCharacters(options={}){
  };
  const isBlank=v=>!String(v??'').trim()||/^(belum diisi|belum ditentukan|belum tersedia|—|-|n\/a)$/i.test(String(v).trim());
  let filled=0,checked=0,imagesPreserved=0;
+ filled+=normalizeStructuredCharacterProfiles(p);
  const hasJin=chars.some(c=>/jin hulu sungai umai/i.test(c.name||'')||String(c.voice||'').toLowerCase()==='algenib');
  if(!hasJin){const jinProfile=characterRecoveryProfile({name:'Jin Hulu Sungai Umai',voice:'Algenib'});chars.push({id:uid(),name:'Jin Hulu Sungai Umai',voice:'Algenib',...jinProfile,visual:jinProfile.identity+' '+jinProfile.costume+' '+jinProfile.accessories,episodeCostumes:{'1':jinProfile.costume,'2':jinProfile.costume}});filled++;}
  const fill=(obj,key,value)=>{if(value!=null&&isBlank(obj[key])){obj[key]=value;filled++;}};
