@@ -88,6 +88,8 @@ function storyStudio(p){
    if(!c.body)missing.push('postur/tubuh');
    if(!c.costume)missing.push('busana');
    if(!c.accessories)missing.push('aksesori');
+   if(!c.episodeCostumes?.['1'])missing.push('deskripsi kostum Episode 1');
+   if(!c.episodeCostumes?.['2'])missing.push('deskripsi kostum Episode 2');
    if(!(c.referenceFront||c.referenceImage))missing.push('referensi depan');
   }
   // Referensi samping dan seluruh tubuh bersifat rekomendasi, bukan syarat kelulusan audit.
@@ -198,42 +200,79 @@ function officialCharacterReferenceAudit(p){
  const tr=rows.map(x=>'<tr><td><b>'+esc(x.ref.name)+'</b><br><small>Master voice: '+esc(x.ref.voice)+'</small></td><td>'+ (x.status==='ok'?'<span class="tag">Sesuai teks</span>':x.status==='missing'?'<span class="tag tag-danger">Tidak ditemukan</span>':'<span class="tag tag-warning">Perlu ditinjau</span>')+'</td><td>'+esc(x.detail)+'</td></tr>').join('');
  return '<section class="panel"><div class="section-head"><div><h3>Official Character Reference Validator</h3><p class="small-note">Pembanding tekstual terhadap Master Character Sheet Revisi 02. Pemeriksaan gambar/wajah secara visual belum dilakukan.</p></div></div><div class="stats"><div class="stat"><span>Sesuai teks</span><strong>'+ok+'/12</strong></div><div class="stat"><span>Perlu ditinjau</span><strong>'+review+'</strong></div><div class="stat"><span>Tidak ditemukan</span><strong>'+missing+'</strong></div></div><div style="overflow-x:auto"><table class="data-table"><thead><tr><th>Karakter / voice resmi</th><th>Status</th><th>Temuan</th></tr></thead><tbody>'+tr+'</tbody></table></div><p class="small-note">Status “Sesuai teks” bukan verifikasi kemiripan wajah. Warna/ciri yang tidak tertulis jelas ditandai untuk ditinjau, bukan otomatis dianggap salah. Validator tidak mengubah data karakter.</p></section>';
 }
-function repairAllPutriTujuhCharacters(){
+function repairAllPutriTujuhCharacters(options={}){
+ const silent=options===true||options.silent===true;
  const p=project();
- if(!p||!/putri tujuh/i.test(p.name||''))return toast('Pilih proyek PUTRI TUJUH terlebih dahulu.');
+ if(!p||!/putri tujuh/i.test(p.name||'')){if(!silent)toast('Pilih proyek PUTRI TUJUH terlebih dahulu.');return {changed:0,checked:0};}
  const chars=p.characters||[];
- if(!chars.length)return toast('Belum ada data karakter untuk diperiksa.');
- let filled=0,checked=0;
- const isBlank=v=>!String(v??'').trim()||/^(belum diisi|belum ditentukan|—|-|n\/a)$/i.test(String(v).trim());
+ if(!chars.length){if(!silent)toast('Belum ada data karakter untuk diperiksa.');return {changed:0,checked:0};}
+ const voiceByName={
+  'ratu cik sima':'Gacrux','pangeran empang kuala':'Alnilam','utusan pangeran':'Rasalgethi',
+  'jin hulu sungai umai':'Algenib','putri pertama':'Kore','putri kedua':'Sulafat',
+  'putri ketiga':'Erinome','putri keempat':'Aoede','putri kelima':'Laomedeia',
+  'putri keenam':'Leda','mayang sari':'Zephyr','narator':'Charon'
+ };
+ const isBlank=v=>!String(v??'').trim()||/^(belum diisi|belum ditentukan|belum tersedia|—|-|n\/a)$/i.test(String(v).trim());
+ let filled=0,checked=0,imagesPreserved=0;
+ const fill=(obj,key,value)=>{if(value!=null&&isBlank(obj[key])){obj[key]=value;filled++;}};
  chars.forEach(c=>{
   checked++;
-  const name=String(c.name||'karakter');
-  const ref='Master Character Sheet Revisi 02 dan gambar referensi resmi '+name;
-  const fill=(key,value)=>{if(isBlank(c[key])){c[key]=value;filled++;}};
-  if(/narator/i.test(name)){
-   fill('identity','Narator suara utama; bukan tokoh visual.');
-   fill('visual','Tidak divisualisasikan. Hanya hadir sebagai suara narasi.');
-   fill('rules','Karakter suara saja, bukan karakter visual. Gunakan voice mapping Charon. Jangan tampilkan sebagai tokoh visual; pertahankan pada voice mapping.');
+  const name=String(c.name||'').trim();
+  const key=name.toLowerCase().replace(/\\s+/g,' ');
+  const officialVoice=voiceByName[key]||'';
+  fill(c,'voice',officialVoice);
+  const narrator=/^narator$/i.test(name)||String(c.voice||'').toLowerCase()==='charon';
+  const profile=characterRecoveryProfile(c)||{};
+  if(narrator){
+   fill(c,'identity','Narator utama PUTRI TUJUH; berfungsi sebagai suara narasi dan bukan tokoh visual.');
+   fill(c,'face','Tidak berlaku — Narator Charon tidak divisualisasikan sebagai karakter.');
+   fill(c,'hair','Tidak berlaku — Narator Charon tidak divisualisasikan sebagai karakter.');
+   fill(c,'body','Tidak berlaku — Narator Charon tidak divisualisasikan sebagai karakter.');
+   fill(c,'costume','Tidak berlaku — Narator Charon adalah karakter suara, bukan tokoh layar.');
+   fill(c,'accessories','Tidak berlaku — Narator Charon tidak memiliki properti visual.');
+   fill(c,'visual','Narator suara saja. Narasi Bahasa Indonesia baku bernuansa Melayu Riau; direkam terpisah untuk penyuntingan CapCut. Jangan masukkan suara narator ke render visual Google Flow.');
+   fill(c,'rules','VOICE ONLY: gunakan voice mapping Charon. Narator tidak tampil di layar dan tidak dimasukkan ke daftar karakter visual. Audio narasi ditambahkan terpisah di CapCut; jangan mengubah suara atau peran narator.');
+   const ep={...(c.episodeCostumes||{})};
+   fill(ep,'1','Tidak berlaku — narator hanya suara.');
+   fill(ep,'2','Tidak berlaku — narator hanya suara.');
+   c.episodeCostumes=ep;
   }else{
-   fill('identity',name+'; peran dan hubungan antartokoh mengikuti Master Storyline yang disetujui.');
-   fill('face','Wajah, bentuk kepala, mata, hidung, bibir, warna kulit, dan usia tampak wajib mengikuti '+ref+'. Jangan mengubah atau menyeragamkan wajah dengan karakter lain.');
-   fill('hair','Gaya, panjang, warna, dan tata rambut wajib mengikuti '+ref+'. Jangan menambahkan atau mengubah aksesori rambut yang tidak tampak pada referensi.');
-   fill('body','Postur, proporsi tubuh, dan usia tampak wajib mengikuti '+ref+'. Jangan mengubah bentuk tubuh atau proporsi karakter.');
-   fill('costume','Warna, potongan, bahan, motif, dan detail busana wajib mengikuti gambar referensi resmi '+name+' untuk episode terkait. Jangan menebak atau mengganti warna kostum.');
-   fill('accessories','Jenis, jumlah, warna, bentuk, dan posisi aksesori wajib mengikuti gambar referensi resmi '+name+'. Jangan menambahkan aksesori yang tidak tampak pada referensi.');
-   fill('visual','Visual karakter wajib mengikuti gambar referensi resmi '+name+' pada Master Character Sheet Revisi 02. Pertahankan wajah, rambut, postur, busana, dan aksesori; jangan menambahkan detail yang tidak didukung referensi.');
-   fill('rules','KUNCI IDENTITAS: wajah, rambut, postur, busana, dan aksesori mengikuti gambar referensi resmi '+name+' pada Master Character Sheet Revisi 02. Jangan mengubah identitas wajah atau mengarang detail visual. Perubahan kostum hanya boleh dilakukan bila ditetapkan secara eksplisit untuk episode tertentu dan disetujui dalam produksi.');
+   Object.entries(profile).forEach(([field,value])=>fill(c,field,value));
+   fill(c,'identity',name+'; peran dan hubungan antartokoh mengikuti Master Storyline PUTRI TUJUH yang disetujui.');
+   fill(c,'face','Wajah, bentuk kepala, mata, hidung, bibir, warna kulit tampak, dan usia tampak wajib mengikuti potret resmi karakter pada Master Character Sheet Revisi 02. Jangan mengubah, menyeragamkan, atau mereka ulang identitas wajah.');
+   fill(c,'hair','Warna, panjang, bentuk, dan tata rambut wajib mengikuti potret resmi karakter pada Master Character Sheet Revisi 02. Jangan menambahkan aksesori rambut yang tidak tampak pada referensi.');
+   fill(c,'body','Postur, proporsi tubuh, dan usia tampak wajib mengikuti referensi resmi karakter. Jangan mengubah bentuk tubuh atau proporsi karakter antaradegan.');
+   fill(c,'costume','Warna, potongan, bahan, lapisan, motif, dan detail busana wajib mengikuti referensi kostum resmi karakter pada Master Character Sheet Revisi 02. Jangan menebak atau mengganti desain.');
+   fill(c,'accessories','Jenis, jumlah, warna, bentuk, dan posisi aksesori wajib mengikuti referensi resmi karakter. Jangan menambah atau menghilangkan aksesori tanpa persetujuan produksi.');
+   fill(c,'rules','KUNCI IDENTITAS: wajah, rambut, postur, busana, dan aksesori harus konsisten dengan Master Character Sheet Revisi 02. Jangan mengubah identitas wajah atau mengarang detail yang tidak didukung referensi. Perubahan kostum hanya boleh mengikuti storyline episode yang disetujui dan harus memakai referensi kostum yang sesuai.');
+   const summary=[c.identity,c.face,c.hair,c.body,c.costume,c.accessories].filter(Boolean).join(' ');
+   fill(c,'visual',summary);
+   const ep={...(c.episodeCostumes||{})};
+   const isPrince=/pangeran empang kuala/i.test(name)||String(c.voice||'').toLowerCase()==='alnilam';
+   const isEnvoy=/utusan pangeran/i.test(name)||String(c.voice||'').toLowerCase()==='rasalgethi';
+   if(isPrince){
+    fill(ep,'1','Busana kerajaan Melayu hijau tua atau hitam kehijauan bersulam emas; penutup kepala songket sesuai referensi kostum resmi Episode 1.');
+    fill(ep,'2','Busana kerajaan Melayu marun atau merah tua bersulam emas; penutup kepala songket marun bermotif emas sesuai referensi kostum resmi Episode 2.');
+   }else if(isEnvoy){
+    fill(ep,'1','Pertahankan persis kostum Utusan Pangeran pada arsip produksi Episode 1 yang telah disetujui. Jangan menebak atau mengubah desain tanpa referensi kostum Episode 1.');
+    fill(ep,'2','Busana tradisional Melayu hijau tua dengan sulaman emas sederhana, kain samping songket hijau, dan tanjak hijau bermotif emas. Aksesori lebih sederhana daripada busana Pangeran Empang Kuala.');
+   }else{
+    const base=c.costume||'Ikuti busana pada referensi kostum resmi karakter dalam Master Character Sheet Revisi 02.';
+    fill(ep,'1',base+' Pertahankan desain sesuai referensi resmi Episode 1.');
+    fill(ep,'2',base+' Pertahankan desain yang sama dengan referensi resmi; jangan membuat variasi kostum tanpa ketetapan storyline.');
+   }
+   c.episodeCostumes=ep;
+   if(!c.referenceFront&&c.referenceImage){c.referenceFront=c.referenceImage;filled++;}
+   if(!c.referenceImage&&c.referenceFront){c.referenceImage=c.referenceFront;filled++;}
   }
+  if(c.referenceFront||c.referenceImage)imagesPreserved++;
  });
- // Narator is voice-only. Remove it from visual cast selections while retaining voice mapping and all image references.
- const narrator=chars.find(c=>/narator/i.test(c.name||''));
- let visualLinks=0;
- if(narrator)(p.clips||[]).forEach(c=>{const before=(c.characterIds||[]).length;c.characterIds=(c.characterIds||[]).filter(id=>id!==narrator.id);visualLinks+=before-c.characterIds.length;});
- if(!save())return;
- render();
- toast('Pemeriksaan selesai: '+checked+' profil diperiksa, '+filled+' kolom kosong dilengkapi dengan aturan berbasis referensi. '+visualLinks+' penetapan visual Narator dibersihkan. Gambar, deskripsi terisi, dan voice mapping dipertahankan.');
+ if(!filled){if(!silent)toast('Tidak ada kolom kosong yang perlu diperbaiki. Data dan gambar tetap dipertahankan.');return {changed:0,checked,imagesPreserved};}
+ if(!save()){if(!silent)toast('Penyimpanan gagal. Unduh backup dan periksa kapasitas penyimpanan perangkat.');return {changed:0,checked,imagesPreserved};}
+ if(!silent){render();toast('Perbaikan selesai: '+checked+' profil diperiksa, '+filled+' kolom kosong dilengkapi. Gambar dan deskripsi yang sudah terisi tidak ditimpa. Referensi sudut yang belum diunggah tetap ditandai belum tersedia.');}
+ return {changed:filled,checked,imagesPreserved};
 }
-function characters(p){if(!p)return empty('Pilih proyek','Buat atau pilih proyek terlebih dahulu.');return `${head('PRODUCTION BIBLE',`Master Character · ${esc(p.name)}`,'Catat identitas visual, voice mapping, dan aturan kontinuitas untuk setiap karakter.',`<button class="btn btn-primary" id="newCharacter">＋ Tambah karakter</button>`)}<section class="panel" style="border:1px solid var(--accent);"><h3>Perapian seluruh karakter</h3><p>Periksa 12 profil dan lengkapi hanya kolom yang kosong dengan aturan yang merujuk pada Master Character Sheet Revisi 02. Deskripsi yang sudah terisi, gambar referensi, kostum spesifik, dan voice mapping tidak ditimpa.</p><button class="btn btn-primary" id="repairAllCharacters">Perbaiki semua karakter</button></section><div class="panel"><h3>Aturan kontinuitas</h3><p>Gunakan deskripsi dan referensi yang sama pada setiap klip. Catat perubahan kostum atau kondisi karakter sebagai pengecualian yang disengaja, bukan perubahan tidak sengaja.</p></div>${continuityAudit(p)}${officialCharacterReferenceAudit(p)}${(()=>{const target=p.characters.find(c=>/pangeran empang kuala/i.test(c.name||''));if(!target)return '';const hits=(p.clips||[]).filter(c=>(c.characterIds||[]).includes(target.id)||(c.voiceCharacterIds||[]).includes(target.id)||/pangeran empang kuala/i.test([c.title,c.visual,c.dialogue].join(' ')));const rows=hits.map(c=>{const t=[c.title,c.visual,c.dialogue].join(' ');const green=/hijau|green|emerald|dark green/i.test(t),maroon=/marun|merah tua|burgundy|maroon/i.test(t);const status=green&&!maroon?'<span class="tag tag-danger">Periksa warna hijau</span>':maroon?'<span class="tag">Teks menyebut marun</span>':'<span class="tag tag-warning">Warna belum dapat dipastikan dari teks</span>';return '<tr><td>Episode '+esc(c.episodeNumber||1)+' · Klip '+esc(c.number||'?')+'</td><td>'+esc(c.title||'Tanpa judul')+'</td><td>'+status+'<br><small>'+esc(String(c.visual||'').slice(0,240))+'</small></td></tr>';}).join('');return '<section class="panel"><h3>Audit Klip — Pangeran Empang Kuala</h3><p class="small-note">Daftar otomatis berdasarkan penetapan karakter, voice character, dan penyebutan nama pada deskripsi klip. Tidak mengubah data.</p><div class="stats"><div class="stat"><span>Klip terdeteksi</span><strong>'+hits.length+'</strong></div><div class="stat"><span>Disebut hijau dalam teks</span><strong>'+hits.filter(c=>/hijau|green|emerald|dark green/i.test([c.title,c.visual,c.dialogue].join(' '))&&!/marun|merah tua|burgundy|maroon/i.test([c.title,c.visual,c.dialogue].join(' '))).length+'</strong></div></div>'+(hits.length?'<div style="overflow-x:auto"><table class="data-table"><thead><tr><th>Lokasi klip</th><th>Judul</th><th>Temuan teks</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p>Belum ada klip yang terhubung ke karakter ini melalui data karakter atau penyebutan nama. Periksa penetapan karakter pada storyboard.</p>')+'<p class="small-note">Pemeriksaan ini menyaring daftar klip, bukan menilai warna piksel video. Setiap klip tetap perlu dibandingkan dengan hasil render aslinya.</p></section>';})()}<div class="character-grid">${p.characters.map(c=>`<article class="character-card">${c.referenceImage?`<img class="character-reference-image" src="${c.referenceImage}" alt="Referensi ${esc(c.name)}" loading="lazy">`:`<div class="character-reference-placeholder">NO REFERENCE IMAGE</div>`}<div class="meta">CHARACTER REFERENCE</div><h3>${esc(c.name)}</h3><p>${esc(c.visual||'Belum ada deskripsi visual.')}</p><p><b>Identitas:</b> ${esc(c.identity||'Belum diisi')}<br><b>Wajah:</b> ${esc(c.face||'Belum diisi')}<br><b>Rambut:</b> ${esc(c.hair||'Belum diisi')}<br><b>Postur:</b> ${esc(c.body||'Belum diisi')}<br><b>Busana:</b> ${esc(c.costume||'Belum diisi')}<br><b>Aksesori:</b> ${esc(c.accessories||'Belum diisi')}</p><div class="tag">VOICE · ${esc(c.voice||'Belum ditentukan')} · REFERENCES ${(c.referenceFront||c.referenceImage?1:0)+(c.referenceSide?1:0)+(c.referenceFullBody?1:0)}/3</div><p><b>Kontinuitas:</b> ${esc(c.rules||'Belum ditentukan')}</p><div class="card-actions">${c.referenceImage?`<button class="btn btn-outline btn-small" data-download-character="${c.id}">Unduh depan</button>`:""}${c.referenceSide?`<button class="btn btn-outline btn-small" data-download-character-side="${c.id}">Unduh samping</button>`:""}${c.referenceFullBody?`<button class="btn btn-outline btn-small" data-download-character-full="${c.id}">Unduh seluruh tubuh</button>`:""}${`<button class="btn btn-outline btn-small" data-recover-character="${c.id}">Pulihkan kolom</button>`}${/utusan pangeran/i.test(c.name||"")?`<button class="btn btn-outline btn-small" data-apply-envoy-green="${c.id}">Terapkan kostum hijau Episode 2+</button>`:""}<button class="btn btn-outline btn-small" data-edit-character="${c.id}">Ubah</button><button class="btn btn-outline btn-small danger" data-delete-character="${c.id}">Hapus</button></div></article>`).join('')||empty('Belum ada karakter','Tambahkan karakter utama beserta deskripsi visual dan suaranya.')}</div>`}
+function characters(p){if(!p)return empty('Pilih proyek','Buat atau pilih proyek terlebih dahulu.');return `${head('PRODUCTION BIBLE',`Master Character · ${esc(p.name)}`,'Catat identitas visual, voice mapping, dan aturan kontinuitas untuk setiap karakter.',`<button class="btn btn-primary" id="newCharacter">＋ Tambah karakter</button>`)}<section class="panel" style="border:1px solid var(--accent);"><h3>Perapian seluruh karakter</h3><p>Periksa 12 profil dan lengkapi hanya kolom yang kosong dengan aturan yang merujuk pada Master Character Sheet Revisi 02. Deskripsi yang sudah terisi, gambar referensi, kostum spesifik, dan voice mapping tidak ditimpa.</p><button class="btn btn-primary" id="repairAllCharacters">Perbaiki semua karakter</button></section><div class="panel"><h3>Aturan kontinuitas</h3><p>Gunakan deskripsi dan referensi yang sama pada setiap klip. Catat perubahan kostum atau kondisi karakter sebagai pengecualian yang disengaja, bukan perubahan tidak sengaja.</p></div>${continuityAudit(p)}${officialCharacterReferenceAudit(p)}${(()=>{const target=p.characters.find(c=>/pangeran empang kuala/i.test(c.name||''));if(!target)return '';const hits=(p.clips||[]).filter(c=>(c.characterIds||[]).includes(target.id)||(c.voiceCharacterIds||[]).includes(target.id)||/pangeran empang kuala/i.test([c.title,c.visual,c.dialogue].join(' ')));const rows=hits.map(c=>{const t=[c.title,c.visual,c.dialogue].join(' ');const green=/hijau|green|emerald|dark green/i.test(t),maroon=/marun|merah tua|burgundy|maroon/i.test(t);const status=green&&!maroon?'<span class="tag tag-danger">Periksa warna hijau</span>':maroon?'<span class="tag">Teks menyebut marun</span>':'<span class="tag tag-warning">Warna belum dapat dipastikan dari teks</span>';return '<tr><td>Episode '+esc(c.episodeNumber||1)+' · Klip '+esc(c.number||'?')+'</td><td>'+esc(c.title||'Tanpa judul')+'</td><td>'+status+'<br><small>'+esc(String(c.visual||'').slice(0,240))+'</small></td></tr>';}).join('');return '<section class="panel"><h3>Audit Klip — Pangeran Empang Kuala</h3><p class="small-note">Daftar otomatis berdasarkan penetapan karakter, voice character, dan penyebutan nama pada deskripsi klip. Tidak mengubah data.</p><div class="stats"><div class="stat"><span>Klip terdeteksi</span><strong>'+hits.length+'</strong></div><div class="stat"><span>Disebut hijau dalam teks</span><strong>'+hits.filter(c=>/hijau|green|emerald|dark green/i.test([c.title,c.visual,c.dialogue].join(' '))&&!/marun|merah tua|burgundy|maroon/i.test([c.title,c.visual,c.dialogue].join(' '))).length+'</strong></div></div>'+(hits.length?'<div style="overflow-x:auto"><table class="data-table"><thead><tr><th>Lokasi klip</th><th>Judul</th><th>Temuan teks</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p>Belum ada klip yang terhubung ke karakter ini melalui data karakter atau penyebutan nama. Periksa penetapan karakter pada storyboard.</p>')+'<p class="small-note">Pemeriksaan ini menyaring daftar klip, bukan menilai warna piksel video. Setiap klip tetap perlu dibandingkan dengan hasil render aslinya.</p></section>';})()}<div class="character-grid">${p.characters.map(c=>`<article class="character-card">${c.referenceImage?`<img class="character-reference-image" src="${c.referenceImage}" alt="Referensi ${esc(c.name)}" loading="lazy">`:`<div class="character-reference-placeholder">NO REFERENCE IMAGE</div>`}<div class="meta">CHARACTER REFERENCE</div><h3>${esc(c.name)}</h3><p>${esc(c.visual||'Belum ada deskripsi visual.')}</p><p><b>Identitas:</b> ${esc(c.identity||'Belum diisi')}<br><b>Wajah:</b> ${esc(c.face||'Belum diisi')}<br><b>Rambut:</b> ${esc(c.hair||'Belum diisi')}<br><b>Postur:</b> ${esc(c.body||'Belum diisi')}<br><b>Busana:</b> ${esc(c.costume||'Belum diisi')}<br><b>Kostum Episode 1:</b> ${esc(c.episodeCostumes?.['1']||'Belum diisi')}<br><b>Kostum Episode 2:</b> ${esc(c.episodeCostumes?.['2']||'Belum diisi')}<br><b>Aksesori:</b> ${esc(c.accessories||'Belum diisi')}</p><div class="tag">VOICE · ${esc(c.voice||'Belum ditentukan')} · REFERENCES ${(c.referenceFront||c.referenceImage?1:0)+(c.referenceSide?1:0)+(c.referenceFullBody?1:0)}/3</div><p><b>Referensi visual:</b> Depan ${c.referenceFront||c.referenceImage?'tersedia':'belum ada'} · Samping ${c.referenceSide?'tersedia':'belum ada'} · Seluruh tubuh ${c.referenceFullBody?'tersedia':'belum ada'}.</p><p><b>Referensi kostum:</b> Episode 1 ${c.episodeCostumeReferences?.['1']?'tersedia':'belum ada'} · Episode 2 ${c.episodeCostumeReferences?.['2']?'tersedia':'belum ada'}.</p><p><b>Kontinuitas:</b> ${esc(c.rules||'Belum ditentukan')}</p><div class="card-actions">${c.referenceImage?`<button class="btn btn-outline btn-small" data-download-character="${c.id}">Unduh depan</button>`:""}${c.referenceSide?`<button class="btn btn-outline btn-small" data-download-character-side="${c.id}">Unduh samping</button>`:""}${c.referenceFullBody?`<button class="btn btn-outline btn-small" data-download-character-full="${c.id}">Unduh seluruh tubuh</button>`:""}${`<button class="btn btn-outline btn-small" data-recover-character="${c.id}">Pulihkan kolom</button>`}${/utusan pangeran/i.test(c.name||"")?`<button class="btn btn-outline btn-small" data-apply-envoy-green="${c.id}">Terapkan kostum hijau Episode 2+</button>`:""}<button class="btn btn-outline btn-small" data-edit-character="${c.id}">Ubah</button><button class="btn btn-outline btn-small danger" data-delete-character="${c.id}">Hapus</button></div></article>`).join('')||empty('Belum ada karakter','Tambahkan karakter utama beserta deskripsi visual dan suaranya.')}</div>`}
 function promptQualityAudit(c,p){
  const chars=p.characters||[],issues=[],selected=(c.characterIds||[]).map(id=>chars.find(x=>x.id===id)).filter(Boolean),voices=(c.voiceCharacterIds||[]).map(id=>chars.find(x=>x.id===id)).filter(Boolean);
  const label='Episode '+(c.episodeNumber||1)+' · Klip '+c.number+' — '+(c.title||'Tanpa judul');
@@ -517,5 +556,7 @@ document.addEventListener('click',function(event){
 },true);
 
 render();
+// Blank-only Master Character migration runs locally; it never replaces populated text or images.
+if(project()&&/putri tujuh/i.test(project().name||''))repairAllPutriTujuhCharacters({silent:true});
 if(princeLocalRepair.changed)toast('Koreksi kontinuitas Pangeran Empang Kuala tersimpan di proyek lokal.');
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
