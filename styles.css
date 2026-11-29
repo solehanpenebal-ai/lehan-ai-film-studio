@@ -72,3 +72,9 @@ input,select,textarea{max-width:100%;min-width:0}
 
 /* Reference provenance and responsive filters */
 .reference-filters{display:grid;grid-template-columns:2fr repeat(3,minmax(130px,1fr));gap:9px;margin:12px 0}.reference-filters input,.reference-filters select{min-width:0}.reference-card-body>small{line-height:1.4}.reference-status{max-width:100%;white-space:normal;line-height:1.35}@media(max-width:700px){.reference-filters{grid-template-columns:1fr 1fr}.reference-filters input{grid-column:1/-1}}@media(max-width:380px){.reference-filters{grid-template-columns:1fr}}
+
+/* Keep the 12-card character workspace responsive on mobile; off-screen cards are rendered lazily. */
+.character-grid{align-items:start}
+.character-card{min-width:0;content-visibility:auto;contain-intrinsic-size:680px}
+.character-reference-image{display:block;width:100%;height:auto;max-height:360px;aspect-ratio:4/3;object-fit:contain;background:#0d0f13;border-radius:10px}
+.character-card p{overflow-wrap:anywhere}
