@@ -656,7 +656,18 @@ document.addEventListener('click',function(event){
  }
 },true);
 
-async function syncApprovedCharacterReferences(){const p=project();if(!p||!window.LPPReferenceLibrary?.findApprovedCharacterReference)return;const previous=structuredClone(p.characters||[]);let linked=0,replaced=0;for(const c of (p.characters||[])){const name=String(c.name||''),criticalPrince=/pangeran empang kuala/i.test(name)||String(c.voice||'').toLowerCase()==='alnilam',criticalEnvoy=/utusan pangeran/i.test(name)||String(c.voice||'').toLowerCase()==='rasalgethi',criticalJin=/jin hulu sungai umai/i.test(name)||String(c.voice||'').toLowerCase()==='algenib',forceApproved=criticalPrince||criticalEnvoy||criticalJin,hasLocal=!!(c.referenceFront||c.referenceImage);if(hasLocal&&!forceApproved)continue;const ref=await window.LPPReferenceLibrary.findApprovedCharacterReference(p.id,c.name);if(ref&&(!hasLocal||c.referenceFront!==ref||c.referenceImage!==ref)){if(hasLocal)replaced++;c.referenceFront=ref;c.referenceImage=ref;linked++;}}if(linked){render();console.info(linked+' referensi karakter resmi dihubungkan dari IndexedDB untuk sesi ini; gambar tidak disalin ke localStorage.');}}
+async function syncApprovedCharacterReferences(){
+ const p=project();if(!p||!window.LPPReferenceLibrary?.findApprovedCharacterReference)return;
+ let linked=0,replaced=0,missing=[];
+ for(const c of (p.characters||[])){
+  if(isNarrator(c))continue;
+  const ref=await window.LPPReferenceLibrary.findApprovedCharacterReference(p.id,c.name);
+  if(!ref){missing.push(c.name);continue;}
+  if(c.referenceFront!==ref||c.referenceImage!==ref){if(c.referenceFront||c.referenceImage)replaced++;c.referenceFront=ref;c.referenceImage=ref;linked++;}
+ }
+ if(linked){render();console.info(linked+' approved character references linked from IndexedDB in memory; no image data is written to localStorage.');}
+ if(missing.length)console.warn('Approved character references not found:',missing);
+}
 render();
 // Blank-only Master Character migration runs locally; it never replaces populated text or images.
 if(project()&&/putri tujuh/i.test(project().name||'')){repairAllPutriTujuhCharacters({silent:true});render();}
