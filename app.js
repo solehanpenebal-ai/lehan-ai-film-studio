@@ -590,7 +590,7 @@ document.addEventListener('click',function(event){
 async function syncApprovedCharacterReferences(){const p=project();if(!p||!window.LPPReferenceLibrary?.findApprovedCharacterReference)return;let linked=0;for(const c of (p.characters||[])){if(c.referenceFront||c.referenceImage)continue;const ref=await window.LPPReferenceLibrary.findApprovedCharacterReference(p.id,c.name);if(ref){c.referenceFront=ref;c.referenceImage=ref;linked++;}}if(linked&&save()){render();toast(linked+' referensi karakter terverifikasi berhasil dihubungkan dari Master Reference Library.');}}
 render();
 // Blank-only Master Character migration runs locally; it never replaces populated text or images.
-if(project()&&/putri tujuh/i.test(project().name||''))repairAllPutriTujuhCharacters({silent:true});
+if(project()&&/putri tujuh/i.test(project().name||'')){const repair=repairAllPutriTujuhCharacters({silent:true});if(repair.changed)render();}
 syncApprovedCharacterReferences().catch(err=>console.warn('Approved reference sync skipped:',err));
 if(princeLocalRepair.changed)toast('Koreksi kontinuitas Pangeran Empang Kuala tersimpan di proyek lokal.');
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
