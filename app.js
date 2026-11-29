@@ -570,24 +570,29 @@ $('#importFile').onchange=async e=>{
   if(!sourceProjects.length)throw new Error('Backup tidak memiliki proyek.');
   const validProject=p=>p&&typeof p==='object'&&!Array.isArray(p)&&typeof p.name==='string'&&p.name.trim()&&Array.isArray(p.characters)&&Array.isArray(p.clips)&&p.characters.every(c=>c&&typeof c==='object'&&!Array.isArray(c))&&p.clips.every(c=>c&&typeof c==='object'&&!Array.isArray(c));
   if(!sourceProjects.every(validProject))throw new Error('Struktur JSON tidak valid. Setiap proyek harus memiliki nama, daftar karakter, dan daftar klip yang benar.');
-  const candidate=structuredClone(state),projectIdMap=new Map();
-  const imported=sourceProjects.map(source=>{
-   const p=structuredClone(source),oldCharacters=p.characters||[],idMap=new Map(),oldProjectId=p.id;
-   p.id=uid();if(oldProjectId)projectIdMap.set(oldProjectId,p.id);p.name=p.name.trim()+' (Impor)';
-   p.workspaceType=p.workspaceType||(/putri tujuh/i.test(source.name)?'lpp':'creator');
-   p.generationMode=p.generationMode||'hybrid';p.masterBible=p.masterBible||{};
-   p.characters=oldCharacters.map(c=>{const copy={...c,id:uid()};if(c.id!=null)idMap.set(c.id,copy.id);return copy});
-   p.clips=(p.clips||[]).map(c=>({...c,id:uid(),characterIds:(c.characterIds||[]).map(id=>idMap.get(id)).filter(Boolean),voiceCharacterIds:(c.voiceCharacterIds||[]).map(id=>idMap.get(id)).filter(Boolean)}));
-   return p;
+  const candidate=structuredClone(state),projectIdMap=new Map(),restored=[];
+  sourceProjects.forEach(source=>{
+   const p=structuredClone(source),oldProjectId=p.id;
+   p.id=oldProjectId||uid();
+   if(oldProjectId)projectIdMap.set(oldProjectId,p.id);
+   const existingIndex=candidate.projects.findIndex(x=>x.id===p.id);
+   if(existingIndex>=0)candidate.projects[existingIndex]=p;
+   else candidate.projects.push(p);
+   restored.push(p);
   });
-  candidate.projects.push(...imported);candidate.activeProjectId=imported[imported.length-1].id;
-  if(!save(candidate))throw new Error('Impor dibatalkan karena penyimpanan perangkat tidak cukup. Proyek lama tetap dipertahankan; jangan hapus data browser.');
+  const requestedActive=data.activeProjectId?projectIdMap.get(data.activeProjectId)||data.activeProjectId:'';
+  if(requestedActive&&candidate.projects.some(p=>p.id===requestedActive))candidate.activeProjectId=requestedActive;
+  else if(restored.length)candidate.activeProjectId=restored[restored.length-1].id;
+  if(!save(candidate))throw new Error('Pemulihan dibatalkan karena penyimpanan perangkat tidak cukup. Data proyek lama tetap dipertahankan; jangan hapus data browser.');
   state=candidate;
   let restoredAssets=0;
-  if(Array.isArray(data.referenceAssets)&&data.referenceAssets.length&&window.LPPReferenceLibrary?.importAll){const mappedAssets=data.referenceAssets.map(asset=>({...asset,projectId:projectIdMap.get(asset.projectId)||asset.projectId}));restoredAssets=await window.LPPReferenceLibrary.importAll(mappedAssets);}
+  if(Array.isArray(data.referenceAssets)&&data.referenceAssets.length&&window.LPPReferenceLibrary?.importAll){
+   const mappedAssets=data.referenceAssets.map(asset=>({...asset,projectId:projectIdMap.get(asset.projectId)||asset.projectId}));
+   restoredAssets=await window.LPPReferenceLibrary.importAll(mappedAssets);
+  }
   setView('dashboard');
-  const imageCount=imported.reduce((n,p)=>n+p.characters.reduce((m,c)=>m+['referenceImage','referenceFront','referenceSide','referenceFullBody'].filter(k=>typeof c[k]==='string'&&c[k]).length,0),0);
-  toast('Impor berhasil: '+imported.length+' proyek; '+imageCount+' gambar karakter dan '+restoredAssets+' aset pustaka referensi dipulihkan.');
+  const imageCount=restored.reduce((n,p)=>n+p.characters.filter(c=>typeof(c.referenceFront||c.referenceImage)==='string'&&!!(c.referenceFront||c.referenceImage)).length,0);
+  toast('Pemulihan berhasil: '+restored.length+' proyek diperbarui/ditambahkan tanpa membuat salinan; '+imageCount+' referensi karakter dan '+restoredAssets+' aset pustaka dipulihkan.');
  }catch(err){toast(err.message||'File JSON tidak valid.');}
  finally{e.target.value='';}
 };
