@@ -347,14 +347,14 @@ function episodeProductionAudit(p,episodeNumber){
  if(badDuration.length)issues.push(badDuration.length+' klip belum berdurasi tepat 10 detik: '+badDuration.map(c=>'Klip '+c.number).join(', ')+'.');
  const missingDetails=clips.filter(c=>!String(c.visual||'').trim()||!String(c.shot||'').trim()||!String(c.motion||'').trim()||!String(c.lighting||'').trim());
  if(missingDetails.length)issues.push(missingDetails.length+' klip belum lengkap pada visual, shot, gerakan kamera, atau pencahayaan.');
- const characters=p.characters||[];let missingRefs=0,narratorVisual=0,brokenCharacterLinks=0,dialogueWithoutVoice=0,princeCostumeErrors=0;
+ const characters=p.characters||[];let missingRefs=0,narratorVisual=0,brokenCharacterLinks=0,dialogueWithoutVoice=0,princeCostumeErrors=0,jinCostumeErrors=0;
  clips.forEach(c=>{
   const selected=(c.characterIds||[]).map(id=>characters.find(ch=>ch.id===id));
   if(selected.some(ch=>!ch))brokenCharacterLinks++;
   if(selected.some(ch=>ch&&isNarrator(ch)))narratorVisual++;
   selected.filter(ch=>ch&&!isNarrator(ch)).forEach(ch=>{
    if(!(ch.referenceFront||ch.referenceImage))missingRefs++;
-   if(isPrinceEmpang(ch)){const costume=String(episodeCostumeFor(ch,episodeNumber)||'');if(!/(marun|burgundy|merah tua)/i.test(costume)||/(?:busana|pakaian|kostum|jubah)[^.;]{0,100}(?:hijau|teal|green)/i.test(costume))princeCostumeErrors++;}
+   if(isPrinceEmpang(ch)){const costume=String(episodeCostumeFor(ch,episodeNumber)||'');if(!/(marun|burgundy|merah tua)/i.test(costume)||/(?:busana|pakaian|kostum|jubah)[^.;]{0,100}(?:hijau|teal|green)/i.test(costume))princeCostumeErrors++;}if(/jin hulu sungai umai/i.test(ch.name||'')||String(ch.voice||'').toLowerCase()==='algenib'){const costume=String(episodeCostumeFor(ch,episodeNumber)||'');if(!/(hijau|green)/i.test(costume)||!/(emas|gold)/i.test(costume)||!/(mahkota|crown)/i.test(ch.accessories||''))jinCostumeErrors++;}
   });
   if(String(c.dialogue||'').trim()&&!(c.voiceCharacterIds||[]).length)dialogueWithoutVoice++;
  });
@@ -362,7 +362,7 @@ function episodeProductionAudit(p,episodeNumber){
  if(narratorVisual)issues.push('Narator Charon tercantum sebagai tokoh visual pada '+narratorVisual+' klip; pindahkan ke voice mapping saja.');
  if(brokenCharacterLinks)issues.push(brokenCharacterLinks+' klip memiliki tautan karakter yang tidak cocok dengan Master Character.');
  if(dialogueWithoutVoice)issues.push(dialogueWithoutVoice+' klip memiliki dialog tetapi belum memilih voice mapping.');
- if(princeCostumeErrors)issues.push('Kostum Pangeran Empang Kuala belum terkunci merah marun pada '+princeCostumeErrors+' penempatan karakter.');
+ if(princeCostumeErrors)issues.push('Kostum Pangeran Empang Kuala belum terkunci merah marun pada '+princeCostumeErrors+' penempatan karakter.');if(jinCostumeErrors)issues.push('Kostum Jin Hulu Sungai Umai belum terkunci hijau tua bersulam emas dan mahkota emas pada '+jinCostumeErrors+' penempatan karakter.');
  return {clips,issues,ready:issues.length===0};
 }
 function productionReadinessPanel(p){
