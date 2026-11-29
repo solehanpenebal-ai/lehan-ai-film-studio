@@ -296,7 +296,7 @@ function repairAllPutriTujuhCharacters(options={}){
   if(c.referenceFront||c.referenceImage)imagesPreserved++;
  });
  p.characterProfileStandardVersion=4;changed++;
- if(!save()){if(!silent){const e=window.LPP_LAST_SAVE_ERROR;toast(e?'Gagal menyimpan: '+e.name+' — '+e.message:'Gagal menyimpan perubahan.');}return {changed:0,checked,imagesPreserved};}
+ if(options.persist!==false&&!save()){if(!silent){const e=window.LPP_LAST_SAVE_ERROR;toast(e?'Gagal menyimpan: '+e.name+' — '+e.message:'Gagal menyimpan perubahan.');}return {changed:0,checked,imagesPreserved};}
  if(!silent){render();toast('Perapian selesai: '+checked+' profil diperiksa. Deskripsi dan aturan kontinuitas diringkas; gambar, referensi, ID karakter, voice mapping, serta storyboard dipertahankan.');}
  return {changed,checked,imagesPreserved};
 }
@@ -687,6 +687,6 @@ async function syncApprovedCharacterReferences(){
 }
 render();
 // Move large inline character images into IndexedDB before repairing text or saving workspace data.
-(async()=>{try{const result=await migrateInlineCharacterImagesToLibrary();if(result.migrated)console.info('Character images moved to IndexedDB:',result.migrated);if(project()&&/putri tujuh/i.test(project().name||'')){repairAllPutriTujuhCharacters({silent:true});render();}await syncApprovedCharacterReferences();}catch(err){console.error('Character image migration failed:',err);toast(err.message||'Migrasi gambar karakter gagal. Backup tetap disarankan.');}})();
+(async()=>{try{if(project()&&/putri tujuh/i.test(project().name||'')){const repair=repairAllPutriTujuhCharacters({force:true,silent:true,persist:false});if(repair.changed)console.info('PUTRI TUJUH character text repaired in memory before image migration:',repair.changed);render();}const result=await migrateInlineCharacterImagesToLibrary();if(result.migrated)console.info('Character images moved to IndexedDB:',result.migrated);await syncApprovedCharacterReferences();}catch(err){console.error('Character image migration or safe persistence failed:',err);toast(err.message||'Perbaikan belum tersimpan. Data gambar asli dipertahankan; backup tetap disarankan.');}})();
 if(princeLocalRepair.changed)toast('Koreksi kontinuitas Pangeran Empang Kuala tersimpan di proyek lokal.');
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
