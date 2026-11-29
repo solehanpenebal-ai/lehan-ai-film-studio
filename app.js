@@ -595,7 +595,7 @@ $('#importFile').onchange=async e=>{
    const stripInlineImages=value=>{
     if(Array.isArray(value))return value.map(stripInlineImages);
     if(value&&typeof value==='object'){Object.keys(value).forEach(k=>{value[k]=stripInlineImages(value[k]);});return value;}
-    return typeof value==='string'&&/^data:image\/(png|jpeg|webp);base64,/i.test(value)?'':value;
+    return typeof value==='string'&&(/^(?:data:image\/(?:png|jpeg|webp);base64,|blob:)/i.test(value))?'':value;
    };
    stripInlineImages(p);
    const existingIndex=candidate.projects.findIndex(x=>x.id===p.id);
