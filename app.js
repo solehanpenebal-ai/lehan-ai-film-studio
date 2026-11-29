@@ -197,6 +197,8 @@ function repairAllPutriTujuhCharacters(options={}){
  };
  const isBlank=v=>!String(v??'').trim()||/^(belum diisi|belum ditentukan|belum tersedia|—|-|n\/a)$/i.test(String(v).trim());
  let filled=0,checked=0,imagesPreserved=0;
+ const hasJin=chars.some(c=>/jin hulu sungai umai/i.test(c.name||'')||String(c.voice||'').toLowerCase()==='algenib');
+ if(!hasJin){const jinProfile=characterRecoveryProfile({name:'Jin Hulu Sungai Umai',voice:'Algenib'});chars.push({id:uid(),name:'Jin Hulu Sungai Umai',voice:'Algenib',...jinProfile,visual:'Sosok laki-laki gaib berwujud pria Melayu dewasa berusia lanjut. Wajah tegas dan berwibawa; rambut panjang putih keabu-abuan, kumis dan janggut panjang putih keperakan. Mengenakan mahkota emas berhias permata hijau dan jubah kerajaan hijau tua bersulam emas. Dikelilingi kabut gaib biru kehijauan. Seluruh wajah dan atribut harus mengikuti referensi resmi Master Character Sheet Revisi 02.',rules:'HARD IDENTITY LOCK: wajah, usia tampak, rambut panjang putih keabu-abuan, kumis dan janggut putih keperakan harus mengikuti referensi resmi. HARD COSTUME LOCK: mahkota emas berhias permata hijau, jubah hijau tua bersulam emas, ikat pinggang kerajaan berornamen emas dan permata hijau, serta aura kabut biru kehijauan. Jangan mengubah wajah atau atribut visual tanpa persetujuan dan referensi resmi.',episodeCostumes:{'1':'Jubah kerajaan gaib Melayu hijau tua bersulam emas, mahkota emas berhias permata hijau, sesuai Master Character Sheet Revisi 02.','2':'Pertahankan jubah kerajaan gaib hijau tua bersulam emas dan mahkota emas berhias permata hijau sesuai Master Character Sheet Revisi 02.'}});filled++;}
  const fill=(obj,key,value)=>{if(value!=null&&isBlank(obj[key])){obj[key]=value;filled++;}};
  chars.forEach(c=>{
   checked++;
@@ -585,8 +587,10 @@ document.addEventListener('click',function(event){
  }
 },true);
 
+async function syncApprovedCharacterReferences(){const p=project();if(!p||!window.LPPReferenceLibrary?.findApprovedCharacterReference)return;let linked=0;for(const c of (p.characters||[])){if(c.referenceFront||c.referenceImage)continue;const ref=await window.LPPReferenceLibrary.findApprovedCharacterReference(p.id,c.name);if(ref){c.referenceFront=ref;c.referenceImage=ref;linked++;}}if(linked&&save()){render();toast(linked+' referensi karakter terverifikasi berhasil dihubungkan dari Master Reference Library.');}}
 render();
 // Blank-only Master Character migration runs locally; it never replaces populated text or images.
 if(project()&&/putri tujuh/i.test(project().name||''))repairAllPutriTujuhCharacters({silent:true});
+syncApprovedCharacterReferences().catch(err=>console.warn('Approved reference sync skipped:',err));
 if(princeLocalRepair.changed)toast('Koreksi kontinuitas Pangeran Empang Kuala tersimpan di proyek lokal.');
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
