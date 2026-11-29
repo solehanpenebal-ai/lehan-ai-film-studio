@@ -15,7 +15,29 @@ function all(pid){return db().then(d=>new Promise((resolve,reject)=>{const q=d.t
 function allAssets(){return db().then(d=>new Promise((resolve,reject)=>{const q=d.transaction(STORE).objectStore(STORE).getAll();q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);}));}
 function blobToDataUrl(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error||new Error('Gagal membaca gambar referensi.'));reader.readAsDataURL(blob);});}
 async function exportAll(){const items=await allAssets();return Promise.all(items.map(async x=>({id:x.id,projectId:x.projectId,title:x.title,category:x.category,episode:x.episode,clips:x.clips,characters:x.characters||'',princeMaroonConfirmed:princeMaroonConfirmed(x),status:x.status,note:x.note,sourceType:x.sourceType,sourceName:x.sourceName,sourceUrl:x.sourceUrl,verifiedBy:x.verifiedBy,createdAt:x.createdAt,dataUrl:await blobToDataUrl(x.blob)})));}
-async function findApprovedCharacterReference(projectId,characterName){const normalize=v=>String(v||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();const target=normalize(characterName);if(!projectId||!target)return '';const items=await all(projectId),matches=items.filter(x=>x.category==='Karakter'&&x.status==='Disetujui sebagai acuan'&&[x.title,x.characters].some(v=>normalize(v).includes(target)));if(!matches.length)return '';const priority=x=>{const title=normalize(x.title);if(target.includes('pangeran empang kuala'))return title.includes('potret marun terkoreksi')?100:title.includes('marun')?90:0;if(target.includes('utusan pangeran'))return title.includes('acuan wajah dan busana marun')?100:title.includes('marun')?90:0;return normalize(x.title).startsWith(target)?100:normalize(x.title).includes(target)?80:0;};matches.sort((a,b)=>priority(b)-priority(a)||String(b.createdAt||'').localeCompare(String(a.createdAt||'')));const key=matches[0].id;if(!approvedObjectUrls.has(key))approvedObjectUrls.set(key,URL.createObjectURL(matches[0].blob));return approvedObjectUrls.get(key);}
+async function findApprovedCharacterReference(projectId,characterName){
+ const normalize=v=>String(v||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ const target=normalize(characterName);if(!projectId||!target)return '';
+ const aliases=[target];
+ if(target.includes('mayang sari')||target.includes('putri bungsu'))aliases.push('mayang sari','putri bungsu');
+ if(target.includes('pangeran empang kuala'))aliases.push('pangeran empang kuala');
+ if(target.includes('utusan pangeran'))aliases.push('utusan pangeran');
+ if(target.includes('jin hulu sungai umai'))aliases.push('jin hulu sungai umai');
+ const items=await all(projectId);
+ const matches=items.filter(x=>x.category==='Karakter'&&x.status==='Disetujui sebagai acuan'&&aliases.some(alias=>alias&&[x.title,x.characters].some(v=>normalize(v).includes(alias))));
+ if(!matches.length)return '';
+ const priority=x=>{
+  const title=normalize(x.title),meta=normalize(x.characters);
+  if(target.includes('pangeran empang kuala'))return title.includes('potret marun terkoreksi')?120:title.includes('marun')?100:0;
+  if(target.includes('utusan pangeran'))return title.includes('acuan wajah dan busana marun')?120:title.includes('marun')?100:0;
+  if(target.includes('jin hulu sungai umai'))return title.includes('acuan karakter')?120:100;
+  if(target.includes('mayang sari')||target.includes('putri bungsu'))return title.includes('mayang sari')&&title.includes('acuan wajah dan busana')?120:meta.includes('mayang sari')?100:0;
+  return aliases.some(alias=>title.startsWith(alias))?110:aliases.some(alias=>title.includes(alias)||meta.includes(alias))?90:0;
+ };
+ matches.sort((a,b)=>priority(b)-priority(a)||String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
+ const key=matches[0].id;if(!approvedObjectUrls.has(key))approvedObjectUrls.set(key,URL.createObjectURL(matches[0].blob));
+ return approvedObjectUrls.get(key);
+}
 async function importAll(items){if(!Array.isArray(items))throw new Error('Daftar aset referensi tidak valid.');const prepared=[];for(const x of items){if(!x||typeof x.id!=='string'||typeof x.projectId!=='string'||typeof x.dataUrl!=='string'||!/^data:image\/(png|jpeg|webp);base64,/i.test(x.dataUrl))throw new Error('Format salah satu gambar referensi pada backup tidak valid.');const response=await fetch(x.dataUrl);if(!response.ok)throw new Error('Gagal membaca salah satu gambar referensi dari backup.');const blob=await response.blob();if(!/^image\/(png|jpeg|webp)$/i.test(blob.type))throw new Error('Tipe file gambar referensi tidak didukung.');const activeProjectId=window.__lppProjectForReferences?.id||'';prepared.push({id:x.id,projectId:x.projectId==='__ACTIVE_PROJECT__'&&activeProjectId?activeProjectId:x.projectId,title:x.title||'Referensi',category:x.category||'Lainnya',episode:x.episode||'all',clips:x.clips||'',characters:x.characters||'',princeMaroonConfirmed:x.princeMaroonConfirmed===true,status:x.status||'Konsep',note:x.note||'',sourceType:x.sourceType||'Belum dicatat',sourceName:x.sourceName||'',sourceUrl:x.sourceUrl||'',verifiedBy:x.verifiedBy||'',createdAt:x.createdAt||new Date().toISOString(),blob});}if(!prepared.length)return 0;const d=await db();await new Promise((resolve,reject)=>{const tx=d.transaction(STORE,'readwrite'),store=tx.objectStore(STORE);prepared.forEach(item=>store.put(item));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error('Transaksi pemulihan gambar gagal.'));tx.onabort=()=>reject(tx.error||new Error('Pemulihan gambar dibatalkan.'));});return prepared.length;}
 function put(x){return db().then(d=>new Promise((resolve,reject)=>{const t=d.transaction(STORE,'readwrite');t.objectStore(STORE).put(x);t.oncomplete=resolve;t.onerror=()=>reject(t.error);}));}
 function del(id){return db().then(d=>new Promise((resolve,reject)=>{const t=d.transaction(STORE,'readwrite');t.objectStore(STORE).delete(id);t.oncomplete=resolve;t.onerror=()=>reject(t.error);}));}
