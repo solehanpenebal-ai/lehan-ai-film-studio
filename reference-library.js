@@ -6,6 +6,10 @@ const DB='lpp-film-reference-library-v1', STORE='assets';
 let dbPromise=null, objectUrls=[];
 function db(){if(dbPromise)return dbPromise;dbPromise=new Promise((resolve,reject)=>{const q=indexedDB.open(DB,1);q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains(STORE))q.result.createObjectStore(STORE,{keyPath:'id'});};q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);});return dbPromise;}
 function all(pid){return db().then(d=>new Promise((resolve,reject)=>{const q=d.transaction(STORE).objectStore(STORE).getAll();q.onsuccess=()=>resolve(q.result.filter(x=>x.projectId===pid).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)));q.onerror=()=>reject(q.error);}));}
+function allAssets(){return db().then(d=>new Promise((resolve,reject)=>{const q=d.transaction(STORE).objectStore(STORE).getAll();q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);}));}
+function blobToDataUrl(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error||new Error('Gagal membaca gambar referensi.'));reader.readAsDataURL(blob);});}
+async function exportAll(){const items=await allAssets();return Promise.all(items.map(async x=>({id:x.id,projectId:x.projectId,title:x.title,category:x.category,episode:x.episode,clips:x.clips,status:x.status,note:x.note,createdAt:x.createdAt,dataUrl:await blobToDataUrl(x.blob)})));}
+async function importAll(items){if(!Array.isArray(items))throw new Error('Daftar aset referensi tidak valid.');for(const x of items){if(!x||typeof x.id!=='string'||typeof x.projectId!=='string'||typeof x.dataUrl!=='string'||!/^data:image\\/(png|jpeg|webp);base64,/i.test(x.dataUrl))throw new Error('Format salah satu gambar referensi pada backup tidak valid.');const blob=await fetch(x.dataUrl).then(r=>r.blob());await put({id:x.id,projectId:x.projectId,title:x.title||'Referensi',category:x.category||'Lainnya',episode:x.episode||'all',clips:x.clips||'',status:x.status||'Konsep',note:x.note||'',createdAt:x.createdAt||new Date().toISOString(),blob});}return items.length;}
 function put(x){return db().then(d=>new Promise((resolve,reject)=>{const t=d.transaction(STORE,'readwrite');t.objectStore(STORE).put(x);t.oncomplete=resolve;t.onerror=()=>reject(t.error);}));}
 function del(id){return db().then(d=>new Promise((resolve,reject)=>{const t=d.transaction(STORE,'readwrite');t.objectStore(STORE).delete(id);t.oncomplete=resolve;t.onerror=()=>reject(t.error);}));}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -45,5 +49,5 @@ document.addEventListener('change',async e=>{
  document.getElementById('refTitle').value='';document.getElementById('refNote').value='';e.target.value='';await renderAssets(window.__lppProjectForReferences);if(window.toast)toast(files.length+' gambar tersimpan di Master Reference Library.');
  }catch(err){alert('Gagal menyimpan gambar: '+err.message);}
 });
-window.LPPReferenceLibrary={page:function(p){window.__lppProjectForReferences=p;return page(p);},render:function(p){window.__lppProjectForReferences=p;renderAssets(p);}};
+window.LPPReferenceLibrary={page:function(p){window.__lppProjectForReferences=p;return page(p);},render:function(p){window.__lppProjectForReferences=p;renderAssets(p);},exportAll:exportAll,importAll:importAll};
 })();
