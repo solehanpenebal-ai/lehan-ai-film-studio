@@ -68,6 +68,8 @@ Static source review cannot prove that the installed Android PWA, Firebase sign-
 - Cloudflare Worker source fetched and parsed successfully as an ES module after adapting its default export for the parser.
 - Key file references in `index.html` resolve to repository files.
 - Worker configuration declares the expected Worker entry point and rate-limiter binding.
+- Isolated startup-migration test confirmed an approved green Episode 2 costume is preserved and a second run makes no further changes.
+- Isolated explicit repair-all test confirmed the green Episode 2 costume and existing face-reference value are preserved.
 - No destructive change was made to the baseline `main` branch.
 
 ## Not yet verified
