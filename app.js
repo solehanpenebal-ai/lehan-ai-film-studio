@@ -16,7 +16,33 @@ let state=load();let editingProject=null,editingCharacter=null,editingClip=null,
 function repairPrinceEmpangKualaLocalData(data){const report={changed:0,details:[]},canonical='Busana kebesaran kerajaan Melayu merah marun tua/burgundy dengan sulaman dan motif songket emas yang rapat dan mewah. Penutup kepala kerajaan berwarna emas dengan permata hijau di bagian depan, serta ikat pinggang lebar emas berornamen.';const wrong=v=>{const t=String(v||''),patterns=[/(?:busana|pakaian|kostum|jubah)[^.;]{0,120}(?:hijau|kehijauan|green|greenish|teal|hitam kehijauan)/gi,/(?:permata biru|ikat kepala songket merah marun)/gi,/(?:ikat kepala|destar|songket)\\s+(?:hijau|green)/gi];return patterns.some(re=>[...t.matchAll(re)].some(m=>!/(dilarang|jangan|tidak boleh|bukan|never|not)[^.;]{0,24}$/i.test(t.slice(Math.max(0,m.index-42),m.index))));};(data?.projects||[]).forEach(p=>(p.characters||[]).forEach(c=>{if(!isPrinceEmpang(c))return;if(wrong(c.costume)||!String(c.costume||'').trim()){c.costume=canonical;report.changed++;}const ep={...(c.episodeCostumes||{})};let epChanged=false;['1','2'].forEach(k=>{if(!String(ep[k]||'').trim()||wrong(ep[k])){ep[k]=canonical+' Pertahankan desain yang sama kecuali ada perubahan yang secara eksplisit disetujui dalam Master Storyline dan didukung referensi kostum resmi.';epChanged=true;}});if(epChanged){c.episodeCostumes=ep;report.changed++;}const visual=String(c.visual||'');if(wrong(visual)||!/(marun|burgundy|merah tua)/i.test(visual)){c.visual='Pangeran dari Kerajaan Lubuk Sarang Umai. Laki-laki Melayu dewasa dengan rambut hitam sebahu tersisir ke belakang, kumis tipis, janggut tipis, dan postur tegap berwibawa. Mengenakan busana kebesaran kerajaan merah marun tua/burgundy dengan sulaman dan motif songket emas yang rapat dan mewah. Penutup kepala kerajaan berwarna emas dengan permata hijau di bagian depan, serta ikat pinggang lebar emas berornamen dengan permata hijau. Wajah dan seluruh ciri fisik wajib mengikuti potret marun resmi; jangan mengubah identitas wajah.';report.changed++;}const rules=String(c.rules||'');if(wrong(rules)||!/(marun|burgundy|merah tua)/i.test(rules)){c.rules='HARD IDENTITY LOCK: wajah, bentuk wajah, mata, hidung, rahang, usia tampak, rambut hitam sebahu, kumis tipis, dan janggut tipis harus konsisten dengan potret marun resmi. HARD COSTUME LOCK: busana kerajaan merah marun tua/burgundy bersulam emas. HARD HEADWEAR LOCK: penutup kepala kerajaan emas dengan permata hijau di bagian depan dan ikat pinggang emas berornamen sesuai potret marun resmi. Jangan mengganti penutup kepala menjadi destar marun atau permata biru. Dilarang mengubah busana menjadi hijau, hitam kehijauan, atau teal. Jangan menambah/menghilangkan aksesori yang tidak didukung referensi.';report.changed++;}const accessories=String(c.accessories||'');if(wrong(accessories)){c.accessories='Penutup kepala kerajaan emas dengan permata hijau di bagian depan, ikat pinggang lebar emas berornamen dengan permata hijau, dan ornamen emas sebagaimana tampak pada potret marun resmi. Tepak sirih atau kotak hantaran hanya properti adegan bila ditetapkan storyboard.';report.changed++;}if(c.princeMaroonReferenceApproved!==true)c.princeMaroonReferenceApproved=false;}));return report;}
 function repairPutriTujuhWorkflowBibleLocalData(data){let changed=0;(data?.projects||[]).forEach(p=>{if(!/putri tujuh/i.test(p.name||''))return;p.masterBible=p.masterBible||{};const language=String(p.masterBible.languageRules||'');if(/Google Flow menghasilkan visual, musik latar, ambience, SFX, Foley/i.test(language)||/Google Flow.*dialog karakter/i.test(language)){p.masterBible.languageRules=PUTRI_TUJUH_BIBLE.languageRules;changed++;}});return {changed};}
 function repairJinHuluSungaiUmaiLocalData(data){let changed=0;const canonical=characterRecoveryProfile({name:'Jin Hulu Sungai Umai',voice:'Algenib'});const wrong=v=>/(cokelat tanah|brown|serban pertapa|tengkuluk pertapa|tongkat kayu|tasbih kayu|bukan jubah kerajaan hijau|dilarang.*mahkota)/i.test(String(v||''));(data?.projects||[]).forEach(p=>(p.characters||[]).forEach(c=>{if(!/jin hulu sungai umai/i.test(c.name||'')&&String(c.voice||'').toLowerCase()!=='algenib')return;['costume','accessories','visual','rules'].forEach(field=>{const value=String(c[field]||'');const expected=field==='costume'?/(hijau|green)/i.test(value)&&/emas|gold/i.test(value):field==='accessories'?/(mahkota|crown)/i.test(value):field==='visual'?/(hijau|green)/i.test(value)&&/(emas|gold)/i.test(value):/(jubah hijau|mahkota emas|khusus milik jin)/i.test(value);if(!value.trim()||wrong(value)||!expected){c[field]=field==='visual'?canonical.identity+' '+canonical.costume+' '+canonical.accessories:canonical[field];changed++;}});const ep={...(c.episodeCostumes||{})};['1','2'].forEach(k=>{if(!String(ep[k]||'').trim()||wrong(ep[k])||!(/hijau|green/i.test(ep[k])&&/emas|gold/i.test(ep[k]))){ep[k]=canonical.costume;changed++;}});c.episodeCostumes=ep;}));return {changed};}
-function repairUtusanPangeranLocalData(data){let changed=0;const canonical='Busana kerajaan Melayu merah marun tua dengan sulaman dan motif songket emas, serta destar marun bermotif emas, sesuai Master Character Sheet Revisi 02.';const wrong=v=>/(?:busana|pakaian|kostum|jubah)[^.;]{0,120}(?:hijau|kehijauan|green|teal)|(?:tanjak|destar|songket) hijau/i.test(String(v||''));(data?.projects||[]).forEach(p=>(p.characters||[]).forEach(c=>{if(!/utusan pangeran/i.test(c.name||'')&&String(c.voice||'').toLowerCase()!=='rasalgethi')return;if(wrong(c.costume)||!String(c.costume||'').trim()){c.costume=canonical;changed++;}const ep={...(c.episodeCostumes||{})};let epChanged=false;['1','2'].forEach(k=>{if(wrong(ep[k])||(!String(ep[k]||'').trim()&&k==='2')){ep[k]=canonical+' Pertahankan desain yang sama pada kedua episode kecuali ada persetujuan perubahan tertulis dan referensi resmi.';epChanged=true;}});if(epChanged){c.episodeCostumes=ep;changed++;}if(wrong(c.visual)){c.visual='Laki-laki Melayu dewasa dengan wajah tegas, rambut hitam sebahu, kumis dan janggut tipis. Mengenakan destar songket merah marun bermotif emas dan busana kerajaan Melayu marun tua dengan sulaman emas. Wajah, rambut, dan postur wajib mengikuti potret resmi Utusan Pangeran pada Master Character Sheet Revisi 02. Kotak hantaran kerajaan hanya dibawa pada adegan penyerahan pinangan sesuai storyboard.';changed++;}if(wrong(c.rules)){c.rules='HARD IDENTITY LOCK: wajah, rambut hitam sebahu, kumis, janggut, dan postur mengikuti potret resmi Utusan Pangeran. HARD COSTUME LOCK: busana kerajaan marun tua bersulam emas dan destar songket marun bermotif emas tetap sama pada Episode 1 dan Episode 2. Jangan mengubahnya menjadi hijau tanpa persetujuan tertulis dan referensi resmi. Kotak hantaran hanya properti adegan penyerahan pinangan.';changed++;}if(wrong(c.accessories)){c.accessories='Destar songket marun bermotif emas, kain samping songket, dan alas kaki tradisional sebagaimana terlihat pada referensi. Tepak sirih atau kotak hantaran emas di atas kain kuning hanya dibawa saat adegan penyerahan pinangan.';changed++;}}));return {changed};}
+function repairUtusanPangeranLocalData(data){
+ let changed=0;
+ const maroon='Busana kerajaan Melayu merah marun tua dengan sulaman dan motif songket emas, serta destar marun bermotif emas, sesuai Master Character Sheet Revisi 02.';
+ const green='Busana kerajaan Melayu berwarna hijau untuk Episode 2, sesuai keputusan produksi yang telah disetujui. Pertahankan potongan, bahan, motif, dan aksesori hanya sesuai referensi visual resmi Episode 2; identitas wajah, rambut, dan postur tetap sama.';
+ const wrongBase=v=>/(?:busana|pakaian|kostum|jubah)[^.;]{0,120}(?:hijau|kehijauan|green|teal)|(?:tanjak|destar|songket) hijau/i.test(String(v||''));
+ const hasGreenEpisode2=v=>{const t=String(v||'');return /(?:busana|pakaian|kostum|jubah)[^.;]{0,120}(?:hijau|green)/i.test(t)&&!/(?:jangan|dilarang|bukan|tidak boleh)[^.;]{0,50}(?:hijau|green)/i.test(t);};
+ const hasMaroon=v=>/(marun|burgundy|merah tua)/i.test(String(v||''));
+ (data?.projects||[]).forEach(p=>(p.characters||[]).forEach(c=>{
+  if(!/utusan pangeran/i.test(c.name||'')&&String(c.voice||'').toLowerCase()!=='rasalgethi')return;
+  if(wrongBase(c.costume)||!String(c.costume||'').trim()){c.costume=maroon;changed++;}
+  const ep={...(c.episodeCostumes||{})};
+  if(!hasMaroon(ep['1'])||wrongBase(ep['1'])){ep['1']=maroon+' Gunakan khusus untuk Episode 1; jangan menerapkan warna ini ke Episode 2.';changed++;}
+  if(!hasGreenEpisode2(ep['2'])){ep['2']=green;changed++;}
+  c.episodeCostumes=ep;
+  if(!String(c.visual||'').trim()){
+   c.visual='Laki-laki Melayu dewasa dengan wajah tegas, rambut hitam sebahu, kumis dan janggut tipis. Busana Episode 1 marun tua bersulam emas; busana Episode 2 hijau sesuai referensi visual episode. Wajah, rambut, dan postur wajib mengikuti potret resmi Utusan Pangeran pada Master Character Sheet Revisi 02.';
+   changed++;
+  }
+  const rules='HARD IDENTITY LOCK: wajah, rambut, kumis, janggut, usia tampak, dan postur mengikuti potret resmi Utusan Pangeran. COSTUME BY EPISODE: Episode 1 menggunakan busana kerajaan Melayu merah marun tua bersulam emas; Episode 2 menggunakan busana kerajaan Melayu hijau sesuai keputusan produksi dan referensi visual Episode 2. Jangan menukar warna antar-episode. Detail aksesori dan destar mengikuti referensi resmi masing-masing episode.';
+  if(String(c.rules||'')!==rules){c.rules=rules;changed++;}
+  if(!String(c.accessories||'').trim()){
+   c.accessories='Aksesori dan destar mengikuti referensi visual resmi Utusan Pangeran untuk episode yang sedang diproduksi. Tepak sirih atau kotak hantaran hanya properti adegan penyerahan pinangan sesuai storyboard.';
+   changed++;
+  }
+ }));
+ return {changed};
+}
 
 const princeLocalRepair={changed:false,details:[]};
 function encodeWorkspaceStorage(raw){return raw;}
@@ -232,10 +258,10 @@ function normalizeStructuredCharacterProfiles(p){
     /putri keenam/i.test(name)?/(biru tua|merah muda|kuning)/i.test(t):
     /mayang/i.test(name)?/(biru tua|ungu tua|merah muda)/i.test(t):
     /pangeran empang kuala/i.test(name)?/(hijau tua|hitam kehijauan|teal)/i.test(t):
-    /utusan pangeran/i.test(name)?/(hijau tua|hitam kehijauan|teal)/i.test(t):
+    /utusan pangeran/i.test(name)?(k==='1'?/(hijau|green|teal)/i.test(t):/(marun|burgundy|merah tua)/i.test(t)):
     /jin hulu sungai umai/i.test(name)?/(marun|burgundy|merah tua)/i.test(t):false;
    const duplicated= t.length>500 || /^(perempuan melayu muda|laki-laki melayu dewasa|sosok laki-laki gaib)/i.test(t);
-   if(!t||colorConflict||duplicated){ep[k]=profile.costume+' Pertahankan desain yang sama dengan referensi resmi untuk episode ini. Perubahan hanya boleh mengikuti Master Storyline yang disetujui dan harus memiliki referensi kostum episode.';changed++;}
+   if(!t||colorConflict||duplicated){const episodeCostume=/utusan pangeran/i.test(name)&&k==='2'?'Busana kerajaan Melayu berwarna hijau untuk Episode 2, sesuai keputusan produksi dan referensi visual resmi episode.':profile.costume;ep[k]=episodeCostume+' Pertahankan desain dan detail sesuai referensi resmi untuk episode ini; jangan menukar warna antar-episode.';changed++;}
   });
   c.episodeCostumes=ep;
   if(!c.referenceFront&&c.referenceImage){c.referenceFront=c.referenceImage;changed++;}
@@ -324,12 +350,12 @@ function repairAllPutriTujuhCharacters(options={}){
   ].join(' ');
   set(c,'rules',rules);
   const ep={...(c.episodeCostumes||{})};
-  const expected=Object.entries(expectedColorByName).find(([officialName])=>key.includes(officialName))?.[1]||/.*/;
+  const expectedForEpisode=k=>/utusan pangeran/i.test(key)?(k==='1'?/(marun|burgundy|merah tua)/i:/(hijau|green)/i):(Object.entries(expectedColorByName).find(([officialName])=>key.includes(officialName))?.[1]||/.*/);
   ['1','2'].forEach(k=>{
    const currentText=String(ep[k]||'').trim();
-   const hasExpectedColor=expected.test(currentText);
+   const hasExpectedColor=expectedForEpisode(k).test(currentText);
    if(duplicateText(currentText)||!hasExpectedColor||(/pangeran empang kuala/i.test(key)&&/(permata biru|ikat kepala songket merah marun)/i.test(currentText))){
-    ep[k]=profile.costume+' Pertahankan warna, potongan, motif, dan aksesori sesuai referensi resmi Episode '+k+'. Perubahan hanya jika ditetapkan dalam Master Storyline dan didukung referensi kostum yang disetujui.';
+    const episodeCostume=/utusan pangeran/i.test(key)&&k==='2'?'Busana kerajaan Melayu berwarna hijau untuk Episode 2, sesuai keputusan produksi dan referensi visual resmi episode.':profile.costume;ep[k]=episodeCostume+' Pertahankan warna, potongan, motif, dan aksesori sesuai referensi resmi Episode '+k+'. Jangan menukar warna antar-episode.';
     changed++;
    }
   });
@@ -614,37 +640,30 @@ $('#importFile').onchange=async e=>{
  try{
   if(file.size>100*1024*1024)throw new Error('File melebihi batas 100 MB. Pecah backup menjadi beberapa proyek atau kurangi ukuran gambar referensi.');
   const data=JSON.parse(await file.text());
-  const sourceProjects=data&&Array.isArray(data.projects)?data.projects:[data];
-  if(!sourceProjects.length)throw new Error('Backup tidak memiliki proyek.');
+  const sourceProjects=Array.isArray(data?.projects)?data.projects:[data];
   const validProject=p=>p&&typeof p==='object'&&!Array.isArray(p)&&typeof p.name==='string'&&p.name.trim()&&Array.isArray(p.characters)&&Array.isArray(p.clips)&&p.characters.every(c=>c&&typeof c==='object'&&!Array.isArray(c))&&p.clips.every(c=>c&&typeof c==='object'&&!Array.isArray(c));
-  if(!sourceProjects.every(validProject))throw new Error('Struktur JSON tidak valid. Setiap proyek harus memiliki nama, daftar karakter, dan daftar klip yang benar.');
+  if(!sourceProjects.length||!sourceProjects.every(validProject))throw new Error('Struktur JSON tidak valid. Setiap proyek harus memiliki nama, daftar karakter, dan daftar klip yang benar.');
+  const sourceIds=sourceProjects.map(p=>p.id).filter(Boolean);
+  if(new Set(sourceIds).size!==sourceIds.length)throw new Error('Backup memuat ID proyek ganda. Pemulihan dibatalkan agar aset tidak tertaut ke proyek yang salah.');
   const candidate=structuredClone(state),projectIdMap=new Map(),restored=[];
   const assets=Array.isArray(data.referenceAssets)?data.referenceAssets.slice():[];
-  const embeddedByData=new Map();
-  const imageFields=['referenceImage','referenceFront','referenceSide','referenceFullBody'];
+  const embeddedByData=new Map(),imageFields=['referenceImage','referenceFront','referenceSide','referenceFullBody'];
   sourceProjects.forEach(source=>{
    const p=structuredClone(source),oldProjectId=p.id;
-   p.id=oldProjectId||uid();
-   if(oldProjectId)projectIdMap.set(oldProjectId,p.id);
+   p.id=oldProjectId||uid();if(oldProjectId)projectIdMap.set(oldProjectId,p.id);
    (p.characters||[]).forEach(c=>{
     const addEmbedded=(value,label,category)=>{
-     if(typeof value!=='string'||!/^data:image\/(png|jpeg|webp);base64,/i.test(value))return;
+     if(typeof value!=='string'||!/^data:image\//i.test(value))return;
+     if(!/^data:image\/(png|jpeg|webp);base64,/i.test(value))throw new Error('Salah satu gambar karakter tertanam memiliki format tidak valid. Backup tidak diubah.');
      const embeddedKey=p.id+'::'+value;let assetId=embeddedByData.get(embeddedKey);
-     if(!assetId){
-      assetId='embedded-'+uid()+'-'+assets.length;embeddedByData.set(embeddedKey,assetId);
-      assets.push({id:assetId,projectId:p.id,title:(c.name||'Karakter')+' — '+label,category,episode:'all',clips:'',characters:c.name||'',status:'Menunggu verifikasi',note:'Dipulihkan dari referensi gambar yang tertanam dalam data karakter pada backup.',sourceType:'Foto referensi produksi',sourceName:'Backup Workspace',verifiedBy:'',createdAt:new Date().toISOString(),dataUrl:value});
-     }
+     if(!assetId){assetId='embedded-'+uid()+'-'+assets.length;embeddedByData.set(embeddedKey,assetId);assets.push({id:assetId,projectId:p.id,title:(c.name||'Karakter')+' — '+label,category,episode:'all',clips:'',characters:c.name||'',status:label==='referensi depan'?'Disetujui sebagai acuan':'Menunggu verifikasi',note:'Dipulihkan dari referensi gambar yang tertanam dalam data karakter pada backup.',sourceType:'Foto referensi produksi',sourceName:'Backup Workspace',verifiedBy:'',createdAt:new Date().toISOString(),dataUrl:value});}
     };
     imageFields.forEach(field=>{addEmbedded(c[field],field==='referenceSide'?'referensi samping':field==='referenceFullBody'?'referensi seluruh tubuh':'referensi depan','Karakter');if(typeof c[field]==='string'&&/^data:image\//i.test(c[field]))c[field]='';});
     if(c.episodeCostumeReferences&&typeof c.episodeCostumeReferences==='object'){
      Object.keys(c.episodeCostumeReferences).forEach(k=>{const value=c.episodeCostumeReferences[k];addEmbedded(value,'referensi kostum Episode '+k,'Kostum dan tekstil');if(typeof value==='string'&&/^data:image\//i.test(value))c.episodeCostumeReferences[k]='';});
     }
    });
-   const stripInlineImages=value=>{
-    if(Array.isArray(value))return value.map(stripInlineImages);
-    if(value&&typeof value==='object'){Object.keys(value).forEach(k=>{value[k]=stripInlineImages(value[k]);});return value;}
-    return typeof value==='string'&&(/^(?:data:image\/(?:png|jpeg|webp);base64,|blob:)/i.test(value))?'':value;
-   };
+   const stripInlineImages=value=>{if(Array.isArray(value))return value.map(stripInlineImages);if(value&&typeof value==='object'){Object.keys(value).forEach(k=>{value[k]=stripInlineImages(value[k]);});return value;}return typeof value==='string'&&(/^(?:data:image\/(?:png|jpeg|webp);base64,|blob:)/i.test(value))?'':value;};
    stripInlineImages(p);
    const existingIndex=candidate.projects.findIndex(x=>x.id===p.id);
    if(existingIndex>=0)candidate.projects[existingIndex]=p;else candidate.projects.push(p);
@@ -654,18 +673,16 @@ $('#importFile').onchange=async e=>{
   if(requestedActive&&candidate.projects.some(p=>p.id===requestedActive))candidate.activeProjectId=requestedActive;
   else if(restored.length)candidate.activeProjectId=restored[restored.length-1].id;
   const mappedAssets=assets.map(asset=>({...asset,projectId:projectIdMap.get(asset.projectId)||asset.projectId}));
-  let restoredAssets=0;
-  if(mappedAssets.length&&window.LPPReferenceLibrary?.importAll)restoredAssets=await window.LPPReferenceLibrary.importAll(mappedAssets);
-  else if(mappedAssets.length)throw new Error('Pustaka referensi belum siap. Muat ulang aplikasi dan coba lagi; proyek lama tidak diubah.');
-  if(!save(candidate))throw new Error('Pemulihan dibatalkan karena penyimpanan data proyek tidak cukup. Data proyek lama tetap dipertahankan; gambar referensi yang diimpor tersimpan terpisah dan aman di pustaka browser.');
-  state=candidate;
-  setView('dashboard');
-  const imageCount=restored.reduce((n,p)=>n+p.characters.filter(c=>typeof(c.referenceFront||c.referenceImage)==='string'&&!!(c.referenceFront||c.referenceImage)).length,0);
-  toast('Pemulihan berhasil: '+restored.length+' proyek diperbarui/ditambahkan tanpa duplikasi; '+restoredAssets+' gambar tersimpan di pustaka referensi.');
+  const library=window.LPPReferenceLibrary;
+  if(!library?.restoreAllSafely)throw new Error('Fitur restore bertahap belum siap. Data proyek dan gambar lama tidak diubah.');
+  const result=await library.restoreAllSafely(mappedAssets,()=>{
+   if(!save(candidate))throw new Error('Pemulihan dibatalkan karena penyimpanan data proyek tidak cukup. Data proyek lama tetap dipertahankan.');
+   state=candidate;setView('dashboard');return true;
+  });
+  toast('Pemulihan berhasil: '+restored.length+' proyek diproses; '+result.assets+' gambar referensi ditambahkan tanpa menimpa aset lama.');
   syncApprovedCharacterReferences().catch(err=>console.warn('Sinkronisasi referensi karakter ditunda:',err));
  }catch(err){toast(err.message||'File JSON tidak valid.');}
  finally{e.target.value='';}
-
 };
 /* Google Drive backup bridge: include IndexedDB reference images and preserve local state. */
 window.LPPStudioDriveBridge={
@@ -677,12 +694,43 @@ window.LPPStudioDriveBridge={
   const data=JSON.parse(raw),incoming=Array.isArray(data?.projects)?data.projects:[data];
   const valid=p=>p&&typeof p==='object'&&!Array.isArray(p)&&typeof p.name==='string'&&p.name.trim()&&Array.isArray(p.characters)&&Array.isArray(p.clips)&&p.characters.every(c=>c&&typeof c==='object'&&!Array.isArray(c))&&p.clips.every(c=>c&&typeof c==='object'&&!Array.isArray(c));
   if(!incoming.length||!incoming.every(valid))throw new Error('File backup tidak memiliki struktur proyek Lehan AI Film Studio yang valid.');
-  const candidate=structuredClone(state);
-  incoming.forEach(source=>{const copy=structuredClone(source),index=candidate.projects.findIndex(p=>p.id&&p.id===copy.id);if(index>=0)candidate.projects[index]=copy;else candidate.projects.push(copy)});
-  if(data.activeProjectId&&candidate.projects.some(p=>p.id===data.activeProjectId))candidate.activeProjectId=data.activeProjectId;
-  if(Array.isArray(data.referenceAssets)&&window.LPPReferenceLibrary?.importAll)await window.LPPReferenceLibrary.importAll(data.referenceAssets);
-  if(!save(candidate))throw new Error('Pemulihan dibatalkan: ruang penyimpanan lokal tidak cukup. Data proyek aktif tidak diganti; aset referensi yang baru diunduh mungkin perlu ditinjau.');
-  state=candidate;setView('dashboard');return {projects:incoming.length,referenceAssets:Array.isArray(data.referenceAssets)?data.referenceAssets.length:0};
+  const incomingIds=incoming.map(p=>p.id).filter(Boolean);
+  if(new Set(incomingIds).size!==incomingIds.length)throw new Error('Backup Google Drive memuat ID proyek ganda. Pemulihan dibatalkan agar aset tidak tertaut ke proyek yang salah.');
+  if(data.referenceAssets!==undefined&&!Array.isArray(data.referenceAssets))throw new Error('Daftar gambar Master Reference Library pada backup tidak valid. Data lokal tidak diubah.');
+  const candidate=structuredClone(state),projectIdMap=new Map(),restored=[],assets=Array.isArray(data.referenceAssets)?data.referenceAssets.slice():[];
+  const embeddedByData=new Map(),imageFields=['referenceImage','referenceFront','referenceSide','referenceFullBody'];
+  incoming.forEach(source=>{
+   const copy=structuredClone(source),oldProjectId=copy.id;
+   copy.id=oldProjectId||uid();if(oldProjectId)projectIdMap.set(oldProjectId,copy.id);
+   (copy.characters||[]).forEach(c=>{
+    const addEmbedded=(value,label,category)=>{
+     if(typeof value!=='string'||!/^data:image\//i.test(value))return;
+     if(!/^data:image\/(png|jpeg|webp);base64,/i.test(value))throw new Error('Salah satu gambar karakter tertanam memiliki format tidak valid. Backup tidak diubah.');
+     const key=copy.id+'::'+value;let assetId=embeddedByData.get(key);
+     if(!assetId){assetId='embedded-'+uid()+'-'+assets.length;embeddedByData.set(key,assetId);assets.push({id:assetId,projectId:copy.id,title:(c.name||'Karakter')+' — '+label,category,episode:'all',clips:'',characters:c.name||'',status:label==='referensi depan'?'Disetujui sebagai acuan':'Menunggu verifikasi',note:'Dipulihkan dari referensi gambar yang tertanam dalam data karakter pada backup.',sourceType:'Foto referensi produksi',sourceName:'Backup Workspace',verifiedBy:'',createdAt:new Date().toISOString(),dataUrl:value});}
+    };
+    imageFields.forEach(field=>{addEmbedded(c[field],field==='referenceSide'?'referensi samping':field==='referenceFullBody'?'referensi seluruh tubuh':'referensi depan','Karakter');if(typeof c[field]==='string'&&/^data:image\//i.test(c[field]))c[field]='';});
+    if(c.episodeCostumeReferences&&typeof c.episodeCostumeReferences==='object'){
+     Object.keys(c.episodeCostumeReferences).forEach(k=>{const value=c.episodeCostumeReferences[k];addEmbedded(value,'referensi kostum Episode '+k,'Kostum dan tekstil');if(typeof value==='string'&&/^data:image\//i.test(value))c.episodeCostumeReferences[k]='';});
+    }
+   });
+   const stripInlineImages=value=>{if(Array.isArray(value))return value.map(stripInlineImages);if(value&&typeof value==='object'){Object.keys(value).forEach(k=>{value[k]=stripInlineImages(value[k]);});return value;}return typeof value==='string'&&(/^(?:data:image\/(?:png|jpeg|webp);base64,|blob:)/i.test(value))?'':value;};
+   stripInlineImages(copy);
+   const index=candidate.projects.findIndex(p=>p.id===copy.id);if(index>=0)candidate.projects[index]=copy;else candidate.projects.push(copy);
+   restored.push(copy);
+  });
+  const requestedActive=data.activeProjectId?projectIdMap.get(data.activeProjectId)||data.activeProjectId:'';
+  if(requestedActive&&candidate.projects.some(p=>p.id===requestedActive))candidate.activeProjectId=requestedActive;
+  else if(restored.length)candidate.activeProjectId=restored[restored.length-1].id;
+  const mappedAssets=assets.map(asset=>({...asset,projectId:projectIdMap.get(asset.projectId)||asset.projectId}));
+  const referenceLibrary=window.LPPReferenceLibrary;
+  if(!referenceLibrary?.restoreAllSafely)throw new Error('Fitur restore bertahap belum siap. Data lokal tidak diubah.');
+  const result=await referenceLibrary.restoreAllSafely(mappedAssets,()=>{
+   if(!save(candidate))throw new Error('Pemulihan dibatalkan: ruang penyimpanan lokal tidak cukup. Data proyek aktif tidak diganti.');
+   state=candidate;setView('dashboard');return true;
+  });
+  syncApprovedCharacterReferences().catch(err=>console.warn('Sinkronisasi referensi karakter ditunda:',err));
+  return {projects:restored.length,referenceAssets:result.assets};
  }
 };
 function downloadDataUrl(name,dataUrl){const a=document.createElement('a');a.href=dataUrl;a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Referensi gambar disiapkan untuk diunduh.')}

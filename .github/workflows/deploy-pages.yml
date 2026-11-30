@@ -24,6 +24,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Validate application JavaScript
         run: node --check app.js
+      - name: Validate staged restore and Reference Library JavaScript
+        run: node --check reference-library.js
       - name: Validate Reference Library JavaScript
         run: node --check reference-library.js
       - name: Validate Google Drive integration JavaScript
