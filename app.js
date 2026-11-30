@@ -708,17 +708,12 @@ window.LPPStudioDriveBridge={
   if(data.activeProjectId&&candidate.projects.some(p=>p.id===data.activeProjectId))candidate.activeProjectId=data.activeProjectId;
   if(!Array.isArray(data.referenceAssets))throw new Error('Backup tidak menyertakan daftar gambar Master Reference Library. Data lokal tidak diubah.');
   const referenceLibrary=window.LPPReferenceLibrary;
-  if(data.referenceAssets.length&&!referenceLibrary?.importAll)throw new Error('Master Reference Library belum siap. Pemulihan dibatalkan sebelum data proyek diubah.');
-  const previousStored=localStorage.getItem(KEY);
-  if(!save(candidate))throw new Error('Pemulihan dibatalkan: ruang penyimpanan lokal tidak cukup. Data proyek aktif tidak diganti.');
-  try{
-   if(data.referenceAssets.length)await referenceLibrary.importAll(data.referenceAssets);
-  }catch(assetError){
-   try{if(previousStored===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,previousStored);}
-   catch(rollbackError){throw new Error('Pemulihan gambar gagal dan rollback data proyek perlu diperiksa. Jangan lanjutkan perubahan; buat backup perangkat sebelum mencoba lagi.');}
-   throw new Error('Pemulihan gambar gagal. Data proyek sebelumnya telah dipulihkan; tidak ada perubahan proyek yang diterapkan. Detail: '+(assetError?.message||'kesalahan IndexedDB.'));
-  }
-  state=candidate;setView('dashboard');return {projects:incoming.length,referenceAssets:data.referenceAssets.length};
+  if(!referenceLibrary?.restoreAllSafely)throw new Error('Fitur restore bertahap belum siap. Data lokal tidak diubah.');
+  const result=await referenceLibrary.restoreAllSafely(data.referenceAssets,()=>{
+   if(!save(candidate))throw new Error('Pemulihan dibatalkan: ruang penyimpanan lokal tidak cukup. Data proyek aktif tidak diganti.');
+   state=candidate;setView('dashboard');return true;
+  });
+  return {projects:incoming.length,referenceAssets:result.assets};
  }
 };
 function downloadDataUrl(name,dataUrl){const a=document.createElement('a');a.href=dataUrl;a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Referensi gambar disiapkan untuk diunduh.')}
