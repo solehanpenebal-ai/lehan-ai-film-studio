@@ -182,7 +182,7 @@ function officialCharacterReferenceAudit(p){
    const costume=norm(c.costume+' '+c.visual);
    const colors=ref.costume.filter(x=>costume.includes(norm(x)));
    if(ref.costume.length&&!colors.length)problems.push('Warna busana acuan ('+ref.costume.join('/ ')+') belum terkonfirmasi dari teks proyek');
-   const features=ref.features.filter(x=>norm(c.accessories+' '+c.hair+' '+c.visual).includes(norm(x)));
+   const featureText=Object.values(c).filter(v=>typeof v==='string').join(' '); const features=ref.features.filter(x=>norm(featureText).includes(norm(x)));
    if(ref.features.length&&!features.length)problems.push('Ciri aksesori/rambut khas belum terkonfirmasi dari teks proyek');
   }
   return {ref,c,status:problems.length?'review':'ok',detail:problems.join('; ')||'Voice mapping dan kolom wajib cocok secara tekstual dengan acuan.'};
