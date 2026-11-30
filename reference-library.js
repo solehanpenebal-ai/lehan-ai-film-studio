@@ -11,7 +11,7 @@ function isPrinceAsset(x){return /pangeran empang kuala/i.test([x?.title,x?.note
 function princeMaroonConfirmed(x){return x?.princeMaroonConfirmed===true;}
 function displayedStatus(x){return isPrinceAsset(x)&&!princeMaroonConfirmed(x)?'Perlu audit warna marun':(x.status||'Konsep');}
 function db(){if(dbPromise)return dbPromise;dbPromise=new Promise((resolve,reject)=>{const q=indexedDB.open(DB,1);q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains(STORE))q.result.createObjectStore(STORE,{keyPath:'id'});};q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);});return dbPromise;}
-function all(pid){return db().then(d=>new Promise((resolve,reject)=>{const q=d.transaction(STORE).objectStore(STORE).getAll();q.onsuccess=()=>resolve(q.result.filter(x=>x.projectId===pid).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)));q.onerror=()=>reject(q.error);}));}
+function all(pid){return db().then(d=>new Promise((resolve,reject)=>{const q=d.transaction(STORE).objectStore(STORE).getAll();q.onsuccess=()=>resolve(q.result.filter(x=>x.projectId===pid&&!String(x.id||'').startsWith('__lpp_restore_stage__')).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)));q.onerror=()=>reject(q.error);}));}
 function allAssets(){return db().then(d=>new Promise((resolve,reject)=>{const q=d.transaction(STORE).objectStore(STORE).getAll();q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);}));}
 function blobToDataUrl(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error||new Error('Gagal membaca gambar referensi.'));reader.readAsDataURL(blob);});}
 async function exportAll(){const items=(await allAssets()).filter(x=>!String(x.id||'').startsWith('__lpp_restore_stage__'));return Promise.all(items.map(async x=>({id:x.id,projectId:x.projectId,title:x.title,category:x.category,episode:x.episode,clips:x.clips,characters:x.characters||'',princeMaroonConfirmed:princeMaroonConfirmed(x),status:x.status,note:x.note,sourceType:x.sourceType,sourceName:x.sourceName,sourceUrl:x.sourceUrl,verifiedBy:x.verifiedBy,createdAt:x.createdAt,dataUrl:await blobToDataUrl(x.blob)})));}
@@ -65,11 +65,11 @@ async function restoreAllSafelyInternal(items,commitWorkspace){
  });
  const cleanup=async ids=>{if(!ids.length)return;await write(store=>ids.forEach(id=>store.delete(id)));};
  // Remove only abandoned temporary staging records from an interrupted earlier attempt.
- try{const existing=await allAssets(),stale=existing.filter(x=>typeof x.id==='string'&&x.id.startsWith('__lpp_restore_stage__')).map(x=>x.id);await cleanup(stale);}catch(error){throw new Error('Pemeriksaan staging restore sebelumnya gagal. Tidak ada data proyek yang diubah: '+(error.message||error));}
+ try{const existing=await allAssets(),stale=existing.filter(x=>typeof x.id==='string'&&x.id.startsWith('__lpp_restore_stage__')&&Number(x.restoreStagedAt||0)<Date.now()-3600000).map(x=>x.id);await cleanup(stale);}catch(error){throw new Error('Pemeriksaan staging restore sebelumnya gagal. Tidak ada data proyek yang diubah: '+(error.message||error));}
  let promoted=false;
  try{
   if(prepared.length){
-   await write(store=>prepared.forEach((item,i)=>store.add({...item,id:stagedIds[i],restoreSourceId:item.sourceId})));
+   await write(store=>prepared.forEach((item,i)=>store.add({...item,id:stagedIds[i],restoreSourceId:item.sourceId,restoreStagedAt:Date.now()})));
    await write(store=>prepared.forEach((item,i)=>{const {sourceId,...record}=item;store.add({...record,id:finalIds[i]});store.delete(stagedIds[i]);}));
    promoted=true;
   }
