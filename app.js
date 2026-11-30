@@ -128,7 +128,8 @@ function storyStudio(p){
 }
 function characterRecoveryProfile(c){
  const n=[c.name,c.id,c.characterName,c.title].filter(Boolean).join(' ').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
- if(n.includes('ratu cik sima'))return {identity:'Ratu dan penguasa Kerajaan Seri Bunga Tanjung.',face:'Wajah perempuan Melayu dewasa, tegas, anggun, matang, dan berwibawa.',hair:'Rambut hitam disanggul besar dan rapi.',body:'Postur perempuan dewasa yang anggun, tegap, dan berwibawa.',costume:'Busana kerajaan Melayu berwarna marun tua dengan sulaman dan motif tradisional emas.',accessories:'Mahkota kerajaan tinggi berornamen bunga emas, anting, kalung, dan aksesori/perhiasan kerajaan berwarna emas.',rules:'Wajah, bentuk tubuh, usia tampak, rambut hitam bersanggul, mahkota tinggi berornamen emas, busana kerajaan marun bermotif emas, serta seluruh perhiasan harus konsisten dengan Master Character Sheet Revisi 02.'};
+ const v=String(c.voice||'').trim().toLowerCase();
+ if(n.includes('ratu cik sima')||v==='gacrux')return {identity:'Ratu dan penguasa Kerajaan Seri Bunga Tanjung.',face:'Wajah perempuan Melayu dewasa, tegas, anggun, matang, dan berwibawa.',hair:'Rambut hitam disanggul besar dan rapi.',body:'Postur perempuan dewasa yang anggun, tegap, dan berwibawa.',costume:'Busana kerajaan Melayu berwarna marun tua dengan sulaman dan motif tradisional emas.',accessories:'Mahkota kerajaan tinggi berornamen bunga emas, anting, kalung, dan aksesori/perhiasan kerajaan berwarna emas.',rules:'Wajah, bentuk tubuh, usia tampak, rambut hitam bersanggul, mahkota tinggi berornamen emas, busana kerajaan marun bermotif emas, serta seluruh perhiasan harus konsisten dengan Master Character Sheet Revisi 02.'};
  if(n.includes('pangeran empang kuala')||String(c.voice||'').toLowerCase()==='alnilam')return {identity:'Pangeran dari Kerajaan Lubuk Sarang Umai.',face:'Wajah laki-laki Melayu dewasa mengikuti potret resmi Pangeran Empang Kuala. Pertahankan bentuk wajah, mata, hidung, rahang, kumis tipis, janggut tipis, dan usia tampak persis seperti referensi; jangan melakukan redesign atau mengganti identitas wajah.',hair:'Rambut hitam sebahu, tertata ke belakang seperti pada potret resmi. Ikat kepala/destar songket merah marun dengan motif emas dan permata biru di bagian depan.',body:'Postur laki-laki Melayu dewasa yang tegap, gagah, dan berwibawa; proporsi tubuh mengikuti foto referensi resmi.',costume:'Busana kebesaran kerajaan Melayu berwarna merah marun tua/burgundy dengan sulaman dan motif songket emas yang rapat dan mewah, sesuai Master Character Sheet Revisi 02. Bukan hitam kehijauan atau hijau.',accessories:'Ikat kepala songket merah marun bermotif emas dengan permata biru di bagian depan serta ikat pinggang/ornamen emas sebagaimana tampak pada referensi. Tepak sirih atau kotak hantaran hanya properti adegan bila ditetapkan storyboard, bukan aksesori permanen.',rules:'HARD IDENTITY LOCK: wajah, bentuk wajah, mata, hidung, rahang, usia tampak, rambut hitam sebahu, kumis tipis, dan janggut tipis harus konsisten dengan potret resmi. HARD COSTUME LOCK: busana kerajaan merah marun tua/burgundy bersulam emas dan ikat kepala songket merah marun bermotif emas dengan permata biru di bagian depan. Dilarang mengubah busana menjadi hijau, hitam kehijauan, teal, atau warna lain. Jangan menambah/menghilangkan aksesori yang tidak didukung referensi. Perubahan hanya boleh dilakukan jika disetujui secara eksplisit dan didukung Master Storyline serta referensi resmi.'};
  if(n.includes('mayang')||String(c.voice||'').toLowerCase()==='zephyr')return {identity:'Putri bungsu Ratu Cik Sima; perempuan Melayu muda yang anggun dan berparas cantik.',face:'Wajah perempuan Melayu muda dengan raut lembut dan anggun; pertahankan wajah persis sesuai gambar referensi Master Character Sheet Revisi 02.',hair:'Rambut hitam panjang yang ditata menjadi sanggul tradisional Melayu.',body:'Postur perempuan Melayu muda yang anggun, ramping, dan bersahaja.',costume:'Busana kerajaan Melayu berwarna kuning emas dengan motif sulaman tradisional yang rumit, kain songket panjang, dan selendang kuning emas.',accessories:'Hiasan rambut berbentuk bunga keemasan, anting emas, bros emas berhiaskan mutiara di bagian dada, serta ikat pinggang emas bermotif bunga.',rules:'Pertahankan wajah, rambut hitam panjang bersanggul, busana kuning emas, motif sulaman, kain songket, selendang, dan seluruh perhiasan sesuai Master Character Sheet Revisi 02.'};
  if(n.includes('utusan pangeran')||String(c.voice||'').toLowerCase()==='rasalgethi')return {identity:'Utusan kerajaan Pangeran Empang Kuala; wakil kerajaan yang membawa maksud pinangan kepada Kerajaan Seri Bunga Tanjung.',face:'Wajah laki-laki Melayu dewasa mengikuti potret resmi Utusan Pangeran pada Master Character Sheet Revisi 02. Pertahankan bentuk wajah, mata, hidung, kumis, janggut, dan usia tampak tanpa redesign.',hair:'Rambut hitam sebahu; bentuk dan tata rambut mengikuti potret resmi.',body:'Postur laki-laki Melayu dewasa yang tegap dan berwibawa; proporsi tubuh mengikuti foto referensi.',costume:'Busana kerajaan Melayu merah marun tua dengan sulaman dan motif songket emas, serta destar/ikat kepala marun bermotif emas sebagaimana Master Character Sheet Revisi 02. Pertahankan desain yang sama pada Episode 1 dan Episode 2 kecuali ada persetujuan perubahan tertulis.',accessories:'Destar marun bermotif songket emas, kain samping songket, dan alas kaki tradisional sebagaimana terlihat pada referensi. Tepak sirih atau kotak hantaran kerajaan berukir emas di atas kain kuning berhias rumbai hanya dibawa pada adegan penyerahan pinangan sesuai storyboard.',rules:'HARD IDENTITY LOCK: wajah, bentuk wajah, usia tampak, rambut hitam sebahu, kumis, janggut, dan postur harus konsisten dengan potret resmi. HARD COSTUME LOCK: busana kerajaan merah marun tua bersulam emas dan destar marun bermotif songket emas tetap sama lintas episode; jangan mengubahnya menjadi hijau. Hantaran adalah properti adegan, bukan aksesori permanen. Perubahan visual hanya boleh dilakukan dengan persetujuan eksplisit dan referensi resmi.'};
@@ -274,9 +275,12 @@ function repairAllPutriTujuhCharacters(options={}){
  const set=(obj,key,value)=>{if(value!=null&&!same(obj[key],value)){obj[key]=value;changed++;}};
  chars.forEach(c=>{
   checked++;
-  const name=String(c.name||'').trim();
-  const key=name.toLowerCase().replace(/\s+/g,' ');
-  const voice=voiceByName[key];
+  const storedName=String(c.name||c.characterName||c.title||'').trim();
+  const voiceStored=String(c.voice||'').trim();
+  const reverseVoice=Object.entries(voiceByName).find(([,v])=>v.toLowerCase()===voiceStored.toLowerCase())?.[0]||'';
+  const name=storedName||reverseVoice.replace(/\b\w/g,ch=>ch.toUpperCase());
+  const key=(storedName+' '+reverseVoice).toLowerCase().replace(/\s+/g,' ').trim();
+  const voice=voiceByName[storedName.toLowerCase()]||voiceByName[reverseVoice];
   if(voice)set(c,'voice',voice);
   const narrator=key==='narator';
   if(narrator){
@@ -294,9 +298,11 @@ function repairAllPutriTujuhCharacters(options={}){
    Object.entries(fields).forEach(([k,v])=>set(c,k,v));
    return;
   }
-  const profile=characterRecoveryProfile(c)||{};
-  if(!profile.identity||!profile.face||!profile.hair||!profile.body||!profile.costume||!profile.accessories||!profile.rules){
-   skipped.push(name||'(nama kosong)');
+  const profile=characterRecoveryProfile({...c,name:storedName||name,characterName:storedName||name,voice:voiceStored||voice})||{};
+  const required=['identity','face','hair','body','costume','accessories','rules'];
+  const missing=required.filter(k=>!String(profile[k]||'').trim());
+  if(missing.length){
+   skipped.push((name||'(nama kosong)')+' ['+missing.join(', ')+']');
    return;
   }
   // The named Master Character Sheet profile is authoritative for the six structured fields.
