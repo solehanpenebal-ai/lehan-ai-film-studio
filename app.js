@@ -350,7 +350,7 @@ function repairAllPutriTujuhCharacters(options={}){
   ].join(' ');
   set(c,'rules',rules);
   const ep={...(c.episodeCostumes||{})};
-  const expectedForEpisode=k=>/utusan pangeran/i.test(key)?(k==='1'?/(marun|burgundy|merah tua)/i:/(hijau|green)/i):(Object.entries(expectedColorByName).find(([officialName])=>key.includes(officialName)?.[1]||/.*/);
+  const expectedForEpisode=k=>/utusan pangeran/i.test(key)?(k==='1'?/(marun|burgundy|merah tua)/i:/(hijau|green)/i):(Object.entries(expectedColorByName).find(([officialName])=>key.includes(officialName))?.[1]||/.*/);
   ['1','2'].forEach(k=>{
    const currentText=String(ep[k]||'').trim();
    const hasExpectedColor=expectedForEpisode(k).test(currentText);
