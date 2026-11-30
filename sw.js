@@ -1,9 +1,9 @@
-const CACHE='lpp-film-studio-v114';
+const CACHE='lpp-film-studio-v115';
 const FILES=['./','./index.html','./styles.css','./reference-library.js','./narrator-studio.js','./app.js','./google-drive.js','./backup-guard.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
-  await cache.addAll(FILES);
+  await cache.addAll(FILES.map(path=>new Request(path,{cache:'reload'})));
   await self.skipWaiting();
  })());
 });
