@@ -713,6 +713,59 @@ $('#importFile').onchange=async e=>{
  }catch(err){toast(err.message||'File JSON tidak valid.');}
  finally{e.target.value='';}
 };
+
+/* Safe additive episode-package import: never replaces the project or other episodes. */
+$('#importEpisodePackageBtn').onclick=()=>$('#importEpisodePackageFile').click();
+$('#importEpisodePackageFile').onchange=async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{
+  if(file.size>25*1024*1024)throw new Error('Paket episode melebihi batas 25 MB. Referensi gambar tetap dikelola melalui Master Reference Library.');
+  const data=JSON.parse(await file.text());
+  if(data?.type!=='lehan-ai-film-studio-episode-package'||data?.schemaVersion!==1)throw new Error('Format paket episode tidak dikenali. Gunakan JSON Paket Episode Lehan AI Film Studio versi 1.');
+  const ep=data.episode,clips=data.clips;
+  if(!ep||!Number.isInteger(Number(ep.number))||Number(ep.number)<2||!String(ep.title||'').trim())throw new Error('Identitas episode tidak valid.');
+  if(!Array.isArray(clips)||clips.length!==20)throw new Error('Paket PUTRI TUJUH harus berisi tepat 20 klip. Data lokal tidak diubah.');
+  const sorted=[...clips].sort((a,b)=>Number(a.number)-Number(b.number));
+  for(let i=0;i<20;i++){
+   const c=sorted[i];
+   if(Number(c.number)!==i+1||Number(c.duration)!==10||!String(c.title||'').trim())throw new Error('Validasi gagal pada klip '+String(i+1).padStart(2,'0')+'. Paket harus memiliki nomor 01–20, judul, dan durasi 10 detik.');
+   if(c.characterNames!==undefined&&!Array.isArray(c.characterNames))throw new Error('Daftar karakter pada klip '+(i+1)+' tidak valid.');
+   if(c.voiceCharacterNames!==undefined&&!Array.isArray(c.voiceCharacterNames))throw new Error('Daftar voice mapping pada klip '+(i+1)+' tidak valid.');
+  }
+  const target=project();
+  if(!target||!/putri tujuh/i.test(target.name||''))throw new Error('Pilih proyek PUTRI TUJUH yang akan menerima paket, lalu ulangi impor. Proyek lain tidak disentuh.');
+  const expected=String(data.targetProjectNameIncludes||'PUTRI TUJUH').trim().toLocaleLowerCase('id');
+  if(!String(target.name||'').toLocaleLowerCase('id').includes(expected))throw new Error('Nama proyek aktif tidak cocok dengan target paket: '+expected+'.');
+  const existingClips=(target.clips||[]).filter(c=>Number(c.episodeNumber||1)===Number(ep.number));
+  if(existingClips.length)throw new Error('Episode '+ep.number+' sudah memiliki '+existingClips.length+' klip. Impor dibatalkan agar tidak menggandakan atau menimpa storyboard.');
+  const characterByName=new Map((target.characters||[]).map(c=>[String(c.name||'').trim().toLocaleLowerCase('id'),c.id]));
+  const missingNames=new Set();
+  const imported=sorted.map(c=>{
+   const mapNames=(names,label)=>{
+    const ids=(names||[]).map(name=>{const id=characterByName.get(String(name).trim().toLocaleLowerCase('id'));if(!id)missingNames.add(String(name));return id;});
+    return [...new Set(ids.filter(Boolean))];
+   };
+   const characterIds=mapNames(c.characterNames,'characterNames');
+   const voiceCharacterIds=mapNames(c.voiceCharacterNames,'voiceCharacterNames');
+   return {...c,id:uid(),episodeNumber:Number(ep.number),episodeTitle:String(ep.title).trim(),number:Number(c.number),duration:10,characterIds,voiceCharacterIds};
+  });
+  if(missingNames.size)throw new Error('Karakter berikut tidak ditemukan di Master Character proyek aktif: '+[...missingNames].join(', ')+'. Impor dibatalkan; lengkapi Master Character terlebih dahulu.');
+  const confirmed=window.confirm('Impor '+imported.length+' klip ke '+target.name+' — Episode '+ep.number+' "'+ep.title+'" ?\n\nEpisode lain dan seluruh klip yang sudah ada tidak akan diubah. Episode ini hanya dapat diimpor jika belum memiliki klip.');
+  if(!confirmed)return;
+  const candidate=structuredClone(state),destination=candidate.projects.find(p=>p.id===target.id);
+  if(!destination)throw new Error('Proyek tujuan tidak ditemukan dalam workspace. Data lokal tidak diubah.');
+  if(!Array.isArray(destination.episodes))destination.episodes=[];
+  let destinationEpisode=destination.episodes.find(x=>Number(x.number)===Number(ep.number));
+  if(!destinationEpisode){destinationEpisode={id:uid(),number:Number(ep.number),title:String(ep.title).trim(),status:'planning'};destination.episodes.push(destinationEpisode);}
+  Object.assign(destinationEpisode,{title:String(ep.title).trim(),synopsis:String(ep.synopsis||''),masterStoryline:String(ep.masterStoryline||''),outline:String(ep.outline||''),status:String(ep.status||'planning'),notes:String(ep.notes||'')});
+  destination.clips=[...(destination.clips||[]),...imported];
+  if(!save(candidate))throw new Error('Penyimpanan gagal. Workspace sebelumnya dipertahankan.');
+  state=candidate;editingEpisodeId=destinationEpisode.id;setView('story');render();
+  toast('Paket Episode '+ep.number+' berhasil diimpor: 20 klip ditambahkan. Episode lain tetap utuh.');
+ }catch(err){toast(err.message||'Paket episode tidak valid. Tidak ada perubahan yang diterapkan.');}
+ finally{e.target.value='';}
+};
+
 /* Google Drive backup bridge: include IndexedDB reference images and preserve local state. */
 window.LPPStudioDriveBridge={
  async exportWorkspace(){
