@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const DB='lpp-film-reference-library-v1', STORE='assets';
-let dbPromise=null, objectUrls=[], approvedObjectUrls=new Map();
+let dbPromise=null, objectUrls=[], approvedObjectUrls=new Map(), restoreInFlight=false;
 const CATEGORIES=['Arsitektur','Lokasi','Geografi dan lingkungan','Flora dan fauna','Adat dan upacara','Properti adat','Karakter','Kostum dan tekstil','Warna dan tekstur','Storyboard','Lainnya'];
 const STATUSES=['Konsep','Menunggu verifikasi','Terverifikasi','Disetujui sebagai acuan','Arsip'];
 const SOURCE_TYPES=['Belum dicatat','Sumber resmi / arsip','Dokumentasi lapangan','Referensi museum / budaya','Publikasi ilmiah','Foto referensi produksi','Konsep / ilustrasi AI','Sumber lainnya'];
@@ -14,7 +14,7 @@ function db(){if(dbPromise)return dbPromise;dbPromise=new Promise((resolve,rejec
 function all(pid){return db().then(d=>new Promise((resolve,reject)=>{const q=d.transaction(STORE).objectStore(STORE).getAll();q.onsuccess=()=>resolve(q.result.filter(x=>x.projectId===pid).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)));q.onerror=()=>reject(q.error);}));}
 function allAssets(){return db().then(d=>new Promise((resolve,reject)=>{const q=d.transaction(STORE).objectStore(STORE).getAll();q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);}));}
 function blobToDataUrl(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error||new Error('Gagal membaca gambar referensi.'));reader.readAsDataURL(blob);});}
-async function exportAll(){const items=await allAssets();return Promise.all(items.map(async x=>({id:x.id,projectId:x.projectId,title:x.title,category:x.category,episode:x.episode,clips:x.clips,characters:x.characters||'',princeMaroonConfirmed:princeMaroonConfirmed(x),status:x.status,note:x.note,sourceType:x.sourceType,sourceName:x.sourceName,sourceUrl:x.sourceUrl,verifiedBy:x.verifiedBy,createdAt:x.createdAt,dataUrl:await blobToDataUrl(x.blob)})));}
+async function exportAll(){const items=(await allAssets()).filter(x=>!String(x.id||'').startsWith('__lpp_restore_stage__'));return Promise.all(items.map(async x=>({id:x.id,projectId:x.projectId,title:x.title,category:x.category,episode:x.episode,clips:x.clips,characters:x.characters||'',princeMaroonConfirmed:princeMaroonConfirmed(x),status:x.status,note:x.note,sourceType:x.sourceType,sourceName:x.sourceName,sourceUrl:x.sourceUrl,verifiedBy:x.verifiedBy,createdAt:x.createdAt,dataUrl:await blobToDataUrl(x.blob)})));}
 async function findApprovedCharacterReference(projectId,characterName){
  const normalize=v=>String(v||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
  const target=normalize(characterName);if(!projectId||!target)return '';
@@ -42,7 +42,7 @@ async function importAll(items){if(!Array.isArray(items))throw new Error('Daftar
 /* Staged restore: never overwrite existing reference IDs. All incoming blobs are
    decoded before writes; promotion is one IndexedDB transaction. Workspace
    metadata is committed only after the new assets are safely promoted. */
-async function restoreAllSafely(items,commitWorkspace){
+async function restoreAllSafelyInternal(items,commitWorkspace){
  if(!Array.isArray(items))throw new Error('Daftar aset referensi tidak valid.');
  if(typeof commitWorkspace!=='function')throw new Error('Fungsi commit workspace tidak tersedia.');
  const prepared=[];
@@ -79,6 +79,13 @@ async function restoreAllSafely(items,commitWorkspace){
   try{await cleanup(promoted?finalIds:stagedIds);}catch(cleanupError){throw new Error('Restore gagal dan pembersihan aset sementara belum tuntas. Aset lama tidak ditimpa; periksa kesehatan backup sebelum mencoba ulang. Detail: '+(cleanupError.message||cleanupError));}
   throw error;
  }
+}
+
+async function restoreAllSafely(items,commitWorkspace){
+ if(restoreInFlight)throw new Error('Pemulihan lain sedang berjalan. Tunggu hingga selesai sebelum mencoba lagi.');
+ restoreInFlight=true;
+ try{return await restoreAllSafelyInternal(items,commitWorkspace);}
+ finally{restoreInFlight=false;}
 }
 
 function put(x){return db().then(d=>new Promise((resolve,reject)=>{const t=d.transaction(STORE,'readwrite');t.objectStore(STORE).put(x);t.oncomplete=resolve;t.onerror=()=>reject(t.error);}));}
