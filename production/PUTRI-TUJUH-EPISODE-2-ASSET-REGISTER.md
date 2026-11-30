@@ -104,3 +104,59 @@ Episode 2 baru siap masuk storyboard dan prompt setelah:
 ## 9. Batas lingkup
 
 Dokumen ini hanya untuk Episode 2 — Pinangan dari Negeri Seberang. Episode 1 sudah diproduksi dan dipublikasikan. Jangan mengubah episode tersebut sebagai bagian pekerjaan ini. Jika referensi Episode 1 diperlukan untuk kesinambungan, baca saja tanpa mengubahnya.
+
+## 10. Approved 20-clip Master Storyline sequence
+
+The following titles and order are retrieved from the previously finalized Episode 2 storyline (28 November 2026). Preserve this sequence; do not rewrite Episode 1.
+
+| Clip | Approved scene title | Main asset needs to map |
+|---:|---|---|
+| 01 | Perintah Sang Pangeran | Pangeran Empang Kuala; palace/royal interior only as supported by the approved scene |
+| 02 | Tepak Sirih Kebesaran | Tepak sirih closed/open design; ceremonial presentation items |
+| 03 | Amanah Kerajaan | Pangeran Empang Kuala; Utusan Pangeran; any visible handover prop |
+| 04 | Meninggalkan Empang Kuala | Utusan Pangeran; departure environment/transport as specified in the approved scene |
+| 05 | Perjalanan ke Negeri Seri Bunga Tanjung | Utusan Pangeran; route/environment reference |
+| 06 | Istana Seri Bunga Tanjung | Approved palace exterior / establishing reference |
+| 07 | Kedatangan Utusan di Gerbang Istana | Utusan Pangeran; palace gate and guards only if specified |
+| 08 | Menghadap Ratu Cik Sima | Ratu Cik Sima; Utusan Pangeran; approved audience space |
+| 09 | Sambutan Sang Ratu | Ratu Cik Sima; Utusan Pangeran; audience space |
+| 10 | Penyampaian Pinangan | Ratu Cik Sima; Utusan Pangeran; tepak sirih and dulang |
+| 11 | Tepak Sirih Diterima | Tepak sirih; dulang; receiving hands/characters per approved scene |
+| 12 | Tujuh Buah Combol | Complete arrangement of exactly seven combol |
+| 13 | Isi Combol Terbesar | Close reference of the single filled combol containing pinang and gambir |
+| 14 | Enam Combol Kosong | Exactly six empty combol; no added contents |
+| 15 | Adat Tujuh Putri | Ratu Cik Sima and the seven princesses, including the approved character designs |
+| 16 | Utusan Memahami Isyarat Adat | Utusan Pangeran; seven-combol visual continuity if shown |
+| 17 | Jawaban Ratu Cik Sima | Ratu Cik Sima; seven-princess order/relationship must follow the approved storyline |
+| 18 | Utusan Menerima Jawaban | Utusan Pangeran; Ratu Cik Sima if both are visible |
+| 19 | Kembali ke Empang Kuala | Utusan Pangeran; return-route environment |
+| 20 | Kabar yang Membawa Amarah | Pangeran Empang Kuala; maroon costume; emotional continuity |
+
+This table records scene titles and only the asset relationships that are directly implied by those titles and the known story beats. Final visible-character assignments, shot design, and exact location details must still be checked against the full approved clip descriptions before prompt writing.
+
+## 11. Master Character Sheet Revisi 02 — voice mapping
+
+| Character | Voice mapping |
+|---|---|
+| Ratu Cik Sima | Gacrux |
+| Pangeran Empang Kuala | Alnilam |
+| Utusan Pangeran | Rasalgethi |
+| Putri Pertama | Kore |
+| Putri Kedua | Sulafat |
+| Putri Ketiga | Erinome |
+| Putri Keempat | Aoede |
+| Putri Kelima | Laomedeia |
+| Putri Keenam | Leda |
+| Mayang Sari / Putri Ketujuh | Zephyr |
+| Narrator | Charon — narration is added separately in CapCut |
+
+Ratu Cik Sima's recorded visual continuity includes a black sanggul, crown, and maroon-gold royal costume. Other face, costume and accessory details must be taken from Master Character Sheet Revisi 02, not reconstructed from memory.
+
+## 12. Global visual continuity
+
+- Exactly seven princesses. Preserve the official order: Putri Pertama through Putri Keenam, then Mayang Sari as Putri Ketujuh.
+- Use the established Muted Earthy Historical Cinema palette.
+- Keep the prince maroon and the envoy dark green in every Episode 2 appearance.
+- Keep the seven-combol count and contents exact in every applicable shot.
+- Narrator Charon is not a visible character and must not be included as Google Flow narrator audio.
+- Character dialogue uses Bahasa Melayu Pesisir and the voice mapping above.
