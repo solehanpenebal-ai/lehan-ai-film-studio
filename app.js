@@ -640,37 +640,30 @@ $('#importFile').onchange=async e=>{
  try{
   if(file.size>100*1024*1024)throw new Error('File melebihi batas 100 MB. Pecah backup menjadi beberapa proyek atau kurangi ukuran gambar referensi.');
   const data=JSON.parse(await file.text());
-  const sourceProjects=data&&Array.isArray(data.projects)?data.projects:[data];
-  if(!sourceProjects.length)throw new Error('Backup tidak memiliki proyek.');
+  const sourceProjects=Array.isArray(data?.projects)?data.projects:[data];
   const validProject=p=>p&&typeof p==='object'&&!Array.isArray(p)&&typeof p.name==='string'&&p.name.trim()&&Array.isArray(p.characters)&&Array.isArray(p.clips)&&p.characters.every(c=>c&&typeof c==='object'&&!Array.isArray(c))&&p.clips.every(c=>c&&typeof c==='object'&&!Array.isArray(c));
-  if(!sourceProjects.every(validProject))throw new Error('Struktur JSON tidak valid. Setiap proyek harus memiliki nama, daftar karakter, dan daftar klip yang benar.');
+  if(!sourceProjects.length||!sourceProjects.every(validProject))throw new Error('Struktur JSON tidak valid. Setiap proyek harus memiliki nama, daftar karakter, dan daftar klip yang benar.');
+  const sourceIds=sourceProjects.map(p=>p.id).filter(Boolean);
+  if(new Set(sourceIds).size!==sourceIds.length)throw new Error('Backup memuat ID proyek ganda. Pemulihan dibatalkan agar aset tidak tertaut ke proyek yang salah.');
   const candidate=structuredClone(state),projectIdMap=new Map(),restored=[];
   const assets=Array.isArray(data.referenceAssets)?data.referenceAssets.slice():[];
-  const embeddedByData=new Map();
-  const imageFields=['referenceImage','referenceFront','referenceSide','referenceFullBody'];
+  const embeddedByData=new Map(),imageFields=['referenceImage','referenceFront','referenceSide','referenceFullBody'];
   sourceProjects.forEach(source=>{
    const p=structuredClone(source),oldProjectId=p.id;
-   p.id=oldProjectId||uid();
-   if(oldProjectId)projectIdMap.set(oldProjectId,p.id);
+   p.id=oldProjectId||uid();if(oldProjectId)projectIdMap.set(oldProjectId,p.id);
    (p.characters||[]).forEach(c=>{
     const addEmbedded=(value,label,category)=>{
-     if(typeof value!=='string'||!/^data:image\/(png|jpeg|webp);base64,/i.test(value))return;
+     if(typeof value!=='string'||!/^data:image\\//i.test(value))return;
+     if(!/^data:image\\/(png|jpeg|webp);base64,/i.test(value))throw new Error('Salah satu gambar karakter tertanam memiliki format tidak valid. Backup tidak diubah.');
      const embeddedKey=p.id+'::'+value;let assetId=embeddedByData.get(embeddedKey);
-     if(!assetId){
-      assetId='embedded-'+uid()+'-'+assets.length;embeddedByData.set(embeddedKey,assetId);
-      assets.push({id:assetId,projectId:p.id,title:(c.name||'Karakter')+' — '+label,category,episode:'all',clips:'',characters:c.name||'',status:'Menunggu verifikasi',note:'Dipulihkan dari referensi gambar yang tertanam dalam data karakter pada backup.',sourceType:'Foto referensi produksi',sourceName:'Backup Workspace',verifiedBy:'',createdAt:new Date().toISOString(),dataUrl:value});
-     }
+     if(!assetId){assetId='embedded-'+uid()+'-'+assets.length;embeddedByData.set(embeddedKey,assetId);assets.push({id:assetId,projectId:p.id,title:(c.name||'Karakter')+' — '+label,category,episode:'all',clips:'',characters:c.name||'',status:'Menunggu verifikasi',note:'Dipulihkan dari referensi gambar yang tertanam dalam data karakter pada backup.',sourceType:'Foto referensi produksi',sourceName:'Backup Workspace',verifiedBy:'',createdAt:new Date().toISOString(),dataUrl:value});}
     };
-    imageFields.forEach(field=>{addEmbedded(c[field],field==='referenceSide'?'referensi samping':field==='referenceFullBody'?'referensi seluruh tubuh':'referensi depan','Karakter');if(typeof c[field]==='string'&&/^data:image\//i.test(c[field]))c[field]='';});
+    imageFields.forEach(field=>{addEmbedded(c[field],field==='referenceSide'?'referensi samping':field==='referenceFullBody'?'referensi seluruh tubuh':'referensi depan','Karakter');if(typeof c[field]==='string'&&/^data:image\\//i.test(c[field]))c[field]='';});
     if(c.episodeCostumeReferences&&typeof c.episodeCostumeReferences==='object'){
-     Object.keys(c.episodeCostumeReferences).forEach(k=>{const value=c.episodeCostumeReferences[k];addEmbedded(value,'referensi kostum Episode '+k,'Kostum dan tekstil');if(typeof value==='string'&&/^data:image\//i.test(value))c.episodeCostumeReferences[k]='';});
+     Object.keys(c.episodeCostumeReferences).forEach(k=>{const value=c.episodeCostumeReferences[k];addEmbedded(value,'referensi kostum Episode '+k,'Kostum dan tekstil');if(typeof value==='string'&&/^data:image\\//i.test(value))c.episodeCostumeReferences[k]='';});
     }
    });
-   const stripInlineImages=value=>{
-    if(Array.isArray(value))return value.map(stripInlineImages);
-    if(value&&typeof value==='object'){Object.keys(value).forEach(k=>{value[k]=stripInlineImages(value[k]);});return value;}
-    return typeof value==='string'&&(/^(?:data:image\/(?:png|jpeg|webp);base64,|blob:)/i.test(value))?'':value;
-   };
+   const stripInlineImages=value=>{if(Array.isArray(value))return value.map(stripInlineImages);if(value&&typeof value==='object'){Object.keys(value).forEach(k=>{value[k]=stripInlineImages(value[k]);});return value;}return typeof value==='string'&&(/^(?:data:image\\/(?:png|jpeg|webp);base64,|blob:)/i.test(value))?'':value;};
    stripInlineImages(p);
    const existingIndex=candidate.projects.findIndex(x=>x.id===p.id);
    if(existingIndex>=0)candidate.projects[existingIndex]=p;else candidate.projects.push(p);
@@ -680,19 +673,17 @@ $('#importFile').onchange=async e=>{
   if(requestedActive&&candidate.projects.some(p=>p.id===requestedActive))candidate.activeProjectId=requestedActive;
   else if(restored.length)candidate.activeProjectId=restored[restored.length-1].id;
   const mappedAssets=assets.map(asset=>({...asset,projectId:projectIdMap.get(asset.projectId)||asset.projectId}));
-  let restoredAssets=0;
-  if(mappedAssets.length&&window.LPPReferenceLibrary?.importAll)restoredAssets=await window.LPPReferenceLibrary.importAll(mappedAssets);
-  else if(mappedAssets.length)throw new Error('Pustaka referensi belum siap. Muat ulang aplikasi dan coba lagi; proyek lama tidak diubah.');
-  if(!save(candidate))throw new Error('Pemulihan dibatalkan karena penyimpanan data proyek tidak cukup. Data proyek lama tetap dipertahankan; gambar referensi yang diimpor tersimpan terpisah dan aman di pustaka browser.');
-  state=candidate;
-  setView('dashboard');
-  const imageCount=restored.reduce((n,p)=>n+p.characters.filter(c=>typeof(c.referenceFront||c.referenceImage)==='string'&&!!(c.referenceFront||c.referenceImage)).length,0);
-  toast('Pemulihan berhasil: '+restored.length+' proyek diperbarui/ditambahkan tanpa duplikasi; '+restoredAssets+' gambar tersimpan di pustaka referensi.');
+  const library=window.LPPReferenceLibrary;
+  if(!library?.restoreAllSafely)throw new Error('Fitur restore bertahap belum siap. Data proyek dan gambar lama tidak diubah.');
+  const result=await library.restoreAllSafely(mappedAssets,()=>{
+   if(!save(candidate))throw new Error('Pemulihan dibatalkan karena penyimpanan data proyek tidak cukup. Data proyek lama tetap dipertahankan.');
+   state=candidate;setView('dashboard');return true;
+  });
+  toast('Pemulihan berhasil: '+restored.length+' proyek diproses; '+result.assets+' gambar referensi ditambahkan tanpa menimpa aset lama.');
   syncApprovedCharacterReferences().catch(err=>console.warn('Sinkronisasi referensi karakter ditunda:',err));
  }catch(err){toast(err.message||'File JSON tidak valid.');}
  finally{e.target.value='';}
-
-};
+}
 /* Google Drive backup bridge: include IndexedDB reference images and preserve local state. */
 window.LPPStudioDriveBridge={
  async exportWorkspace(){
