@@ -39,6 +39,48 @@ async function findApprovedCharacterReference(projectId,characterName){
  return approvedObjectUrls.get(key);
 }
 async function importAll(items){if(!Array.isArray(items))throw new Error('Daftar aset referensi tidak valid.');const prepared=[];for(const x of items){if(!x||typeof x.id!=='string'||typeof x.projectId!=='string'||typeof x.dataUrl!=='string'||!/^data:image\/(png|jpeg|webp);base64,/i.test(x.dataUrl))throw new Error('Format salah satu gambar referensi pada backup tidak valid.');const response=await fetch(x.dataUrl);if(!response.ok)throw new Error('Gagal membaca salah satu gambar referensi dari backup.');const blob=await response.blob();if(!/^image\/(png|jpeg|webp)$/i.test(blob.type))throw new Error('Tipe file gambar referensi tidak didukung.');const activeProjectId=window.__lppProjectForReferences?.id||'';prepared.push({id:x.id,projectId:x.projectId==='__ACTIVE_PROJECT__'&&activeProjectId?activeProjectId:x.projectId,title:x.title||'Referensi',category:x.category||'Lainnya',episode:x.episode||'all',clips:x.clips||'',characters:x.characters||'',princeMaroonConfirmed:x.princeMaroonConfirmed===true,status:x.status||'Konsep',note:x.note||'',sourceType:x.sourceType||'Belum dicatat',sourceName:x.sourceName||'',sourceUrl:x.sourceUrl||'',verifiedBy:x.verifiedBy||'',createdAt:x.createdAt||new Date().toISOString(),blob});}if(!prepared.length)return 0;const d=await db();await new Promise((resolve,reject)=>{const tx=d.transaction(STORE,'readwrite'),store=tx.objectStore(STORE);prepared.forEach(item=>store.put(item));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error('Transaksi pemulihan gambar gagal.'));tx.onabort=()=>reject(tx.error||new Error('Pemulihan gambar dibatalkan.'));});return prepared.length;}
+/* Staged restore: never overwrite existing reference IDs. All incoming blobs are
+   decoded before writes; promotion is one IndexedDB transaction. Workspace
+   metadata is committed only after the new assets are safely promoted. */
+async function restoreAllSafely(items,commitWorkspace){
+ if(!Array.isArray(items))throw new Error('Daftar aset referensi tidak valid.');
+ if(typeof commitWorkspace!=='function')throw new Error('Fungsi commit workspace tidak tersedia.');
+ const prepared=[];
+ for(const x of items){
+  if(!x||typeof x.id!=='string'||typeof x.projectId!=='string'||typeof x.dataUrl!=='string'||!/^data:image\/(png|jpeg|webp);base64,/i.test(x.dataUrl))throw new Error('Format salah satu gambar referensi pada backup tidak valid.');
+  const response=await fetch(x.dataUrl);
+  if(!response.ok)throw new Error('Gagal membaca salah satu gambar referensi dari backup.');
+  const blob=await response.blob();
+  if(!/^image\/(png|jpeg|webp)$/i.test(blob.type))throw new Error('Tipe file gambar referensi tidak didukung.');
+  const activeProjectId=window.__lppProjectForReferences?.id||'';
+  prepared.push({sourceId:x.id,id:'',projectId:x.projectId==='__ACTIVE_PROJECT__'&&activeProjectId?activeProjectId:x.projectId,title:x.title||'Referensi',category:x.category||'Lainnya',episode:x.episode||'all',clips:x.clips||'',characters:x.characters||'',princeMaroonConfirmed:x.princeMaroonConfirmed===true,status:x.status||'Konsep',note:x.note||'',sourceType:x.sourceType||'Belum dicatat',sourceName:x.sourceName||'',sourceUrl:x.sourceUrl||'',verifiedBy:x.verifiedBy||'',createdAt:x.createdAt||new Date().toISOString(),blob});
+ }
+ const d=await db(),storeName=STORE,token='r'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+ const stagedIds=prepared.map((_,i)=>'__lpp_restore_stage__'+token+'_'+i);
+ const finalIds=prepared.map((x,i)=>'restore-'+token+'-'+i+'-'+x.sourceId.replace(/[^a-zA-Z0-9_-]/g,'_').slice(0,48));
+ const write=(operations)=>new Promise((resolve,reject)=>{
+  const tx=d.transaction(storeName,'readwrite'),store=tx.objectStore(storeName);
+  try{operations(store);}catch(error){try{tx.abort();}catch(_){}reject(error);return;}
+  tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error('Transaksi IndexedDB gagal.'));tx.onabort=()=>reject(tx.error||new Error('Transaksi IndexedDB dibatalkan.'));
+ });
+ const cleanup=async ids=>{if(!ids.length)return;await write(store=>ids.forEach(id=>store.delete(id)));};
+ // Remove only abandoned temporary staging records from an interrupted earlier attempt.
+ try{const existing=await allAssets(),stale=existing.filter(x=>typeof x.id==='string'&&x.id.startsWith('__lpp_restore_stage__')).map(x=>x.id);await cleanup(stale);}catch(error){throw new Error('Pemeriksaan staging restore sebelumnya gagal. Tidak ada data proyek yang diubah: '+(error.message||error));}
+ let promoted=false;
+ try{
+  if(prepared.length){
+   await write(store=>prepared.forEach((item,i)=>store.add({...item,id:stagedIds[i],restoreSourceId:item.sourceId})));
+   await write(store=>prepared.forEach((item,i)=>{const {sourceId,...record}=item;store.add({...record,id:finalIds[i]});store.delete(stagedIds[i]);}));
+   promoted=true;
+  }
+  const result=await commitWorkspace({assets:prepared.length,assetIds:finalIds.slice()});
+  return {assets:prepared.length,assetIds:finalIds.slice(),result};
+ }catch(error){
+  try{await cleanup(promoted?finalIds:stagedIds);}catch(cleanupError){throw new Error('Restore gagal dan pembersihan aset sementara belum tuntas. Aset lama tidak ditimpa; periksa kesehatan backup sebelum mencoba ulang. Detail: '+(cleanupError.message||cleanupError));}
+  throw error;
+ }
+}
+
 function put(x){return db().then(d=>new Promise((resolve,reject)=>{const t=d.transaction(STORE,'readwrite');t.objectStore(STORE).put(x);t.oncomplete=resolve;t.onerror=()=>reject(t.error);}));}
 function del(id){return db().then(d=>new Promise((resolve,reject)=>{const t=d.transaction(STORE,'readwrite');t.objectStore(STORE).delete(id);t.oncomplete=resolve;t.onerror=()=>reject(t.error);}));}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -90,5 +132,5 @@ document.addEventListener('change',async e=>{if(['refFilterCategory','refFilterE
  document.getElementById('refTitle').value='';document.getElementById('refNote').value='';document.getElementById('refCharacters').value='';document.getElementById('refPrinceMaroonConfirmed').checked=false;await renderAssets(window.__lppProjectForReferences);if(window.toast)toast(files.length+' gambar tersimpan di Master Reference Library.');
  }catch(err){alert('Gagal menyimpan gambar: '+err.message);}
 });
-window.LPPReferenceLibrary={page:function(p){window.__lppProjectForReferences=p;return page(p);},render:function(p){window.__lppProjectForReferences=p;renderAssets(p);},exportAll:exportAll,importAll:importAll,findApprovedCharacterReference:findApprovedCharacterReference};
+window.LPPReferenceLibrary={page:function(p){window.__lppProjectForReferences=p;return page(p);},render:function(p){window.__lppProjectForReferences=p;renderAssets(p);},exportAll:exportAll,importAll:importAll,restoreAllSafely:restoreAllSafely,findApprovedCharacterReference:findApprovedCharacterReference};
 })();
