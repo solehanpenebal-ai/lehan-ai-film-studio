@@ -694,6 +694,8 @@ window.LPPStudioDriveBridge={
   const data=JSON.parse(raw),incoming=Array.isArray(data?.projects)?data.projects:[data];
   const valid=p=>p&&typeof p==='object'&&!Array.isArray(p)&&typeof p.name==='string'&&p.name.trim()&&Array.isArray(p.characters)&&Array.isArray(p.clips)&&p.characters.every(c=>c&&typeof c==='object'&&!Array.isArray(c))&&p.clips.every(c=>c&&typeof c==='object'&&!Array.isArray(c));
   if(!incoming.length||!incoming.every(valid))throw new Error('File backup tidak memiliki struktur proyek Lehan AI Film Studio yang valid.');
+  const incomingIds=incoming.map(p=>p.id).filter(Boolean);
+  if(new Set(incomingIds).size!==incomingIds.length)throw new Error('Backup Google Drive memuat ID proyek ganda. Pemulihan dibatalkan agar aset tidak tertaut ke proyek yang salah.');
   if(data.referenceAssets!==undefined&&!Array.isArray(data.referenceAssets))throw new Error('Daftar gambar Master Reference Library pada backup tidak valid. Data lokal tidak diubah.');
   const candidate=structuredClone(state),projectIdMap=new Map(),restored=[],assets=Array.isArray(data.referenceAssets)?data.referenceAssets.slice():[];
   const embeddedByData=new Map(),imageFields=['referenceImage','referenceFront','referenceSide','referenceFullBody'];
