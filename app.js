@@ -656,7 +656,7 @@ $('#importFile').onchange=async e=>{
      if(typeof value!=='string'||!/^data:image\//i.test(value))return;
      if(!/^data:image\/(png|jpeg|webp);base64,/i.test(value))throw new Error('Salah satu gambar karakter tertanam memiliki format tidak valid. Backup tidak diubah.');
      const embeddedKey=p.id+'::'+value;let assetId=embeddedByData.get(embeddedKey);
-     if(!assetId){assetId='embedded-'+uid()+'-'+assets.length;embeddedByData.set(embeddedKey,assetId);assets.push({id:assetId,projectId:p.id,title:(c.name||'Karakter')+' — '+label,category,episode:'all',clips:'',characters:c.name||'',status:'Menunggu verifikasi',note:'Dipulihkan dari referensi gambar yang tertanam dalam data karakter pada backup.',sourceType:'Foto referensi produksi',sourceName:'Backup Workspace',verifiedBy:'',createdAt:new Date().toISOString(),dataUrl:value});}
+     if(!assetId){assetId='embedded-'+uid()+'-'+assets.length;embeddedByData.set(embeddedKey,assetId);assets.push({id:assetId,projectId:p.id,title:(c.name||'Karakter')+' — '+label,category,episode:'all',clips:'',characters:c.name||'',status:label==='referensi depan'?'Disetujui sebagai acuan':'Menunggu verifikasi',note:'Dipulihkan dari referensi gambar yang tertanam dalam data karakter pada backup.',sourceType:'Foto referensi produksi',sourceName:'Backup Workspace',verifiedBy:'',createdAt:new Date().toISOString(),dataUrl:value});}
     };
     imageFields.forEach(field=>{addEmbedded(c[field],field==='referenceSide'?'referensi samping':field==='referenceFullBody'?'referensi seluruh tubuh':'referensi depan','Karakter');if(typeof c[field]==='string'&&/^data:image\//i.test(c[field]))c[field]='';});
     if(c.episodeCostumeReferences&&typeof c.episodeCostumeReferences==='object'){
