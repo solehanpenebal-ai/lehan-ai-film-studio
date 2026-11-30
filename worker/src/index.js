@@ -113,7 +113,7 @@ export default {
     if (!isVoiceList && !isSpeech && !isChat) return json({ error: "Not found" }, 404);
 
     const declaredLength = Number(request.headers.get("content-length") || 0);
-    if (declaredLength > (isSpeech ? 16000 : MAX_BODY_BYTES)) return json({ error: "Request too large" }, 413);
+    if (declaredLength > (isSpeech ? 24000 : MAX_BODY_BYTES)) return json({ error: "Request too large" }, 413);
     if ((isSpeech || isChat) && !request.headers.get("content-type")?.includes("application/json")) return json({ error: "JSON required" }, 415);
 
     try {
@@ -138,7 +138,7 @@ export default {
         }
 
         const rawTts = await request.text();
-        if (new TextEncoder().encode(rawTts).byteLength > 16000) return json({ error: "Request too large" }, 413);
+        if (new TextEncoder().encode(rawTts).byteLength > 24000) return json({ error: "Request too large" }, 413);
         const input = JSON.parse(rawTts);
         const text = typeof input.text === "string" ? input.text.trim() : "";
         const voiceId = typeof input.voiceId === "string" ? input.voiceId.trim() : "";
