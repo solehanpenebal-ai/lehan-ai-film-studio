@@ -16,7 +16,33 @@ let state=load();let editingProject=null,editingCharacter=null,editingClip=null,
 function repairPrinceEmpangKualaLocalData(data){const report={changed:0,details:[]},canonical='Busana kebesaran kerajaan Melayu merah marun tua/burgundy dengan sulaman dan motif songket emas yang rapat dan mewah. Penutup kepala kerajaan berwarna emas dengan permata hijau di bagian depan, serta ikat pinggang lebar emas berornamen.';const wrong=v=>{const t=String(v||''),patterns=[/(?:busana|pakaian|kostum|jubah)[^.;]{0,120}(?:hijau|kehijauan|green|greenish|teal|hitam kehijauan)/gi,/(?:permata biru|ikat kepala songket merah marun)/gi,/(?:ikat kepala|destar|songket)\\s+(?:hijau|green)/gi];return patterns.some(re=>[...t.matchAll(re)].some(m=>!/(dilarang|jangan|tidak boleh|bukan|never|not)[^.;]{0,24}$/i.test(t.slice(Math.max(0,m.index-42),m.index))));};(data?.projects||[]).forEach(p=>(p.characters||[]).forEach(c=>{if(!isPrinceEmpang(c))return;if(wrong(c.costume)||!String(c.costume||'').trim()){c.costume=canonical;report.changed++;}const ep={...(c.episodeCostumes||{})};let epChanged=false;['1','2'].forEach(k=>{if(!String(ep[k]||'').trim()||wrong(ep[k])){ep[k]=canonical+' Pertahankan desain yang sama kecuali ada perubahan yang secara eksplisit disetujui dalam Master Storyline dan didukung referensi kostum resmi.';epChanged=true;}});if(epChanged){c.episodeCostumes=ep;report.changed++;}const visual=String(c.visual||'');if(wrong(visual)||!/(marun|burgundy|merah tua)/i.test(visual)){c.visual='Pangeran dari Kerajaan Lubuk Sarang Umai. Laki-laki Melayu dewasa dengan rambut hitam sebahu tersisir ke belakang, kumis tipis, janggut tipis, dan postur tegap berwibawa. Mengenakan busana kebesaran kerajaan merah marun tua/burgundy dengan sulaman dan motif songket emas yang rapat dan mewah. Penutup kepala kerajaan berwarna emas dengan permata hijau di bagian depan, serta ikat pinggang lebar emas berornamen dengan permata hijau. Wajah dan seluruh ciri fisik wajib mengikuti potret marun resmi; jangan mengubah identitas wajah.';report.changed++;}const rules=String(c.rules||'');if(wrong(rules)||!/(marun|burgundy|merah tua)/i.test(rules)){c.rules='HARD IDENTITY LOCK: wajah, bentuk wajah, mata, hidung, rahang, usia tampak, rambut hitam sebahu, kumis tipis, dan janggut tipis harus konsisten dengan potret marun resmi. HARD COSTUME LOCK: busana kerajaan merah marun tua/burgundy bersulam emas. HARD HEADWEAR LOCK: penutup kepala kerajaan emas dengan permata hijau di bagian depan dan ikat pinggang emas berornamen sesuai potret marun resmi. Jangan mengganti penutup kepala menjadi destar marun atau permata biru. Dilarang mengubah busana menjadi hijau, hitam kehijauan, atau teal. Jangan menambah/menghilangkan aksesori yang tidak didukung referensi.';report.changed++;}const accessories=String(c.accessories||'');if(wrong(accessories)){c.accessories='Penutup kepala kerajaan emas dengan permata hijau di bagian depan, ikat pinggang lebar emas berornamen dengan permata hijau, dan ornamen emas sebagaimana tampak pada potret marun resmi. Tepak sirih atau kotak hantaran hanya properti adegan bila ditetapkan storyboard.';report.changed++;}if(c.princeMaroonReferenceApproved!==true)c.princeMaroonReferenceApproved=false;}));return report;}
 function repairPutriTujuhWorkflowBibleLocalData(data){let changed=0;(data?.projects||[]).forEach(p=>{if(!/putri tujuh/i.test(p.name||''))return;p.masterBible=p.masterBible||{};const language=String(p.masterBible.languageRules||'');if(/Google Flow menghasilkan visual, musik latar, ambience, SFX, Foley/i.test(language)||/Google Flow.*dialog karakter/i.test(language)){p.masterBible.languageRules=PUTRI_TUJUH_BIBLE.languageRules;changed++;}});return {changed};}
 function repairJinHuluSungaiUmaiLocalData(data){let changed=0;const canonical=characterRecoveryProfile({name:'Jin Hulu Sungai Umai',voice:'Algenib'});const wrong=v=>/(cokelat tanah|brown|serban pertapa|tengkuluk pertapa|tongkat kayu|tasbih kayu|bukan jubah kerajaan hijau|dilarang.*mahkota)/i.test(String(v||''));(data?.projects||[]).forEach(p=>(p.characters||[]).forEach(c=>{if(!/jin hulu sungai umai/i.test(c.name||'')&&String(c.voice||'').toLowerCase()!=='algenib')return;['costume','accessories','visual','rules'].forEach(field=>{const value=String(c[field]||'');const expected=field==='costume'?/(hijau|green)/i.test(value)&&/emas|gold/i.test(value):field==='accessories'?/(mahkota|crown)/i.test(value):field==='visual'?/(hijau|green)/i.test(value)&&/(emas|gold)/i.test(value):/(jubah hijau|mahkota emas|khusus milik jin)/i.test(value);if(!value.trim()||wrong(value)||!expected){c[field]=field==='visual'?canonical.identity+' '+canonical.costume+' '+canonical.accessories:canonical[field];changed++;}});const ep={...(c.episodeCostumes||{})};['1','2'].forEach(k=>{if(!String(ep[k]||'').trim()||wrong(ep[k])||!(/hijau|green/i.test(ep[k])&&/emas|gold/i.test(ep[k]))){ep[k]=canonical.costume;changed++;}});c.episodeCostumes=ep;}));return {changed};}
-function repairUtusanPangeranLocalData(data){let changed=0;const canonical='Busana kerajaan Melayu merah marun tua dengan sulaman dan motif songket emas, serta destar marun bermotif emas, sesuai Master Character Sheet Revisi 02.';const wrong=v=>/(?:busana|pakaian|kostum|jubah)[^.;]{0,120}(?:hijau|kehijauan|green|teal)|(?:tanjak|destar|songket) hijau/i.test(String(v||''));(data?.projects||[]).forEach(p=>(p.characters||[]).forEach(c=>{if(!/utusan pangeran/i.test(c.name||'')&&String(c.voice||'').toLowerCase()!=='rasalgethi')return;if(wrong(c.costume)||!String(c.costume||'').trim()){c.costume=canonical;changed++;}const ep={...(c.episodeCostumes||{})};let epChanged=false;['1','2'].forEach(k=>{if(wrong(ep[k])||(!String(ep[k]||'').trim()&&k==='2')){ep[k]=canonical+' Pertahankan desain yang sama pada kedua episode kecuali ada persetujuan perubahan tertulis dan referensi resmi.';epChanged=true;}});if(epChanged){c.episodeCostumes=ep;changed++;}if(wrong(c.visual)){c.visual='Laki-laki Melayu dewasa dengan wajah tegas, rambut hitam sebahu, kumis dan janggut tipis. Mengenakan destar songket merah marun bermotif emas dan busana kerajaan Melayu marun tua dengan sulaman emas. Wajah, rambut, dan postur wajib mengikuti potret resmi Utusan Pangeran pada Master Character Sheet Revisi 02. Kotak hantaran kerajaan hanya dibawa pada adegan penyerahan pinangan sesuai storyboard.';changed++;}if(wrong(c.rules)){c.rules='HARD IDENTITY LOCK: wajah, rambut hitam sebahu, kumis, janggut, dan postur mengikuti potret resmi Utusan Pangeran. HARD COSTUME LOCK: busana kerajaan marun tua bersulam emas dan destar songket marun bermotif emas tetap sama pada Episode 1 dan Episode 2. Jangan mengubahnya menjadi hijau tanpa persetujuan tertulis dan referensi resmi. Kotak hantaran hanya properti adegan penyerahan pinangan.';changed++;}if(wrong(c.accessories)){c.accessories='Destar songket marun bermotif emas, kain samping songket, dan alas kaki tradisional sebagaimana terlihat pada referensi. Tepak sirih atau kotak hantaran emas di atas kain kuning hanya dibawa saat adegan penyerahan pinangan.';changed++;}}));return {changed};}
+function repairUtusanPangeranLocalData(data){
+ let changed=0;
+ const maroon='Busana kerajaan Melayu merah marun tua dengan sulaman dan motif songket emas, serta destar marun bermotif emas, sesuai Master Character Sheet Revisi 02.';
+ const green='Busana kerajaan Melayu berwarna hijau untuk Episode 2, sesuai keputusan produksi yang telah disetujui. Pertahankan potongan, bahan, motif, dan aksesori hanya sesuai referensi visual resmi Episode 2; identitas wajah, rambut, dan postur tetap sama.';
+ const wrongBase=v=>/(?:busana|pakaian|kostum|jubah)[^.;]{0,120}(?:hijau|kehijauan|green|teal)|(?:tanjak|destar|songket) hijau/i.test(String(v||''));
+ const hasGreenEpisode2=v=>{const t=String(v||'');return /(?:busana|pakaian|kostum|jubah)[^.;]{0,120}(?:hijau|green)/i.test(t)&&!/(?:jangan|dilarang|bukan|tidak boleh)[^.;]{0,50}(?:hijau|green)/i.test(t);};
+ const hasMaroon=v=>/(marun|burgundy|merah tua)/i.test(String(v||''));
+ (data?.projects||[]).forEach(p=>(p.characters||[]).forEach(c=>{
+  if(!/utusan pangeran/i.test(c.name||'')&&String(c.voice||'').toLowerCase()!=='rasalgethi')return;
+  if(wrongBase(c.costume)||!String(c.costume||'').trim()){c.costume=maroon;changed++;}
+  const ep={...(c.episodeCostumes||{})};
+  if(!hasMaroon(ep['1'])||wrongBase(ep['1'])){ep['1']=maroon+' Gunakan khusus untuk Episode 1; jangan menerapkan warna ini ke Episode 2.';changed++;}
+  if(!hasGreenEpisode2(ep['2'])){ep['2']=green;changed++;}
+  c.episodeCostumes=ep;
+  if(!String(c.visual||'').trim()){
+   c.visual='Laki-laki Melayu dewasa dengan wajah tegas, rambut hitam sebahu, kumis dan janggut tipis. Busana Episode 1 marun tua bersulam emas; busana Episode 2 hijau sesuai referensi visual episode. Wajah, rambut, dan postur wajib mengikuti potret resmi Utusan Pangeran pada Master Character Sheet Revisi 02.';
+   changed++;
+  }
+  const rules='HARD IDENTITY LOCK: wajah, rambut, kumis, janggut, usia tampak, dan postur mengikuti potret resmi Utusan Pangeran. COSTUME BY EPISODE: Episode 1 menggunakan busana kerajaan Melayu merah marun tua bersulam emas; Episode 2 menggunakan busana kerajaan Melayu hijau sesuai keputusan produksi dan referensi visual Episode 2. Jangan menukar warna antar-episode. Detail aksesori dan destar mengikuti referensi resmi masing-masing episode.';
+  if(String(c.rules||'')!==rules){c.rules=rules;changed++;}
+  if(!String(c.accessories||'').trim()){
+   c.accessories='Aksesori dan destar mengikuti referensi visual resmi Utusan Pangeran untuk episode yang sedang diproduksi. Tepak sirih atau kotak hantaran hanya properti adegan penyerahan pinangan sesuai storyboard.';
+   changed++;
+  }
+ }));
+ return {changed};
+}
 
 const princeLocalRepair={changed:false,details:[]};
 function encodeWorkspaceStorage(raw){return raw;}
@@ -232,10 +258,10 @@ function normalizeStructuredCharacterProfiles(p){
     /putri keenam/i.test(name)?/(biru tua|merah muda|kuning)/i.test(t):
     /mayang/i.test(name)?/(biru tua|ungu tua|merah muda)/i.test(t):
     /pangeran empang kuala/i.test(name)?/(hijau tua|hitam kehijauan|teal)/i.test(t):
-    /utusan pangeran/i.test(name)?/(hijau tua|hitam kehijauan|teal)/i.test(t):
+    /utusan pangeran/i.test(name)?(k==='1'?/(hijau|green|teal)/i.test(t):/(marun|burgundy|merah tua)/i.test(t)):
     /jin hulu sungai umai/i.test(name)?/(marun|burgundy|merah tua)/i.test(t):false;
    const duplicated= t.length>500 || /^(perempuan melayu muda|laki-laki melayu dewasa|sosok laki-laki gaib)/i.test(t);
-   if(!t||colorConflict||duplicated){ep[k]=profile.costume+' Pertahankan desain yang sama dengan referensi resmi untuk episode ini. Perubahan hanya boleh mengikuti Master Storyline yang disetujui dan harus memiliki referensi kostum episode.';changed++;}
+   if(!t||colorConflict||duplicated){const episodeCostume=/utusan pangeran/i.test(name)&&k==='2'?'Busana kerajaan Melayu berwarna hijau untuk Episode 2, sesuai keputusan produksi dan referensi visual resmi episode.':profile.costume;ep[k]=episodeCostume+' Pertahankan desain dan detail sesuai referensi resmi untuk episode ini; jangan menukar warna antar-episode.';changed++;}
   });
   c.episodeCostumes=ep;
   if(!c.referenceFront&&c.referenceImage){c.referenceFront=c.referenceImage;changed++;}
@@ -324,12 +350,12 @@ function repairAllPutriTujuhCharacters(options={}){
   ].join(' ');
   set(c,'rules',rules);
   const ep={...(c.episodeCostumes||{})};
-  const expected=Object.entries(expectedColorByName).find(([officialName])=>key.includes(officialName))?.[1]||/.*/;
+  const expectedForEpisode=k=>/utusan pangeran/i.test(key)?(k==='1'?/(marun|burgundy|merah tua)/i:/(hijau|green)/i):(Object.entries(expectedColorByName).find(([officialName])=>key.includes(officialName)?.[1]||/.*/);
   ['1','2'].forEach(k=>{
    const currentText=String(ep[k]||'').trim();
-   const hasExpectedColor=expected.test(currentText);
+   const hasExpectedColor=expectedForEpisode(k).test(currentText);
    if(duplicateText(currentText)||!hasExpectedColor||(/pangeran empang kuala/i.test(key)&&/(permata biru|ikat kepala songket merah marun)/i.test(currentText))){
-    ep[k]=profile.costume+' Pertahankan warna, potongan, motif, dan aksesori sesuai referensi resmi Episode '+k+'. Perubahan hanya jika ditetapkan dalam Master Storyline dan didukung referensi kostum yang disetujui.';
+    const episodeCostume=/utusan pangeran/i.test(key)&&k==='2'?'Busana kerajaan Melayu berwarna hijau untuk Episode 2, sesuai keputusan produksi dan referensi visual resmi episode.':profile.costume;ep[k]=episodeCostume+' Pertahankan warna, potongan, motif, dan aksesori sesuai referensi resmi Episode '+k+'. Jangan menukar warna antar-episode.';
     changed++;
    }
   });
