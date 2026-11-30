@@ -702,17 +702,17 @@ window.LPPStudioDriveBridge={
    copy.id=oldProjectId||uid();if(oldProjectId)projectIdMap.set(oldProjectId,copy.id);
    (copy.characters||[]).forEach(c=>{
     const addEmbedded=(value,label,category)=>{
-     if(typeof value!=='string'||!/^data:image\\//i.test(value))return;
-     if(!/^data:image\\/(png|jpeg|webp);base64,/i.test(value))throw new Error('Salah satu gambar karakter tertanam memiliki format tidak valid. Backup tidak diubah.');
+     if(typeof value!=='string'||!/^data:image\//i.test(value))return;
+     if(!/^data:image\/(png|jpeg|webp);base64,/i.test(value))throw new Error('Salah satu gambar karakter tertanam memiliki format tidak valid. Backup tidak diubah.');
      const key=copy.id+'::'+value;let assetId=embeddedByData.get(key);
      if(!assetId){assetId='embedded-'+uid()+'-'+assets.length;embeddedByData.set(key,assetId);assets.push({id:assetId,projectId:copy.id,title:(c.name||'Karakter')+' — '+label,category,episode:'all',clips:'',characters:c.name||'',status:'Menunggu verifikasi',note:'Dipulihkan dari referensi gambar yang tertanam dalam data karakter pada backup.',sourceType:'Foto referensi produksi',sourceName:'Backup Workspace',verifiedBy:'',createdAt:new Date().toISOString(),dataUrl:value});}
     };
-    imageFields.forEach(field=>{addEmbedded(c[field],field==='referenceSide'?'referensi samping':field==='referenceFullBody'?'referensi seluruh tubuh':'referensi depan','Karakter');if(typeof c[field]==='string'&&/^data:image\\//i.test(c[field]))c[field]='';});
+    imageFields.forEach(field=>{addEmbedded(c[field],field==='referenceSide'?'referensi samping':field==='referenceFullBody'?'referensi seluruh tubuh':'referensi depan','Karakter');if(typeof c[field]==='string'&&/^data:image\//i.test(c[field]))c[field]='';});
     if(c.episodeCostumeReferences&&typeof c.episodeCostumeReferences==='object'){
-     Object.keys(c.episodeCostumeReferences).forEach(k=>{const value=c.episodeCostumeReferences[k];addEmbedded(value,'referensi kostum Episode '+k,'Kostum dan tekstil');if(typeof value==='string'&&/^data:image\\//i.test(value))c.episodeCostumeReferences[k]='';});
+     Object.keys(c.episodeCostumeReferences).forEach(k=>{const value=c.episodeCostumeReferences[k];addEmbedded(value,'referensi kostum Episode '+k,'Kostum dan tekstil');if(typeof value==='string'&&/^data:image\//i.test(value))c.episodeCostumeReferences[k]='';});
     }
    });
-   const stripInlineImages=value=>{if(Array.isArray(value))return value.map(stripInlineImages);if(value&&typeof value==='object'){Object.keys(value).forEach(k=>{value[k]=stripInlineImages(value[k]);});return value;}return typeof value==='string'&&(/^(?:data:image\\/(?:png|jpeg|webp);base64,|blob:)/i.test(value))?'':value;};
+   const stripInlineImages=value=>{if(Array.isArray(value))return value.map(stripInlineImages);if(value&&typeof value==='object'){Object.keys(value).forEach(k=>{value[k]=stripInlineImages(value[k]);});return value;}return typeof value==='string'&&(/^(?:data:image\/(?:png|jpeg|webp);base64,|blob:)/i.test(value))?'':value;};
    stripInlineImages(copy);
    const index=candidate.projects.findIndex(p=>p.id===copy.id);if(index>=0)candidate.projects[index]=copy;else candidate.projects.push(copy);
    restored.push(copy);
