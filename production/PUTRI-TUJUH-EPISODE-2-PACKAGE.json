@@ -355,7 +355,7 @@
         "Putri Keempat",
         "Putri Kelima",
         "Putri Keenam",
-        "Mayang Sari"
+        "Putri Mayang Sari (Putri Bungsu)"
       ],
       "voiceCharacterNames": []
     },
@@ -487,6 +487,7 @@
     "Utusan Pangeran: hijau tua bersulam emas. Pangeran Empang Kuala: merah marun tua/burgundy bersulam emas. Ratu Cik Sima: busana marun-emas sesuai Master Character Sheet Revisi 02.",
     "Tepak sirih: tepat tujuh combol; satu berisi pinang dan gambir, enam kosong.",
     "Episode 1 tidak boleh diubah.",
-    "Pemetaan karakter menggunakan nama karakter dari seed Master Character aplikasi: Ratu Cik Sima, Pangeran Empang Kuala, Utusan Pangeran, Putri Pertama–Keenam, dan Mayang Sari. Cocokkan kembali dengan nama aktual di proyek lokal sebelum impor; nama harus sama persis setelah normalisasi huruf besar/kecil."
+    "Pemetaan karakter menggunakan nama karakter dari seed Master Character aplikasi: Ratu Cik Sima, Pangeran Empang Kuala, Utusan Pangeran, Putri Pertama–Keenam, dan Putri Mayang Sari (Putri Bungsu). Cocokkan kembali dengan nama aktual di proyek lokal sebelum impor; nama harus sama persis setelah normalisasi huruf besar/kecil.",
+    "Nama karakter Putri Mayang Sari (Putri Bungsu) harus sama persis dengan entri Master Character pada proyek lokal; voice mapping resmi: Zephyr."
   ]
 }
