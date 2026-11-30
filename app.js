@@ -518,7 +518,7 @@ function buildPrompt(c,p){
  '', 'A. APPROVED PROJECT CANON',
  'Setting: '+(b.setting||'Not specified.'),
  'Visual style / format: '+(b.visualStyle||'Not specified.'),
- 'Language and dialogue canon: '+(episodeTwoAudio ? (b.languageRules||'Episode 2 character dialogue uses Bahasa Melayu Pesisir with official voice mapping; Charon narration is separate in CapCut.') : 'For this episode, use the approved episode-specific workflow. Do not infer or import Episode 2 dialogue/audio rules.'),
+ 'Language and dialogue canon: '+(episodeTwoAudio ? 'EPISODE 2 OVERRIDE: assigned character dialogue, when explicitly supplied in this clip, must use Bahasa Melayu Pesisir and the official Master Character Sheet Revisi 02 voice mapping. Narrator Charon is excluded from Google Flow and added separately in CapCut. This Episode 2 rule overrides any legacy silent-visual wording in the default Master Bible; it does not change Episode 1.' : 'For this episode, use the approved episode-specific workflow. Do not infer or import Episode 2 dialogue/audio rules.'),
  'Global continuity rules: '+(b.continuity||'Not specified.'),
  '', 'B. SCENE IDENTIFICATION',
  'Episode '+(c.episodeNumber||1)+': '+(c.episodeTitle||'Episode '+(c.episodeNumber||1)),
@@ -602,7 +602,7 @@ function buildAudioPrompt(c,p){
   ? 'EPISODE 2 WORKFLOW: Google Flow renders scene visuals with assigned character dialogue, BGM, ambience, SFX and Foley. Only narrator Charon narration is excluded from Flow and added separately in CapCut.'
   : 'EPISODE 1 / OTHER EPISODES WORKFLOW: Google Flow renders silent visual-only footage. Prepare dialogue, narration, BGM, ambience, SFX and Foley separately in CapCut according to that episode’s approved production rules.';
  const musicContinuity=episodeTwoAudio
-  ? 'PT7-ROYAL-MAIN-THEME is the approved original Episode 2 main theme and continues across clips 01–20. Preserve motif, tempo, tonal center, instrumentation and production palette. Separate renders cannot guarantee waveform-identical continuity; use one continuous master track in CapCut when exact continuity is required.'
+  ? 'Use one continuous Episode 2 main musical identity across clips 01–20, as required by the production brief. The final theme title, motif, tempo, tonal center and instrumentation must follow the approved music direction when established; do not invent or claim an unapproved named theme. Separate renders cannot guarantee waveform-identical continuity; use one continuous master track in CapCut when exact continuity is required.'
   : isLpp
    ? 'Follow only the approved music and audio continuity for this episode. Do not apply Episode 2 music identity or its Google Flow audio workflow to Episode 1.'
    : 'Follow this project’s approved music identity, if defined. Do not import another project’s music identity.';
