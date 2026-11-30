@@ -34,7 +34,7 @@ Project metadata is stored in browser localStorage. Reference images and generat
 
 The Google Drive restore bridge imports IndexedDB reference assets before saving the candidate project state to localStorage. If the project save then fails (for example, storage quota exhaustion), the project state remains unchanged but reference assets may already have been inserted or overwritten.
 
-**Recommendation:** stage and validate the incoming backup, check project persistence capacity, and use a rollback/transaction strategy so project data and reference assets either restore together or do not change.
+**Correction prepared on this audit branch:** the restore bridge now saves the candidate project state before importing reference assets, and restores the previous localStorage payload if the IndexedDB import fails. The reference-library import itself writes the prepared asset set in one IndexedDB transaction. This is compensating rollback, not a true cross-database atomic transaction; a forced browser/process termination between stores still needs a future staging/commit design.
 
 ### High — Utusan Pangeran Episode 2 costume regression
 
@@ -70,6 +70,7 @@ Static source review cannot prove that the installed Android PWA, Firebase sign-
 - Worker configuration declares the expected Worker entry point and rate-limiter binding.
 - Isolated startup-migration test confirmed an approved green Episode 2 costume is preserved and a second run makes no further changes.
 - Isolated explicit repair-all test confirmed the green Episode 2 costume and existing face-reference value are preserved.
+- Isolated restore-bridge tests confirmed a failed IndexedDB import restores the previous localStorage payload and leaves the active in-memory project unchanged; the success path completes the import and returns the restored project/asset counts.
 - No destructive change was made to the baseline `main` branch.
 
 ## Not yet verified
