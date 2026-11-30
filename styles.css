@@ -78,3 +78,6 @@ input,select,textarea{max-width:100%;min-width:0}
 .character-card{min-width:0;content-visibility:auto;contain-intrinsic-size:680px}
 .character-reference-image{display:block;width:100%;height:auto;max-height:360px;aspect-ratio:4/3;object-fit:contain;background:#0d0f13;border-radius:10px}
 .character-card p{overflow-wrap:anywhere}
+
+/* Narrator Studio */
+.narrator-panel{margin-bottom:16px}.narrator-panel label{display:block;margin:12px 0;color:var(--muted);font-size:12px}.narrator-panel input:not([type=range]),.narrator-panel select,.narrator-panel textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:#101318;color:var(--text);font:inherit}.narrator-panel textarea{line-height:1.55}.narrator-panel output{color:var(--gold2);font-variant-numeric:tabular-nums}.narrator-panel input[type=range]{width:100%;accent-color:var(--gold)}#narratorAudioArea audio{margin:12px 0;width:100%}#narratorAudioArea a{display:inline-flex;margin:8px 0;text-decoration:none;align-items:center}
