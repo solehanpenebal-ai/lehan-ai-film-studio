@@ -481,6 +481,8 @@ function cleanSceneTextForPrompt(value){
  return String(value||'').replace(/[ \\t]{2,}/g,' ').trim();
 }
 function buildPrompt(c,p){
+ const episodeNumber=Number(c.episodeNumber)||1;
+ const episodeTwoAudio=episodeNumber===2&&/putri tujuh/i.test(p.name||'');
  const b=normalizeBible(p),chars=p.characters||[];
  const selected=(c.characterIds||[]).map(id=>chars.find(x=>x.id===id)).filter(Boolean);
  const visualChars=selected.filter(x=>!isNarrator(x));
@@ -510,11 +512,13 @@ function buildPrompt(c,p){
  'PROMPT ENGINE 2.4 — GOOGLE FLOW VISUAL + SCENE AUDIO BRIEF',
  'PROJECT: '+p.name,
  'WORKSPACE: '+(p.workspaceType==='lpp'?'LPP STUDIO — obey this project’s approved LPP Master Bible and character canon only.':'CREATOR STUDIO — obey only this project’s own approved creative bible; do not import LPP story, characters, dialect, or visual canon.'),
- 'WORKFLOW LOCK: Google Flow generates scene visuals WITH scene audio: exact assigned character dialogue, music/BGM, ambience, action SFX, Foley, sound design, mixing and transitions. EXCLUDE narrator Charon narration completely; narrator text is supplied in a separate storyboard field and added later through Narrator Studio/CapCut. Never generate narrator voice-over or narrator lip-sync.',
+ episodeTwoAudio
+ ? 'WORKFLOW LOCK — EPISODE 2 ONLY: Google Flow generates scene visuals WITH assigned character dialogue, music/BGM, ambience, action SFX, Foley, sound design, mixing and transitions. EXCLUDE narrator Charon narration completely; narrator text is supplied in a separate storyboard field and added later through Narrator Studio/CapCut. Never generate narrator voice-over or narrator lip-sync.'
+ : 'WORKFLOW LOCK — EPISODE 1 / OTHER EPISODES: render visual-only silent footage. Do not generate speech, dialogue, narration, voice-over, music, ambience, SFX, Foley or any audio. Do not animate lip-sync for spoken content. Keep all audio in the separately approved workflow.',
  '', 'A. APPROVED PROJECT CANON',
  'Setting: '+(b.setting||'Not specified.'),
  'Visual style / format: '+(b.visualStyle||'Not specified.'),
- 'Language and dialogue canon: '+(b.languageRules||'If dialogue is prepared separately, use only approved storyboard lines and the Malay Pesisir dialect where specified. Narrator Charon is recorded separately in CapCut.'),
+ 'Language and dialogue canon: '+(episodeTwoAudio ? (b.languageRules||'Episode 2 character dialogue uses Bahasa Melayu Pesisir with official voice mapping; Charon narration is separate in CapCut.') : 'For this episode, use the approved episode-specific workflow. Do not infer or import Episode 2 dialogue/audio rules.'),
  'Global continuity rules: '+(b.continuity||'Not specified.'),
  '', 'B. SCENE IDENTIFICATION',
  'Episode '+(c.episodeNumber||1)+': '+(c.episodeTitle||'Episode '+(c.episodeNumber||1)),
@@ -531,16 +535,21 @@ function buildPrompt(c,p){
  '', 'E. ON-SCREEN CHARACTER LOCK',characterSection,
  '', 'F. REFERENCE IMAGE HANDOFF — MANUAL',referenceHandoff,
  'This workspace does not transmit images to Google Flow. Attach the approved reference files yourself before rendering. Never claim a reference is attached when it is not.',
- '', 'G. GOOGLE FLOW SCENE AUDIO — NARRATOR EXCLUDED',
+ '', ...(episodeTwoAudio ? [
+ 'G. GOOGLE FLOW SCENE AUDIO — EPISODE 2 ONLY; NARRATOR EXCLUDED',
  'CHARACTER DIALOGUE: '+((c.dialogue||'').trim()||'No dialogue is assigned to this clip. Do not invent speech, vocalizations, laughter, or extra speakers.')+' Use only selected on-screen speaking characters and official voice mapping. Dialogue language: Bahasa Melayu Pesisir. Preserve exact wording; do not paraphrase. Natural mouth movement/lip-sync only for assigned speaking characters.',
  'CHARACTER VOICE MAPPING: '+(visualChars.map(x=>x.name+' — voice preset '+(x.voice||'not specified')).join('; ')||'No speaking character assigned; do not invent voices.'),
- 'BACKGROUND MUSIC / BGM: '+((c.bgm||c.music||'').trim()||'Continue approved PT7-ROYAL-MAIN-THEME identity from the previous clip; preserve motif, tempo, tonal center and instrumentation, and hand off naturally to the next clip.'),
+ 'BACKGROUND MUSIC / BGM: '+((c.bgm||c.music||'').trim()||'Continue the approved Episode 2 main musical identity from the preceding clip; preserve motif, tempo, tonal center and instrumentation, and hand off naturally to the next clip.'),
  'ENVIRONMENTAL AMBIENCE: '+((c.ambience||'').trim()||deriveSceneAudio(c).ambience),
  'ACTION SFX: '+((c.sfxCues||c.sfx||'').trim()||deriveSceneAudio(c).sfx),
  'FOLEY: '+((c.foley||'').trim()||deriveSceneAudio(c).foley),
  'SOUND DESIGN / MIXING: '+((c.mix||c.audio||'').trim()||'Keep dialogue intelligible; ambience behind dialogue; synchronize Foley and SFX to visible action; preserve spatial perspective and safe headroom.'),
  'AUDIO TRANSITION: '+((c.transition||'').trim()||'Continue music and ambience smoothly from the preceding clip and prepare a coherent bridge into the next clip.'),
- 'NARRATOR EXCLUSION: Do NOT generate, speak, subtitle, visualize, or lip-sync narrator Charon. Narration is authored in the separate Narration column and added later in Narrator Studio/CapCut.',
+ 'NARRATOR EXCLUSION: Do NOT generate, speak, subtitle, visualize, or lip-sync narrator Charon. Narration is authored in the separate Narration column and added later in Narrator Studio/CapCut.'
+ ] : [
+ 'G. SILENT VISUAL RENDER LOCK — EPISODE 1 / OTHER EPISODES',
+ 'Render a completely silent visual clip. No spoken words, character dialogue, narration, voice-over, singing, humming, music, ambience, SFX, Foley, or generated audio of any kind. Do not animate mouth movement or lip-sync. All audio belongs to the separately approved audio workflow.'
+ ]),
  '', 'H. NON-NEGOTIABLE VISUAL CONTINUITY / NEGATIVE CONSTRAINTS',
  'IDENTITY LOCK: preserve exact approved face identity, facial proportions, apparent age, hairstyle, facial hair, body proportions and character identity. Never age, rejuvenate, beautify, morph or replace a face. COSTUME LOCK: follow the explicit episode-specific costume for each character; never mix episode colors or accessories. HISTORICAL ENVIRONMENT LOCK: depict a pre-modern Malay coastal/riverine world only as described by the storyboard; use natural riverbanks, earth paths, tropical lowland vegetation and historically plausible traditional surroundings where specified. Exclude asphalt, concrete embankments, sidewalks, electric poles/wires, streetlights, metal guardrails, modern bridges, vehicles, road markings, modern boats/engines, plastic objects and contemporary buildings. Do not invent a specific century or exact historical architecture not established by the Master Storyline. No duplicate people, extra characters, unsupported weather/animals/props, flicker, warped anatomy, text, subtitles, logos or watermarks. Preserve established environment, lighting logic and color grade across adjacent clips.',
  '', 'I. SOURCE DISCIPLINE',
