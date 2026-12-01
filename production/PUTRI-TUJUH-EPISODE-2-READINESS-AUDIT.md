@@ -53,10 +53,10 @@ The latest Library file `Lembar Karakter Utama Putri Tujuh(1).png` (uploaded 1 D
 
 The composite Utusan panel appears broadly consistent with the previous Utusan face anchor on visual inspection, but a regenerated image cannot certify 100% identical facial identity. Keep the original approved face anchor as the identity authority; use the new composite panel only as the Episode 2 wardrobe reference. A separate Library image `Utusan Kesultanan Hijau Emas.png` was inspected but its face is not verified against the anchor; do not use it as a face reference or attach it to Google Flow without producer approval.
 
-The updated sheet is in ChatGPT Library, but it has **not** been confirmed imported into the app's local Reference Library. The prompt engine therefore correctly keeps a manual-import/attachment blocker.
+A non-generative crop of the Utusan panel has been prepared as `Utusan_Pangeran_Master_Sheet_Revisi02_Hijau_Episode2.png`; it is an exact crop of the latest composite sheet, with no face or costume repaint. The crop is available as a conversation file, but it has **not** been confirmed imported into the app's local Reference Library. The prompt engine therefore correctly keeps a manual-import/attachment blocker.
 
 Required gate:
-1. Import `Lembar Karakter Utama Putri Tujuh(1).png` into the app's current Master Reference Library.
+1. Import `Utusan_Pangeran_Master_Sheet_Revisi02_Hijau_Episode2.png` into the app's current Master Reference Library as the wardrobe reference.
 2. Retain the original approved Utusan face anchor; use the new composite sheet's Utusan panel for wardrobe only.
 3. Do not use the separate `Utusan Kesultanan Hijau Emas.png` portrait as identity reference until producer confirms face match.
 4. Manually attach the relevant character and prop references to Google Flow.
