@@ -7,7 +7,23 @@
 - The Episode 2 Master Storyline controls every spoken line and narration beat. Do not add plot facts, motives, characters, or actions not supported by it.
 - The dialogue and narration in the episode package are proposed drafts. They are not producer-approved final recordings until reviewed and accepted.
 - Narrator: **Charon**. Narration is recorded/rendered separately and added in CapCut; never generate narrator speech or narrator lip-sync in Google Flow.
-- Character voice mapping: Ratu Cik Sima — **Gacrux**; Pangeran Empang Kuala — **Alnilam**; Utusan Pangeran — **Rasalgethi**.
+- Character voice mapping for the three Episode 2 speaking roles: Ratu Cik Sima — **Gacrux**; Pangeran Empang Kuala — **Alnilam**; Utusan Pangeran — **Rasalgethi**.
+- Full cast voice presets recorded in the 29 November 2026 workspace backup (historical snapshot; verify after importing into the live workspace):
+  | Character | Stored voice preset |
+  |---|---|
+  | Ratu Cik Sima | Gacrux |
+  | Pangeran Empang Kuala | Alnilam |
+  | Utusan Pangeran | Rasalgethi |
+  | Putri Mayang Sari (Putri Bungsu) | Zephyr |
+  | Putri Pertama | Kore |
+  | Putri Kedua | Sulafat |
+  | Putri Ketiga | Erinome |
+  | Putri Keempat | Aoede |
+  | Putri Kelima | Laomedeia |
+  | Putri Keenam | Leda |
+  | Jin Hulu Sungai Umai | Algenib |
+  | Narrator | Charon |
+- The Episode 2 package uses only the three speaking roles above. The other cast presets are continuity references for later episodes, not permission to add these characters to Episode 2 scenes.
 - Dialogue language: Bahasa Melayu Pesisir with classical Malay honorifics (Tuanku, patik, beta, ampun, daulat). Avoid contemporary slang.
 - For Episode 3 onward, reuse the approved Episode 2 voice identity, dialogue diction, sound palette, mix hierarchy, and music identity unless a specific episode addendum is approved.
 
