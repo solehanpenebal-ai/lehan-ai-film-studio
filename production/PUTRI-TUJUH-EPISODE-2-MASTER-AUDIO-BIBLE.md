@@ -6,7 +6,7 @@
 ## 1. Authority and approval status
 - The Episode 2 Master Storyline controls every spoken line and narration beat. Do not add plot facts, motives, characters, or actions not supported by it.
 - The dialogue and narration in the episode package are proposed drafts. They are not producer-approved final recordings until reviewed and accepted.
-- Narrator: **Charon**. Narration is recorded/rendered separately and added in CapCut; never generate narrator speech or narrator lip-sync in Google Flow.
+- Narrator: **Charon**. Narration is recorded separately and added in CapCut. Google Flow renders visual-only silent footage; never generate narrator speech, character dialogue, music, ambience, SFX, Foley, or lip-sync in Flow.
 - Character voice mapping for the three Episode 2 speaking roles: Ratu Cik Sima — **Gacrux**; Pangeran Empang Kuala — **Alnilam**; Utusan Pangeran — **Rasalgethi**.
 - Full cast voice presets recorded in the 29 November 2026 workspace backup (historical snapshot; verify after importing into the live workspace):
   | Character | Stored voice preset |
@@ -44,7 +44,7 @@
 - Keep the character dignified, restrained, and Malay-coastal in colour. Avoid generic “Arabian,” “Chinese,” “Japanese,” or pan-Asian fantasy clichés; avoid belly-dance rhythms and oversized Hollywood trailer impacts.
 - Use flexible rubato for the royal command and adat explanation. A restrained pulse may emerge during the journey and intensify only at the final anger beat.
 - Do not lock a precise scale, BPM, or historical tuning claim before a composer creates and the producer approves the actual master cue.
-- **Continuity rule:** create one continuous master BGM for clips 01–20 and place it on a single music track in CapCut. Google Flow's per-clip generated music is a guide/temporary bed only; replace or align it to the approved master track for final continuity.
+- **Continuity rule:** create one continuous master BGM for clips 01–20 and place it on a single music track in CapCut. Do not generate per-clip music in Google Flow. The cue text in this package guides the CapCut score; the approved continuous master track is the final authority.
 - No lyrics, singing, choir, or vocalise unless separately approved.
 
 ## 3. Cue map across the episode
@@ -58,7 +58,7 @@
 | 19–20 | Return and anger cliffhanger | Gradually reintroduce low gendang pulse and darker low strings; build tension without changing the theme identity; end with a controlled unresolved cadence or brief stop. |
 
 ## 4. Dialogue and voice performance
-- Use only the exact proposed or later approved line in each clip's `dialogue` field.
+- Use only the exact proposed or later approved line in each clip's `dialogue` field. Record the assigned character voice separately and add it in CapCut; do not generate speech or lip-sync in Google Flow.
 - One speaker at a time wherever possible. Do not overlap dialogue with narration.
 - **Pangeran Empang Kuala / Alnilam:** authoritative, controlled, royal; anger in clip 20 rises through restraint breaking, not shouting from the first word.
 - **Utusan Pangeran / Rasalgethi:** respectful, composed, clear articulation; use patik and Tuanku naturally.
@@ -70,7 +70,7 @@
 - One concise narration passage per clip, approximately 12–20 Indonesian words, paced for a 10-second slot.
 - Bahasa Indonesia baku with light Malay Riau nuance; do not imitate an exaggerated dialect.
 - Narration explains the visual/story beat; it must not repeat dialogue word-for-word.
-- Record all narration separately with Charon and add in CapCut. Never include it in Google Flow generation prompts or character lip-sync.
+- Record all narration separately with Charon and add in CapCut. Never include narration, dialogue, or any audio in Google Flow generation prompts; do not request character lip-sync.
 - Maintain consistent loudness, microphone perspective, EQ, compression, and room tone across all clips.
 
 ## 6. Sound design, ambience, SFX, and Foley
@@ -82,7 +82,7 @@
 - **Clip joins:** keep room tone and ambience beds consistent across adjacent clips. The continuous CapCut master BGM is the final authority for musical continuity.
 
 ## 7. Clip-by-clip audio handoff
-The package's `narration`, `narrationVoice`, `dialogue`, `voiceCharacterNames`, and `bgm` fields contain proposed Episode 2 content. The producer must review and approve dialogue/narration before final recording or rendering.
+The package's `narration`, `narrationVoice`, `dialogue`, `voiceCharacterNames`, and `bgm` fields form the proposed CapCut audio cue sheet for Episode 2. The producer must review and approve dialogue/narration before final recording or rendering.
 
 ## 8. Cultural-source discipline
 The selected instrument palette is a creative score proposal informed by documented Riau/Malay instruments; it is not a claim that all listed instruments formed one historical ensemble at the same time or in the same locality. Confirm any specific performance practice with a local practitioner before describing it as historical fact.
