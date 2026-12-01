@@ -8,6 +8,9 @@ assert.match(appSource, /expectedVoiceBySpeaker=\{[^}]*'ratu cik sima':'Gacrux'[
 assert.match(appSource, /voiceMismatches\.length\)throw new Error/, 'Importer must block a Master Voice mismatch');
 assert.ok(appSource.includes("const byNames=(c.characterNames||[])"), 'Prompt builder must recover selected characters by canonical names when clip IDs are missing');
 assert.ok(appSource.includes("const pool=kind==='character'?charAssets:sceneAssets"), 'Reference guide must match character requirements against character assets, not scene assets');
+assert.ok(appSource.includes("if(assetEpisode!=='all'&&assetEpisode!==currentEpisode)return 0"), 'Reference guide must exclude assets tagged to a different episode');
+assert.ok(appSource.includes("if(assetClips&&!/^(all|semua klip)$/i.test(assetClips)&&!new RegExp"), 'Reference guide must exclude assets tagged to a different clip');
+assert.ok(appSource.includes("HOLD: kandidat paling cocok belum disetujui"), 'Unapproved best-match assets must remain blocked');
 assert.ok(appSource.includes('HOLD — JANGAN RENDER'), 'Reference guide must visibly hold clips with unapproved references');
 assert.ok(appSource.includes('Google Flow menghasilkan hanya dialog persis dari karakter yang ditetapkan beserta ambience, SFX, dan Foley'), 'Episode 2 Master Bible must define the Google Flow scene-audio scope');
 assert.ok(appSource.includes('BGM terpisah per klip') && appSource.includes('master BGM berkesinambungan ditambahkan di CapCut'), 'Episode 2 Master Bible must route BGM to CapCut');
