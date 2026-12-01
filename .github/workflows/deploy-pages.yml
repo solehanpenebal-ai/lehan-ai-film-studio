@@ -32,6 +32,8 @@ jobs:
         run: node --check google-drive.js
       - name: Validate backup integrity guard JavaScript
         run: node --check backup-guard.js
+      - name: Validate Backup Health Monitor JavaScript
+        run: node --check backup-health-monitor.js
       - name: Validate Cloudflare Worker JavaScript
         run: node --input-type=module --check < worker/src/index.js
       - name: Validate PWA manifest
