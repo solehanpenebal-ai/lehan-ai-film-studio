@@ -460,7 +460,7 @@
       "shot": "Medium two-shot dengan fokus utama pada Utusan, Ratu tetap terbaca sebagai pemberi jawaban.",
       "motion": "Utusan menundukkan kepala sebagai tanda menerima jawaban; kamera melakukan push-in kecil lalu berhenti.",
       "lighting": "Cahaya balairung konsisten dengan klip 17, warna kostum terkunci.",
-      "dialogue": "Utusan Pangeran (Rasalgethi): “Patik memahami titah Tuanku. Jawaban ini akan patik sampaikan kepada Pangeran Empang Kuala.”",
+      "dialogue": "",
       "sfx": "Langkah kaki Utusan menjauh; bunyi gerbang hanya jika gerak gerbang terlihat.",
       "music": "",
       "bgm": "Cue E — Penjelasan Adat: motif yang sama dibawakan rebab secara tertahan, gambus tipis, perkusi sangat minimal. Beri jeda musikal agar penjelasan Ratu terdengar tegas dan berwibawa. Musik harus mengikuti satu komposisi master berkesinambungan untuk klip 01–20; musik final disatukan pada satu track di CapCut. Instrumen tradisi dipakai sebagai palet kreatif, bukan klaim rekonstruksi ansambel sejarah.",
@@ -475,7 +475,8 @@
       ],
       "voiceCharacterNames": [],
       "narrationVoice": "Charon",
-      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus"
+      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
+      "productionNote": "Tidak ada dialog pada klip keberangkatan; laporan lisan kepada Pangeran ditempatkan pada KLIP 19 sesuai Master Storyline."
     },
     {
       "number": 19,
