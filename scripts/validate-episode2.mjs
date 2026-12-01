@@ -7,7 +7,7 @@ const appSource = fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8')
 assert.match(appSource, /expectedVoiceBySpeaker=\{[^}]*'ratu cik sima':'Gacrux'[^}]*'pangeran empang kuala':'Alnilam'[^}]*'utusan pangeran':'Rasalgethi'/, 'Importer must enforce the approved Master Voice presets');
 assert.match(appSource, /voiceMismatches\.length\)throw new Error/, 'Importer must block a Master Voice mismatch');
 const bibleStart = appSource.indexOf('const PUTRI_TUJUH_BIBLE=');
-const bibleEnd = appSource.indexOf('\\nfunction normalizeBible', bibleStart);
+const bibleEnd = appSource.indexOf('function normalizeBible', bibleStart);
 const bibleDeclaration = bibleStart >= 0 && bibleEnd > bibleStart ? appSource.slice(bibleStart, bibleEnd) : '';
 assert.ok(bibleDeclaration.includes('Google Flow menghasilkan dialog persis dari karakter yang ditetapkan beserta ambience, SFX, dan Foley'), 'Episode 2 Master Bible must define the Google Flow scene-audio scope');
 assert.ok(bibleDeclaration.includes('BGM terpisah per klip') && bibleDeclaration.includes('master BGM berkesinambungan ditambahkan di CapCut'), 'Episode 2 Master Bible must route BGM to CapCut');
