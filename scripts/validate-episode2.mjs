@@ -7,7 +7,10 @@ const appSource = fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8')
 assert.match(appSource, /expectedVoiceBySpeaker=\{[^}]*'ratu cik sima':'Gacrux'[^}]*'pangeran empang kuala':'Alnilam'[^}]*'utusan pangeran':'Rasalgethi'/, 'Importer must enforce the approved Master Voice presets');
 assert.match(appSource, /voiceMismatches\.length\)throw new Error/, 'Importer must block a Master Voice mismatch');
 assert.ok(appSource.includes("const byNames=(c.characterNames||[])"), 'Prompt builder must recover selected characters by canonical names when clip IDs are missing');
-assert.ok(appSource.includes("const pool=kind==='character'?charAssets:sceneAssets"), 'Reference guide must match character requirements against character assets, not scene assets');
+assert.ok(appSource.includes("const pool=kind==='costume'?charAssets.filter(a=>a.category==='Kostum dan tekstil')"), 'Episode costume requirements must match only costume-library assets');
+assert.ok(appSource.includes("const isUtusan=/utusan pangeran/i.test(ch.name)"), 'Legacy Utusan images must not be displayed as Episode 2 wardrobe references');
+assert.ok(appSource.includes('Acuan wajah terpisah — kostum Episode 2 wajib diverifikasi'), 'Utusan face and Episode 2 costume references must be separated');
+assert.ok(appSource.includes('Kebutuhan properti dikenali dari judul/deskripsi klip lokal'), 'Legacy local clips with explicit prop needs must still show a reference card');
 assert.ok(appSource.includes('HOLD — JANGAN RENDER'), 'Reference guide must visibly hold clips with unapproved references');
 assert.ok(appSource.includes('Google Flow menghasilkan hanya dialog persis dari karakter yang ditetapkan beserta ambience, SFX, dan Foley'), 'Episode 2 Master Bible must define the Google Flow scene-audio scope');
 assert.ok(appSource.includes('BGM terpisah per klip') && appSource.includes('master BGM berkesinambungan ditambahkan di CapCut'), 'Episode 2 Master Bible must route BGM to CapCut');
@@ -105,7 +108,11 @@ assert.equal(totalSeconds, 200, 'Episode 2 total runtime must be 200 seconds');
 assert.equal(methods['Frame-to-Frame'], 8, 'Expected eight Frame-to-Frame clips');
 assert.equal(methods['Ingredient to Video'], 12, 'Expected twelve Ingredient clips');
 assert.equal(dialogueCount, 9, 'Expected nine dialogue clips');
-assert.equal(pkg.clips.reduce((sum, clip) => sum + clip.referenceRequirements.length, 0), 55, 'Expected structured reference mapping for all scene assets');
+assert.equal(pkg.clips.reduce((sum, clip) => sum + clip.referenceRequirements.length, 0), 70, 'Expected structured reference mapping including Episode 2 Utusan wardrobe locks');
+assert.equal(pkg.clips.filter(clip => (clip.characterNames||[]).includes('Utusan Pangeran')).length, 15, 'Utusan appears in 15 Episode 2 clips');
+for (const clip of pkg.clips.filter(clip => (clip.characterNames||[]).includes('Utusan Pangeran'))) {
+  assert.ok(clip.referenceRequirements.some(ref => ref.kind === 'costume' && /hijau tua bersulam emas/i.test(ref.title)), `Clip ${clip.number}: missing explicit dark-green Utusan costume reference`);
+}
 
 const visual = pkg.clips.map(c => c.visual).join('\n');
 assert.match(pkg.clips[0].visual, /TERTUTUP/i, 'Clip 01 must show the closed tepak as the entrusted prop');
