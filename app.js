@@ -19,7 +19,7 @@ function repairJinHuluSungaiUmaiLocalData(data){let changed=0;const canonical=ch
 function repairUtusanPangeranLocalData(data){
  let changed=0;
  const maroon='Busana kerajaan Melayu merah marun tua dengan sulaman dan motif songket emas, serta destar marun bermotif emas, sesuai Master Character Sheet Revisi 02.';
- const green='Busana kerajaan Melayu berwarna hijau tua bersulam emas untuk Episode 2 dan seluruh episode berikutnya, sesuai keputusan produksi yang telah disetujui. Pertahankan potongan, bahan, motif, dan aksesori hanya sesuai referensi visual resmi Episode 2; identitas wajah, rambut, dan postur tetap sama.';
+ const green='Busana kerajaan Melayu berwarna hijau tua bersulam emas untuk Episode 2 dan episode berikutnya, sesuai keputusan produksi yang disetujui secara tekstual. Referensi gambar kostum hijau khusus Episode 2 belum tersimpan; jangan mengarang detail potongan atau aksesori dan jangan mengubah wajah, rambut, usia tampak, postur, atau voice mapping Rasalgethi. Buat dan lampirkan referensi kostum Episode 2 yang terpisah sebelum render.';
  const wrongBase=v=>/(?:busana|pakaian|kostum|jubah)[^.;]{0,120}(?:hijau|kehijauan|green|teal)|(?:tanjak|destar|songket) hijau/i.test(String(v||''));
  const hasGreenEpisode2=v=>{const t=String(v||'');return /(?:busana|pakaian|kostum|jubah)[^.;]{0,120}(?:hijau|green)/i.test(t)&&!/(?:jangan|dilarang|bukan|tidak boleh)[^.;]{0,50}(?:hijau|green)/i.test(t);};
  const hasMaroon=v=>/(marun|burgundy|merah tua)/i.test(String(v||''));
@@ -251,7 +251,7 @@ function normalizeStructuredCharacterProfiles(p){
   });
   const rules='HARD IDENTITY LOCK: wajah, bentuk wajah, usia tampak, rambut, dan proporsi tubuh wajib mengikuti potret resmi karakter pada Master Character Sheet Revisi 02. Jangan mengganti identitas wajah, membuat wajah baru, atau menyeragamkan wajah antarkarakter. HARD COSTUME LOCK: warna, potongan, bahan, lapisan, motif, dan aksesori mengikuti referensi resmi karakter; jangan menukar warna atau menambah/menghilangkan aksesori. Perubahan khusus episode hanya berlaku jika dinyatakan dalam Master Storyline yang disetujui dan didukung referensi kostum episode.';
   const currentRules=String(c.rules||'').trim();
-  if(malformed(currentRules)||currentRules.length<90||/Episode 1 hijau|kostum Episode 1 hijau|busana hijau tua/i.test(currentRules)&&!/jin hulu sungai umai/i.test(name)){c.rules=profile.rules+' '+rules;changed++;}
+  if(malformed(currentRules)||currentRules.length<90||/Episode 1 hijau|kostum Episode 1 hijau|busana hijau tua/i.test(currentRules)&&!/jin hulu sungai umai/i.test(name)&&!/utusan pangeran/i.test(name)){c.rules=profile.rules+' '+rules;changed++;}
   const visual=[c.identity,c.face,c.hair,c.body,c.costume,c.accessories].filter(Boolean).join(' ');
   if(malformed(c.visual)||String(c.visual||'').length<100||/laki-laki melayu dewasa/i.test(String(c.visual||''))&&/utusan pangeran/i.test(name)&&!/(kotak hantaran|destar)/i.test(c.visual)){c.visual=visual;changed++;}
   const ep={...(c.episodeCostumes||{})};
@@ -268,7 +268,7 @@ function normalizeStructuredCharacterProfiles(p){
     /utusan pangeran/i.test(name)?(k==='1'?/(hijau|green|teal)/i.test(t):/(marun|burgundy|merah tua)/i.test(t)):
     /jin hulu sungai umai/i.test(name)?/(marun|burgundy|merah tua)/i.test(t):false;
    const duplicated= t.length>500 || /^(perempuan melayu muda|laki-laki melayu dewasa|sosok laki-laki gaib)/i.test(t);
-   if(!t||colorConflict||duplicated){const episodeCostume=/utusan pangeran/i.test(name)&&k==='2'?'Busana kerajaan Melayu berwarna hijau untuk Episode 2, sesuai keputusan produksi dan referensi visual resmi episode.':profile.costume;ep[k]=episodeCostume+' Pertahankan desain dan detail sesuai referensi resmi untuk episode ini; jangan menukar warna antar-episode.';changed++;}
+   if(!t||colorConflict||duplicated){const episodeCostume=/utusan pangeran/i.test(name)&&k==='2'?'Busana kerajaan Melayu hijau tua bersulam emas untuk Episode 2; keputusan produksi telah disetujui secara tekstual, tetapi referensi gambar kostum hijau khusus belum tersedia dan wajib dibuat sebelum render.':profile.costume;ep[k]=episodeCostume+' Pertahankan desain dan detail sesuai referensi resmi untuk episode ini; jangan menukar warna antar-episode.';changed++;}
   });
   c.episodeCostumes=ep;
   if(!c.referenceFront&&c.referenceImage){c.referenceFront=c.referenceImage;changed++;}
@@ -362,7 +362,7 @@ function repairAllPutriTujuhCharacters(options={}){
    const currentText=String(ep[k]||'').trim();
    const hasExpectedColor=expectedForEpisode(k).test(currentText);
    if(duplicateText(currentText)||!hasExpectedColor||(/pangeran empang kuala/i.test(key)&&/(permata biru|ikat kepala songket merah marun)/i.test(currentText))){
-    const episodeCostume=/utusan pangeran/i.test(key)&&k==='2'?'Busana kerajaan Melayu berwarna hijau untuk Episode 2, sesuai keputusan produksi dan referensi visual resmi episode.':profile.costume;ep[k]=episodeCostume+' Pertahankan warna, potongan, motif, dan aksesori sesuai referensi resmi Episode '+k+'. Jangan menukar warna antar-episode.';
+    const episodeCostume=/utusan pangeran/i.test(key)&&k==='2'?'Busana kerajaan Melayu hijau tua bersulam emas untuk Episode 2; keputusan produksi telah disetujui secara tekstual, tetapi referensi gambar kostum hijau khusus belum tersedia dan wajib dibuat sebelum render.':profile.costume;ep[k]=episodeCostume+' Pertahankan warna, potongan, motif, dan aksesori sesuai referensi resmi Episode '+k+'. Jangan menukar warna antar-episode.';
     changed++;
    }
   });
@@ -512,7 +512,7 @@ function buildPrompt(c,p){
    'Continuity rules: '+(x.rules||'Pertahankan identitas wajah, usia tampak, rambut, postur, busana dasar, dan aksesori sesuai Master Character Sheet Revisi 02. Terapkan perubahan kostum hanya jika ditetapkan pada kolom kostum episode dan referensi yang disetujui.'),
    ...(prince?['MASTER CHARACTER SHEET REVISI 02 — HARD COSTUME LOCK: Pangeran Empang Kuala wajib memakai busana merah marun tua/burgundy bersulam emas mewah. Penutup kepala kerajaan emas dengan permata hijau di bagian depan dan ikat pinggang emas berornamen sesuai potret marun resmi. Pertahankan wajah, rambut hitam sebahu, kumis dan janggut tipis persis sesuai acuan.','NEGATIVE COSTUME LOCK: jangan gunakan busana hijau, hijau kehitaman, teal, biru, atau warna lain pada pakaian Pangeran. Warna hijau hanya milik Jin Hulu Sungai Umai pada sheet karakter; bukan Pangeran.'] : []),
    'Reference priority: front reference controls face identity; Episode '+episode+' costume reference controls clothing only. Costume reference must never replace or alter the face.',
-   'Episode costume image status: '+(costumeRef?'saved in app; manually attach before render':isApprovedEpisodeCostumeOverride(x,episode)?'approved dark-green and gold costume continuity text lock recorded; attach the correct green costume image reference in Google Flow if available':'not yet uploaded; manually attach the approved episode costume image before render')+'.'
+   'Episode costume image status: '+(costumeRef?'saved in app; manually attach before render':isApprovedEpisodeCostumeOverride(x,episode)?'BLOCKER — green Episode 2 costume image reference is not saved; create it using the approved Utusan face reference, preserve identity, and attach it in Google Flow before rendering':'not yet uploaded; manually attach the approved episode costume image before render')+'.'
   ].join('\n');
  }).join('\n\n'):'NO SELECTED ON-SCREEN CHARACTERS. Show only people explicitly required by the scene description; do not invent, duplicate, or import characters from another scene.';
  const referenceHandoff=visualChars.length?visualChars.map(x=>{
