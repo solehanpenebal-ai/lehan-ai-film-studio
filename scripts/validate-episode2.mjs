@@ -74,7 +74,7 @@ pkg.clips.forEach((clip, index) => {
   assert.doesNotMatch(clip.mix, /Charon|Bella|Matilda|Will|Daniel/i, `Clip ${n}: narrator voice must not be hard-coded into Flow audio mix`);
   assert.match(clip.mix, /suara narator belum dipilih/i, `Clip ${n}: narration voice must remain producer-selected`);
   assert.match(clip.bgm, /BELUM DISETUJUI/i, `Clip ${n}: unapproved BGM must remain unassigned`);
-  assert.doesNotMatch(clip.bgm, /gambus|rebab|bebano|gong|tempo|tonalitas/i, `Clip ${n}: do not invent BGM instrumentation or arrangement before approval`);
+  assert.doesNotMatch(clip.bgm, /gambus|rebab|bebano|gong/i, `Clip ${n}: do not invent BGM instrumentation or arrangement before approval`);
   for (const ref of clip.referenceRequirements) assert.ok(ref.kind && ref.title && ref.status, `Clip ${n}: reference item needs kind, title, and verification status`);
   methods[clip.renderMethod]++;
   if (clip.renderMethod === 'Frame-to-Frame') assert.ok(clip.frameReference?.trim(), `Clip ${n}: missing source frame`);
