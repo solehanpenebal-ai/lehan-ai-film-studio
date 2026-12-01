@@ -18,6 +18,28 @@ const expectedVoices = {
   'Pangeran Empang Kuala': 'Alnilam',
   'Utusan Pangeran': 'Rasalgethi'
 };
+const expectedTitles = [
+  'PERINTAH SANG PANGERAN',
+  'TEPAK SIRIH KEBESARAN',
+  'AMANAH KERAJAAN',
+  'MENINGGALKAN EMPANG KUALA',
+  'PERJALANAN KE NEGERI SERI BUNGA TANJUNG',
+  'ISTANA SERI BUNGA TANJUNG',
+  'KEDATANGAN UTUSAN DI GERBANG ISTANA',
+  'MENGHADAP RATU CIK SIMA',
+  'SAMBUTAN SANG RATU',
+  'PENYAMPAIAN PINANGAN',
+  'TEPAK SIRIH DITERIMA',
+  'TUJUH BUAH COMBOL',
+  'ISI COMBOL TERBESAR',
+  'ENAM COMBOL KOSONG',
+  'ADAT TUJUH PUTRI',
+  'UTUSAN MEMAHAMI ISYARAT ADAT',
+  'JAWABAN RATU CIK SIMA',
+  'UTUSAN MENERIMA JAWABAN',
+  'KEMBALI KE EMPANG KUALA',
+  'KABAR YANG MEMBAWA AMARAH'
+];
 const required = ['visual','shot','motion','lighting','transition','narration','narrationVoice','narrationLanguage','renderMethod','bgm','ambience','sfx','foley','mix'];
 const titles = new Set();
 const methods = { 'Ingredient to Video': 0, 'Frame-to-Frame': 0 };
@@ -28,6 +50,7 @@ pkg.clips.forEach((clip, index) => {
   const n = index + 1;
   assert.equal(Number(clip.number), n, `Clip ${n}: numbering must be sequential`);
   assert.equal(Number(clip.duration), 10, `Clip ${n}: duration must be 10 seconds`);
+  assert.equal(clip.title, expectedTitles[index], `Clip ${n}: title must match the approved Master Storyline exactly`);
   totalSeconds += Number(clip.duration);
   assert.ok(clip.title?.trim(), `Clip ${n}: missing title`);
   assert.ok(!titles.has(clip.title), `Clip ${n}: duplicate title`);
