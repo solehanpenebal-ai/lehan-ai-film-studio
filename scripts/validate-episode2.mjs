@@ -9,7 +9,7 @@ assert.match(appSource, /voiceMismatches\.length\)throw new Error/, 'Importer mu
 const bibleDeclaration = appSource.match(/const PUTRI_TUJUH_BIBLE=(.*?);\\nfunction normalizeBible/s)?.[1] ?? '';
 assert.match(bibleDeclaration, /DO NOT generate BGM or narrator Charon narration in Google Flow/i, 'Episode 2 Master Bible must route BGM and Charon narration to CapCut');
 const flowPromptBuilder = appSource.slice(appSource.indexOf('function buildPrompt(c,p){'), appSource.indexOf('function buildAudioPrompt(c,p){'));
-assert.match(flowPromptBuilder, /BACKGROUND MUSIC \\/ BGM: DO NOT GENERATE IN GOOGLE FLOW/i, 'Google Flow prompt must exclude per-clip BGM');
+assert.ok(flowPromptBuilder.includes('BACKGROUND MUSIC / BGM: DO NOT GENERATE IN GOOGLE FLOW'), 'Google Flow prompt must exclude per-clip BGM');
 assert.match(appSource, /Google Flow generates scene visuals with only the exact assigned character dialogue, scene ambience, action SFX and Foley\\. DO NOT generate BGM or narrator Charon narration in Google Flow/i, 'Episode 2 Flow audio must exclude BGM and Charon narration');
 assert.match(appSource, /One continuous master BGM and narrator Charon narration are added separately in CapCut/i, 'Episode 2 BGM and Charon narration must be CapCut-only');
 
