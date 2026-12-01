@@ -383,6 +383,15 @@ function characters(p){if(!p)return empty('Pilih proyek','Buat atau pilih proyek
 function promptQualityAudit(c,p){
  const chars=p.characters||[],issues=[],selected=(c.characterIds||[]).map(id=>chars.find(x=>x.id===id)).filter(Boolean),voices=(c.voiceCharacterIds||[]).map(id=>chars.find(x=>x.id===id)).filter(Boolean);
  const label='Episode '+(c.episodeNumber||1)+' · Klip '+c.number+' — '+(c.title||'Tanpa judul');
+ const expectedVoice={'ratu cik sima':'Gacrux','pangeran empang kuala':'Alnilam','utusan pangeran':'Rasalgethi'};
+ voices.forEach(v=>{const expected=expectedVoice[String(v.name||'').trim().toLowerCase()];if(expected&&String(v.voice||'').trim().toLowerCase()!==expected.toLowerCase())issues.push({level:'danger',title:'Voice preset tidak sesuai untuk '+v.name,detail:'Master Voice Mapping menetapkan '+expected+', tetapi Master Character saat ini berisi '+(v.voice||'belum ditentukan')+'.'});});
+ if((c.dialogue||'').trim()&&voices.length!==1)issues.push({level:'danger',title:'Jumlah pembicara tidak valid',detail:'Setiap klip dialog Episode 2 harus memiliki tepat satu pembicara dan satu voice preset.'});
+ if(!(c.narration||'').trim())issues.push({level:'warning',title:'Narasi terpisah belum tersedia',detail:'Isi narasi klip belum ada. Narasi dibuat terpisah dari Google Flow; jangan mengisi voice preset narator pada tahap ini.'});
+ if(String(c.narrationVoice||'').trim())issues.push({level:'danger',title:'Voice narator sudah dikunci terlalu dini',detail:'Suara narator harus tetap belum ditentukan sampai produser memilihnya saat rekaman CapCut.'});
+ const requirements=Array.isArray(c.referenceRequirements)?c.referenceRequirements:[];
+ if(!requirements.length)issues.push({level:'danger',title:'Pemetaan referensi visual klip kosong',detail:'Tambahkan referenceRequirements untuk setiap karakter, lokasi, properti, dan lingkungan penting yang terlihat.'});
+ const unverified=requirements.filter(r=>r.status!=='approved'&&r.status!=='Disetujui sebagai acuan');
+ if(unverified.length)issues.push({level:'warning',title:'Referensi visual belum diverifikasi ('+unverified.length+')',detail:unverified.map(r=>r.title).join('; ')+'. Periksa gambar aktual di Master Reference Library dan setujui hanya setelah identitas serta isi gambar cocok.'});
  if((c.dialogue||'').trim()&&!voices.length)issues.push({level:'warning',title:'Dialog belum memiliki voice mapping',detail:'Dialog sudah diisi, tetapi belum ada karakter/suara yang dipilih pada voice mapping.'});
  const nonNarratorVoices=voices.filter(x=>!isNarrator(x));
  if(!(c.dialogue||'').trim()&&nonNarratorVoices.length)issues.push({level:'warning',title:'Voice mapping karakter tanpa dialog tertulis',detail:'Voice mapping memuat '+nonNarratorVoices.map(x=>x.name).join(', ')+', tetapi kolom dialog masih kosong. Jika karakter memang harus berbicara, masukkan dialognya; jika tidak, hapus karakter tersebut dari voice mapping.'});
@@ -408,7 +417,7 @@ function promptQualityAudit(c,p){
  if(has(/\b(siang|pagi|fajar|matahari|daylight|sunlit)\b/)&&has(/\b(malam|tengah malam|nighttime|moonlit|gelap gulita)\b/))issues.push({level:'warning',title:'Kemungkinan konflik waktu',detail:'Arahan memuat petunjuk siang/pagi sekaligus malam. Pastikan ini memang transisi yang disengaja.'});
  if(has(/\b(dalam ruangan|interior|di dalam|indoor)\b/)&&has(/\b(luar ruangan|eksterior|di luar|outdoor)\b/))issues.push({level:'warning',title:'Kemungkinan konflik lokasi',detail:'Arahan memuat interior sekaligus eksterior. Perjelas apakah adegan berpindah lokasi atau hanya satu ruang.'});
  const rows=issues.length?issues.map(x=>'<div class="audit-row"><span class="audit-level '+x.level+'">'+(x.level==='danger'?'PRIORITAS':'PERIKSA')+'</span><div><b>'+esc(x.title)+'</b><p>'+esc(x.detail)+'</p></div></div>').join(''):'<div class="empty"><strong>Tidak ditemukan konflik dasar.</strong> Tetap tinjau prompt dan hasil render secara manual.</div>';
- return '<section class="panel continuity-audit"><div class="section-head" style="margin-top:0"><h3>Prompt Quality Control · '+esc(label)+'</h3><small>'+issues.length+' temuan</small></div><p class="small-note">Pemeriksaan konservatif sebelum prompt disalin. Referensi depan menjadi syarat; referensi samping dan seluruh tubuh bersifat pendukung opsional. Hanya memberi peringatan; tidak mengubah atau memblokir data. Tidak dapat membuktikan kemiripan wajah maupun kontinuitas hasil render.</p><div class="audit-list">'+rows+'</div></section>';
+ return '<section class="panel continuity-audit"><div class="section-head" style="margin-top:0"><h3>Prompt Quality Control · '+esc(label)+'</h3><small>'+issues.length+' temuan</small></div><p class="small-note">Pemeriksaan konservatif sebelum prompt disalin. Referensi depan menjadi syarat; referensi samping dan seluruh tubuh bersifat pendukung opsional. Audit teks ini tidak membuktikan gambar benar-benar cocok atau sudah dilampirkan ke Google Flow. Status referensi yang belum disetujui berarti HOLD — jangan render. Pemeriksaan akhir wajah, kostum, properti, dan audio tetap wajib dilakukan manusia.</p><div class="audit-list">'+rows+'</div></section>';
 }
 function episodeProductionAudit(p,episodeNumber){
  const clips=(p.clips||[]).filter(c=>(Number(c.episodeNumber)||1)===episodeNumber).sort((a,b)=>(Number(a.number)||0)-(Number(b.number)||0));
@@ -491,7 +500,9 @@ async function renderClipReferenceGuide(c,p){
  if(!c){host.innerHTML='<b>Reference Image Guide · Google Flow</b><p class="small-note">Pilih klip untuk melihat semua gambar referensi yang wajib dilampirkan.</p>';return;}
  host.innerHTML='<b>Reference Image Guide · Google Flow</b><p class="small-note">Memeriksa Master Reference Library…</p>';
  const normalize=v=>String(v||'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
- const selected=(c.characterIds||[]).map(id=>(p.characters||[]).find(x=>x.id===id)).filter(x=>x&&!isNarrator(x));
+ const byIds=(c.characterIds||[]).map(id=>(p.characters||[]).find(x=>x.id===id)).filter(x=>x&&!isNarrator(x));
+ const byNames=(c.characterNames||[]).map(name=>(p.characters||[]).find(x=>String(x.name||'').trim().toLocaleLowerCase('id')===String(name||'').trim().toLocaleLowerCase('id'))).filter(x=>x&&!isNarrator(x));
+ const selected=[...new Map([...byIds,...byNames].map(x=>[x.id||x.name,x])).values()];
  const names=selected.map(x=>x.name);
  let assets=[];
  try{assets=await window.LPPReferenceLibrary?.getClipReferenceAssets?.(p.id,c.episodeNumber||1,c.number,names)||[];}catch(error){console.warn('Reference guide lookup failed:',error);}
@@ -499,41 +510,48 @@ async function renderClipReferenceGuide(c,p){
  const charAssets=assets.filter(x=>x.category==='Karakter'||x.category==='Kostum dan tekstil');
  const sceneAssets=assets.filter(x=>x.category!=='Karakter'&&x.category!=='Kostum dan tekstil');
  const card=(title,subtitle,image,status,extra='')=>'<article style="display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--border,#333);border-radius:10px;margin:8px 0">'+(image?'<img src="'+esc(image)+'" alt="'+esc(title)+'" style="width:88px;height:96px;object-fit:cover;border-radius:7px">':'<div style="width:88px;height:96px;display:grid;place-items:center;border:1px dashed var(--border,#555);border-radius:7px;font-size:11px;text-align:center">Gambar belum ditemukan</div>')+'<div style="min-width:0;flex:1"><b>'+esc(title)+'</b><p class="small-note" style="margin:4px 0">'+esc(subtitle)+'</p><p class="small-note" style="margin:4px 0">'+esc(status)+'</p>'+extra+'</div></article>';
- const charCards=selected.map(ch=>{
-  const matches=charAssets.filter(x=>[x.title,x.characters].some(v=>normalize(v).includes(normalize(ch.name))));
+ const charResults=selected.map(ch=>{
+  const matches=charAssets.filter(x=>[x.title,x.characters].some(v=>normalize(v).includes(normalize(ch.name))||normalize(ch.name).includes(normalize(v))));
   const approved=matches.find(x=>x.approved);
   const profileImage=ch.referenceFront||ch.referenceImage||'';
   const image=approved?.url||profileImage||matches[0]?.url||'';
-  const status=approved?'Disetujui sebagai acuan':profileImage?'Tersimpan di profil karakter — status persetujuan Library belum terbukti':matches.length?(matches[0].status||'Status belum diketahui'):'BELUM ADA GAMBAR KARAKTER DI LIBRARY';
+  const status=approved?'Disetujui sebagai acuan':profileImage?'Gambar profil tersedia, tetapi belum terbukti disetujui di Library':matches.length?(matches[0].status||'Status belum diketahui'):'BELUM ADA GAMBAR KARAKTER DI LIBRARY';
   const costume=/utusan pangeran/i.test(ch.name)?'Episode 2: hijau tua bersulam emas.':/pangeran empang kuala/i.test(ch.name)?'Episode 2: marun tua/burgundy bersulam emas.':'Ikuti Master Character Sheet Revisi 02.';
-  const extra='<p class="small-note">'+esc(costume)+'</p><p class="small-note">'+(approved?'Lampirkan gambar acuan ini ke Google Flow.':'Pastikan acuan wajah disetujui dan kostum episode benar sebelum render.')+'</p>';
-  return card(ch.name,'Acuan identitas wajah dan karakter',image,status,extra);
- }).join('');
- const reqCards=requirements.map(r=>{
+  const extra='<p class="small-note">'+esc(costume)+'</p><p class="small-note">'+(approved?'Lampirkan acuan wajah ini dan referensi kostum episode yang relevan ke Google Flow.':'HOLD: verifikasi dan setujui acuan wajah serta kostum yang benar sebelum render.')+'</p>';
+  return {card:card(ch.name,'Acuan identitas wajah dan karakter',image,status,extra),approved:!!approved,name:ch.name};
+ });
+ const reqResults=requirements.map(r=>{
   const terms=(r.matchTerms||[r.title]).map(normalize).filter(Boolean);
-  const matches=sceneAssets.filter(x=>{
+  const pool=String(r.kind||'').toLowerCase()==='character'?charAssets:sceneAssets;
+  const matches=pool.filter(x=>{
    const hay=normalize([x.title,x.characters,x.note].join(' '));
-   return terms.some(t=>t&&hay.includes(t));
+   return terms.some(t=>t&&(hay.includes(t)||t.includes(hay)));
   });
   const approved=matches.find(x=>x.approved);
   const chosen=approved||matches[0];
   const status=approved?'Disetujui sebagai acuan':chosen?(chosen.status||'Belum diverifikasi'):'BELUM DITEMUKAN DI MASTER REFERENCE LIBRARY';
-  const extra='<p class="small-note">'+esc(r.reason||'Lampirkan aset ini bila terlihat dalam klip.')+'</p><p class="small-note">'+(approved?'Wajib dilampirkan ke Google Flow.':chosen?'Aset ditemukan tetapi belum berstatus Disetujui sebagai acuan. Periksa kesesuaian gambar sebelum render.':'Unggah gambar yang tepat ke Library, tag Episode '+esc(c.episodeNumber||1)+' dan Klip '+String(c.number).padStart(2,'0')+', lalu setujui setelah diverifikasi.')+'</p>';
-  return card(r.title,r.kind+' · Klip '+String(c.number).padStart(2,'0'),chosen?.url||'',status,extra);
- }).join('');
- const missing=requirements.filter(r=>!sceneAssets.some(x=>(r.matchTerms||[r.title]).some(t=>normalize([x.title,x.characters,x.note].join(' ')).includes(normalize(t)))));
- const list=[...selected.map(x=>'KARAKTER: '+x.name+' — lampirkan acuan wajah resmi dan kostum episode yang benar.'),...requirements.map(r=>r.kind.toUpperCase()+': '+r.title+' — '+(missing.includes(r)?'BELUM DITEMUKAN':'cocokkan gambar dan status persetujuan sebelum render.'))];
- const warning=missing.length?'<p class="small-note" style="color:#e6b85c"><b>BLOCKED — REFERENSI BELUM LENGKAP:</b> '+missing.map(x=>esc(x.title)).join('; ')+'. Jangan mulai render klip sebelum gambar yang diperlukan tersedia dan diverifikasi.</p>':'<p class="small-note">Semua kebutuhan aset memiliki kandidat di Library. Pastikan setiap kandidat benar secara visual dan berstatus Disetujui sebagai acuan.</p>';
- host.innerHTML='<b>Reference Image Guide · Google Flow</b><p class="small-note">Episode '+esc(c.episodeNumber||1)+' · Klip '+String(c.number).padStart(2,'0')+' — '+esc(c.title)+'. Daftar ini berasal dari pemetaan aset per klip. Lampirkan gambar secara manual ke Google Flow; aplikasi tidak mengunggah gambar otomatis.</p>'+(selected.length?'<h4>A. Karakter yang wajib dilampirkan</h4>'+charCards:'<p class="small-note">Tidak ada karakter pada adegan ini; jangan menambah tokoh.</p>')+(requirements.length?'<h4>B. Lokasi, properti, dan lingkungan yang wajib diperiksa</h4>'+reqCards:'<p class="small-note">Belum ada pemetaan aset khusus untuk klip ini.</p>')+warning+'<div class="prompt-tools"><button class="btn btn-outline btn-small" id="copyClipReferenceList">Salin daftar referensi klip</button></div>';
+  const extra='<p class="small-note">'+esc(r.reason||'Lampirkan aset ini bila terlihat dalam klip.')+'</p><p class="small-note">'+(approved?'Lampirkan gambar yang disetujui ini ke Google Flow.':chosen?'HOLD: kandidat ditemukan, tetapi belum berstatus Disetujui sebagai acuan. Periksa isi gambar, episode, klip, dan identitasnya.':'HOLD: unggah gambar yang tepat ke Library, tag Episode '+esc(c.episodeNumber||1)+' dan Klip '+String(c.number).padStart(2,'0')+', lalu verifikasi dan setujui.')+'</p>';
+  return {card:card(r.title,r.kind+' · Klip '+String(c.number).padStart(2,'0'),chosen?.url||'',status,extra),approved:!!approved,title:r.title,kind:r.kind,found:!!chosen};
+ });
+ const blockedCharacters=charResults.filter(x=>!x.approved).map(x=>x.name);
+ const blockedRequirements=reqResults.filter(x=>!x.approved).map(x=>x.title);
+ const blocked=[...blockedCharacters,...blockedRequirements];
+ const list=[...charResults.map(x=>'KARAKTER: '+x.name+' — '+(x.approved?'ACUAN DISETUJUI':'HOLD: acuan belum disetujui')), ...reqResults.map(x=>String(x.kind).toUpperCase()+': '+x.title+' — '+(x.approved?'ACUAN DISETUJUI':'HOLD: gambar belum disetujui'))];
+ const warning=blocked.length?'<p class="small-note" style="color:#e6b85c"><b>HOLD — JANGAN RENDER:</b> '+blocked.map(esc).join('; ')+'. Setiap karakter, lokasi, lingkungan, dan properti yang diwajibkan harus memiliki gambar Library yang benar dan berstatus Disetujui sebagai acuan. Gambar tetap harus dilampirkan manual ke Google Flow.</p>':'<p class="small-note" style="color:#65c18c"><b>REFERENSI LIBRARY LOLOS PEMERIKSAAN STATUS.</b> Tetap lampirkan semua gambar secara manual ke Google Flow dan lakukan QC visual sebelum render produksi.</p>';
+ host.innerHTML='<b>Reference Image Guide · Google Flow</b><p class="small-note">Episode '+esc(c.episodeNumber||1)+' · Klip '+String(c.number).padStart(2,'0')+' — '+esc(c.title)+'. Daftar ini mencakup karakter yang tampil dan semua kebutuhan lokasi, properti, serta lingkungan dari mapping klip. Aplikasi tidak mengunggah gambar ke Google Flow secara otomatis.</p>'+(charResults.length?'<h4>A. Karakter yang wajib dilampirkan</h4>'+charResults.map(x=>x.card).join(''):'<p class="small-note">Tidak ada karakter pada adegan ini; jangan menambah tokoh.</p>')+(reqResults.length?'<h4>B. Lokasi, properti, dan lingkungan yang wajib diperiksa</h4>'+reqResults.map(x=>x.card).join(''):'<p class="small-note">HOLD: klip belum memiliki pemetaan aset khusus. Lengkapi referenceRequirements sebelum render.</p>')+warning+'<div class="prompt-tools"><button class="btn btn-outline btn-small" id="copyClipReferenceList">Salin daftar referensi klip</button></div>';
  const copy=$('#copyClipReferenceList');if(copy)copy.onclick=async()=>{try{await navigator.clipboard.writeText(list.join('\\n'));toast('Daftar referensi klip berhasil disalin.');}catch{toast('Clipboard tidak tersedia pada browser ini.');}};
 }
 function buildPrompt(c,p){
  const episodeNumber=Number(c.episodeNumber)||1;
  const episodeTwoPlusAudio=episodeNumber>=2&&/putri tujuh/i.test(p.name||'');
  const b=normalizeBible(p),chars=p.characters||[];
- const selected=(c.characterIds||[]).map(id=>chars.find(x=>x.id===id)).filter(Boolean);
+ const byIds=(c.characterIds||[]).map(id=>chars.find(x=>x.id===id)).filter(Boolean);
+ const byNames=(c.characterNames||[]).map(name=>chars.find(x=>String(x.name||'').trim().toLocaleLowerCase('id')===String(name||'').trim().toLocaleLowerCase('id'))).filter(Boolean);
+ const selected=[...new Map([...byIds,...byNames].map(x=>[x.id||x.name,x])).values()];
  const visualChars=selected.filter(x=>!isNarrator(x));
- const speakingChars=(c.voiceCharacterIds||[]).map(id=>chars.find(x=>x.id===id)).filter(x=>x&&!isNarrator(x));
+ const speakingByIds=(c.voiceCharacterIds||[]).map(id=>chars.find(x=>x.id===id)).filter(Boolean);
+ const speakingByNames=(c.voiceCharacterNames||[]).map(name=>chars.find(x=>String(x.name||'').trim().toLocaleLowerCase('id')===String(name||'').trim().toLocaleLowerCase('id'))).filter(Boolean);
+ const speakingChars=[...new Map([...speakingByIds,...speakingByNames].filter(x=>x&&!isNarrator(x)).map(x=>[x.id||x.name,x])).values()];
  const characterSection=visualChars.length?visualChars.map(x=>{
   const prince=isPrinceEmpang(x),profile=compactCharacterProfile(x),episode=Number(c.episodeNumber)||1,costume=episodeCostumeFor(x,episode),costumeRef=episodeCostumeReferenceFor(x,episode);
   return [
