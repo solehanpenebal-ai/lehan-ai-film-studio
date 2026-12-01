@@ -6,7 +6,7 @@
 ## 1. Authority and approval status
 - The Episode 2 Master Storyline controls every spoken line and narration beat. Do not add plot facts, motives, characters, or actions not supported by it.
 - The dialogue and narration in the episode package are proposed drafts. They are not producer-approved final recordings until reviewed and accepted.
-- Narrator: **Charon**. Narration is recorded separately and added in CapCut. Google Flow renders scene visuals with only assigned character dialogue, scene ambience, SFX, and Foley; never generate Charon narrator speech or voice-over. One continuous master BGM and separate narration (voice to be selected) are added in CapCut.
+- Narrator voice: **not yet selected**. Narration is recorded separately and added in CapCut. Google Flow renders scene visuals with only assigned character dialogue, scene ambience, SFX, and Foley; never generate narration or narrator voice-over. One continuous master BGM and separately recorded narration using a producer-selected voice are added in CapCut.
 - Character voice mapping for the three Episode 2 speaking roles: Ratu Cik Sima — **Gacrux**; Pangeran Empang Kuala — **Alnilam**; Utusan Pangeran — **Rasalgethi**.
 - Full cast voice presets recorded in the 29 November 2026 workspace backup (historical snapshot; verify after importing into the live workspace):
   | Character | Stored voice preset |
@@ -22,7 +22,7 @@
   | Putri Kelima | Laomedeia |
   | Putri Keenam | Leda |
   | Jin Hulu Sungai Umai | Algenib |
-  | Narrator | Charon |
+  | Narrator | Not yet selected — producer chooses during separate recording |
 - The Episode 2 package uses only the three speaking roles above. The other cast presets are continuity references for later episodes, not permission to add these characters to Episode 2 scenes.
 - Dialogue language: Bahasa Melayu Pesisir with classical Malay honorifics (Tuanku, patik, beta, ampun, daulat). Avoid contemporary slang.
 - For Episode 3 onward, reuse the approved Episode 2 voice identity, dialogue diction, sound palette, mix hierarchy, and music identity unless a specific episode addendum is approved.
@@ -66,11 +66,11 @@
 - Dialogue duration target: leave a short breath before and after each line within the 10-second clip. If a line cannot be delivered clearly, shorten it without changing its meaning and record the approved revision.
 - No invented off-screen speaker, guard dialogue, laughter, grunts, or vocal reaction.
 
-## 5. Narration / Charon
+## 5. Narration / Voice to be selected
 - One concise narration passage per clip, approximately 10–16 Indonesian words, paced for a 10-second slot.
 - Bahasa Indonesia baku with light Malay Riau nuance; do not imitate an exaggerated dialect.
 - Narration explains the visual/story beat; it must not repeat dialogue word-for-word.
-- Record all narration separately with Charon and add in CapCut. Never include separate narration (voice to be selected) or narrator voice-over in Google Flow prompts. Character dialogue remains separate from narration and may be generated in Google Flow only when assigned to an on-screen speaker.
+- Record all narration separately with a voice selected by the producer from available options and add it in CapCut. Do not assign a preset yet. Never include narration or narrator voice-over in Google Flow prompts. Character dialogue remains separate from narration and may be generated in Google Flow only when assigned to an on-screen speaker.
 - Maintain consistent loudness, microphone perspective, EQ, compression, and room tone across all clips.
 
 ## 6. Sound design, ambience, SFX, and Foley
@@ -82,7 +82,7 @@
 - **Clip joins:** keep room tone and ambience beds consistent across adjacent clips. The continuous CapCut master BGM is the final authority for musical continuity.
 
 ## 7. Clip-by-clip audio handoff
-The package's `dialogue` and `voiceCharacterNames` fields form the Google Flow scene-dialogue cue; `ambience`, `sfx`, and `foley` form its scene-sound cue. The `narration` and `narrationVoice` fields form the separate Charon/CapCut narration cue, while `bgm` guides the continuous master score assembled in CapCut. The producer must review and approve dialogue/narration before final recording or rendering.
+The package's `dialogue` and `voiceCharacterNames` fields form the Google Flow scene-dialogue cue; `ambience`, `sfx`, and `foley` form its scene-sound cue. The `narration` field forms the separate CapCut narration cue; narrator voice remains unassigned until producer selection, while `bgm` guides the continuous master score assembled in CapCut. The producer must review and approve dialogue/narration before final recording or rendering.
 
 ## 8. Cultural-source discipline
 The selected instrument palette is a creative score proposal informed by documented Riau/Malay instruments; it is not a claim that all listed instruments formed one historical ensemble at the same time or in the same locality. Confirm any specific performance practice with a local practitioner before describing it as historical fact.
@@ -99,3 +99,7 @@ This document is **DRAFT — NOT YET PRODUCER-APPROVED**. The Episode 2 package 
 
 ## Producer update — 1 December 2026
 Narration remains separate from Google Flow and is recorded/added in CapCut. The narrator voice is **not selected or locked at this stage**; choose from available voices when the separate narration recording is produced. This current producer instruction supersedes any earlier Charon-only narration label. Character dialogue voice mapping remains unchanged: Ratu Cik Sima — Gacrux; Pangeran Empang Kuala — Alnilam; Utusan Pangeran — Rasalgethi.
+
+
+## Producer update — 1 December 2026
+Narrator voice is not selected or locked. The producer chooses from available voices during separate narration recording. This instruction supersedes earlier Charon-only narrator labels. Character dialogue mappings remain unchanged.
