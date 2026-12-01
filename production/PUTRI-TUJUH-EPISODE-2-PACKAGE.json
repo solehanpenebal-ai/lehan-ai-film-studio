@@ -15,7 +15,7 @@
     {
       "number": 1,
       "duration": 10,
-      "title": "PERINTAH PANGERAN",
+      "title": "PERINTAH SANG PANGERAN",
       "visual": "Interior balairung Kerajaan Empang Kuala. Pangeran Empang Kuala berdiri di hadapan ruang singgasana, mengenakan busana kerajaan merah marun tua/burgundy bersulam emas sesuai potret marun resmi. Ia memberi perintah kepada Utusan Pangeran yang berdiri hormat di hadapannya dengan busana hijau tua bersulam emas khusus Episode 2. Wajah dan ciri fisik keduanya wajib mengikuti Master Character Sheet Revisi 02; jangan menambah tokoh.",
       "shot": "Medium-wide two-shot dari sudut sedikit rendah, komposisi menempatkan Pangeran sebagai pemegang otoritas dan Utusan dalam sikap hormat.",
       "motion": "Dolly-in perlahan menuju Pangeran; Utusan menundukkan kepala setelah menerima amanah. Gerak minimal dan terkendali.",
@@ -45,7 +45,7 @@
     {
       "number": 2,
       "duration": 10,
-      "title": "PERSIAPAN TEPAK SIRIH",
+      "title": "TEPAK SIRIH KEBESARAN",
       "visual": "Tepak sirih kebesaran kerajaan disiapkan dan diperiksa sebelum dibawa sebagai tanda pinangan. Tampilkan wadah tertutup atau bagian luarnya beserta kain pembungkus dan ornamen yang sesuai referensi properti resmi. Jangan membuka tepak atau memperlihatkan tujuh combol pada klip ini; susunan combol baru diungkap setelah tepak diterima Ratu pada klip 12. Gunakan referensi properti Master Reference Visual Tepak Sirih Kerajaan — tampilan tertutup dan terbuka. Pada klip persiapan ini, tampilkan tepak dalam keadaan tertutup; bentuk, ukiran, material kuningan/perunggu berpatina emas antik, dan proporsi harus konsisten.",
       "shot": "Close-up tiga-perempat pada tepak sirih yang masih tertutup, komposisi menampilkan bentuk wadah dan ornamen tanpa membuka isi.",
       "motion": "Slow controlled push-in pada permukaan dan detail ukiran tepak; tidak ada tangan membuka wadah.",
@@ -70,7 +70,7 @@
     {
       "number": 3,
       "duration": 10,
-      "title": "AMANAH UTUSAN",
+      "title": "AMANAH KERAJAAN",
       "visual": "Utusan Pangeran menerima amanah resmi untuk mengantarkan tepak sirih ke Negeri Seri Bunga Tanjung. Pangeran Empang Kuala tetap memakai busana merah marun tua bersulam emas; Utusan memakai busana hijau tua bersulam emas sesuai referensi kostum Episode 2. Tepak sirih berada di antara keduanya sebagai benda amanah.",
       "shot": "Medium two-shot setinggi mata, tepak sirih terbaca di foreground tanpa menutupi wajah.",
       "motion": "Gerak tangan terukur saat amanah diserahkan; Utusan menerima dengan kedua tangan dan memberi hormat.",
@@ -100,7 +100,7 @@
     {
       "number": 4,
       "duration": 10,
-      "title": "KEBERANGKATAN UTUSAN",
+      "title": "MENINGGALKAN EMPANG KUALA",
       "visual": "Utusan Pangeran meninggalkan lingkungan kerajaan Empang Kuala dengan membawa tepak sirih kebesaran secara hati-hati. Busana Utusan tetap hijau tua bersulam emas; properti tepak sirih tidak berubah bentuk atau jumlah combol.",
       "shot": "Wide establishing shot gerbang kerajaan, kemudian komposisi medium dari belakang Utusan saat melangkah keluar.",
       "motion": "Tracking shot mengikuti langkah Utusan menjauhi gerbang; gerakan kain dan langkah realistis, tanpa gerak berlebihan.",
@@ -127,7 +127,7 @@
     {
       "number": 5,
       "duration": 10,
-      "title": "PERJALANAN KE SERI BUNGA TANJUNG",
+      "title": "PERJALANAN KE NEGERI SERI BUNGA TANJUNG",
       "visual": "Perjalanan Utusan Pangeran menuju Negeri Seri Bunga Tanjung. Tampilkan lanskap pesisir dan jalur perjalanan Melayu Riau secara historis, tanpa bangunan modern, kendaraan modern, papan tanda, atau elemen kontemporer. Utusan mengenakan busana hijau tua bersulam emas dan membawa tepak sirih dengan aman.",
       "shot": "Wide landscape establishing shot dengan Utusan terbaca sebagai subjek perjalanan; sisipkan detail medium pada tepak yang dibawa.",
       "motion": "Kamera tracking lateral perlahan mengikuti perjalanan; lingkungan bergerak alami, tidak membuat perpindahan lokasi yang tidak dijelaskan.",
@@ -154,7 +154,7 @@
     {
       "number": 6,
       "duration": 10,
-      "title": "KERAJAAN SERI BUNGA TANJUNG",
+      "title": "ISTANA SERI BUNGA TANJUNG",
       "visual": "Establishing view Istana Kerajaan Seri Bunga Tanjung di kawasan pesisir Dumai, Riau pada masa lampau. Arsitektur kerajaan Melayu menjadi fokus; tidak menampilkan tokoh yang belum ditetapkan. Hindari unsur modern dan jangan menetapkan detail sejarah spesifik yang tidak tercantum dalam Master Storyline.",
       "shot": "Very wide symmetrical establishing shot dari arah halaman menuju kompleks istana, memperlihatkan skala dan tata ruang.",
       "motion": "Crane-up perlahan atau dolly maju sangat halus untuk membuka keseluruhan fasad istana.",
@@ -179,7 +179,7 @@
     {
       "number": 7,
       "duration": 10,
-      "title": "DI GERBANG ISTANA",
+      "title": "KEDATANGAN UTUSAN DI GERBANG ISTANA",
       "visual": "Utusan Pangeran tiba di gerbang Istana Seri Bunga Tanjung. Ia mengenakan busana hijau tua bersulam emas sesuai referensi kostum Episode 2 dan membawa tepak sirih kebesaran. Penjaga gerbang hanya ditampilkan bila memang tercantum dalam aset karakter resmi; jangan menciptakan tokoh bernama atau dialog baru.",
       "shot": "Wide shot gerbang dan Utusan, dilanjutkan medium profile saat ia berhenti di hadapan gerbang.",
       "motion": "Tracking berhenti bersama Utusan; ia menunggu dengan sikap resmi dan menjaga tepak sirih tetap stabil.",
@@ -206,7 +206,7 @@
     {
       "number": 8,
       "duration": 10,
-      "title": "UTUSAN MENGHADAP RATU",
+      "title": "MENGHADAP RATU CIK SIMA",
       "visual": "Utusan Pangeran menghadap Ratu Cik Sima di balairung Istana Seri Bunga Tanjung. Ratu Cik Sima mengikuti Master Character Sheet Revisi 02: wajah resmi, sanggul hitam, mahkota, dan busana kerajaan marun-emas. Utusan tetap memakai busana hijau tua bersulam emas.",
       "shot": "Formal wide two-shot dengan Ratu pada posisi singgasana dan Utusan pada posisi menghadap; jaga jarak serta tata krama.",
       "motion": "Dolly-in perlahan; Utusan memberi sembah/hormat sesuai blocking yang disetujui, Ratu tetap berwibawa.",
@@ -236,7 +236,7 @@
     {
       "number": 9,
       "duration": 10,
-      "title": "SAMBUTAN KERAJAAN",
+      "title": "SAMBUTAN SANG RATU",
       "visual": "Ratu Cik Sima menerima kedatangan Utusan Pangeran di balairung. Ratu tampil dengan sanggul hitam, mahkota, dan busana kerajaan marun-emas sesuai referensi resmi; Utusan tampil hijau tua bersulam emas. Ekspresi Ratu tenang dan berwibawa.",
       "shot": "Medium two-shot yang memperlihatkan Utusan sebagai pembicara; tahan kamera pada wajah Utusan saat dialog Rasalgethi, lalu ambil reaksi Ratu setelah kalimat selesai. Jaga sumbu pandang dan posisi singgasana.",
       "motion": "Gerak kamera halus; Ratu memberi isyarat penerimaan dengan gestur kecil yang anggun, tanpa dialog rekaan.",
@@ -324,7 +324,7 @@
     {
       "number": 12,
       "duration": 10,
-      "title": "TUJUH COMBOL",
+      "title": "TUJUH BUAH COMBOL",
       "visual": "Tepak sirih dibuka di hadapan Ratu Cik Sima dan Utusan Pangeran. Tampilkan tepat tujuh combol yang terpisah dan dapat dihitung. Jangan menggandakan wadah kecil atau menyembunyikan jumlahnya. Ratu tetap mengenakan busana marun-emas dan Utusan memakai hijau tua bersulam emas. Wajah dan busana kedua tokoh harus mengikuti referensi resmi Episode 2. Gunakan Master Reference Visual 02 — Tujuh Combol dalam Tepak Sirih sebagai acuan langsung. Tepat tujuh combol harus tampak dan dapat dihitung: nomor 1 paling besar berisi pinang dan gambir; nomor 2–7 enam combol kecil kosong. Jangan menambah, mengurangi, menggandakan, menukar isi, atau mengubah susunan.",
       "shot": "High-angle insert yang cukup lebar untuk memperlihatkan tepak terbuka beserta tepat tujuh combol; tangan tokoh boleh terlihat hanya jika sesuai blocking.",
       "motion": "Slow overhead push-in; tahan komposisi cukup lama agar tujuh combol dapat dihitung.",
@@ -352,7 +352,7 @@
     {
       "number": 13,
       "duration": 10,
-      "title": "COMBOL TERBESAR",
+      "title": "ISI COMBOL TERBESAR",
       "visual": "Detail combol yang berisi pinang dan gambir sebagai satu-satunya combol berisi. Pastikan enam combol lainnya tidak ikut tampak terisi. Jangan menambahkan sirih, kapur, atau benda lain sebagai isi combol dalam shot ini kecuali tercantum dalam referensi properti resmi. Gunakan Master Reference Visual 02 — Tujuh Combol dalam Tepak Sirih sebagai acuan langsung. Combol nomor 1 adalah satu-satunya yang berisi pinang dan gambir; enam combol kecil lainnya harus tetap kosong dan tidak boleh tampak terisi.",
       "shot": "Extreme close-up pada combol berisi pinang dan gambir; sisakan petunjuk visual susunan tepak tanpa mengaburkan fokus isi.",
       "motion": "Rack focus halus dari pinang ke gambir, kamera nyaris statis.",
@@ -402,7 +402,7 @@
     {
       "number": 15,
       "duration": 10,
-      "title": "ADAT PUTRI TERTUA",
+      "title": "ADAT TUJUH PUTRI",
       "visual": "Di balairung, Ratu Cik Sima menjelaskan kepada Utusan Pangeran bahwa adat kerajaan mendahulukan putri tertua untuk menikah. Karena pinangan yang dibawa ditujukan kepada Mayang Sari, putri bungsu, pinangan itu tidak dapat langsung diterima menurut urutan adat tersebut. Tampilkan Ratu Cik Sima dan Utusan Pangeran saja; wajah, usia tampak, busana, dan aksesori mengikuti Master Character Sheet Revisi 02. Utusan memakai hijau tua bersulam emas. Jangan menampilkan ketujuh putri sebagai pengganti penjelasan adat, jangan menambah tokoh, dan jangan mengubah alasan adat.",
       "shot": "Medium two-shot Ratu Cik Sima dan Utusan Pangeran di balairung; komposisi seimbang dengan fokus bergantian pada Ratu sebagai pemberi penjelasan dan Utusan sebagai penerima. Jangan tampilkan tujuh putri dalam klip ini.",
       "motion": "Gerak kelompok sangat halus dan tertib; tidak menambahkan gestur atau aksi adat spesifik yang belum ditetapkan.",
@@ -432,7 +432,7 @@
     {
       "number": 16,
       "duration": 10,
-      "title": "UTUSAN MEMAHAMI JAWABAN",
+      "title": "UTUSAN MEMAHAMI ISYARAT ADAT",
       "visual": "Utusan Pangeran memahami penjelasan Ratu Cik Sima bahwa adat mendahulukan putri tertua, sehingga Mayang Sari tidak dapat langsung dipinang. Tampilkan reaksi sadar dan serius yang tertahan, lalu pandangan singkat ke tepak sirih dengan susunan yang tetap konsisten: satu combol terbesar berisi pinang dan gambir, enam combol lainnya kosong. Jangan menambahkan tafsir adat lain atau dialog yang belum disetujui. Identitas dan kostum Utusan hijau tua bersulam emas harus konsisten.",
       "shot": "Medium close-up Utusan dengan insert singkat pada tepak sebagai konteks; jaga kontinuitas posisi.",
       "motion": "Rack focus dari enam combol kosong ke wajah Utusan; ekspresi berubah halus, tidak melodramatis.",
@@ -459,7 +459,7 @@
     {
       "number": 17,
       "duration": 10,
-      "title": "JAWABAN RATU",
+      "title": "JAWABAN RATU CIK SIMA",
       "visual": "Ratu Cik Sima menegaskan jawaban kerajaan kepada Utusan Pangeran: pinangan untuk Mayang Sari tidak dapat langsung diterima karena adat mendahulukan putri tertua. Ratu tetap mengenakan busana kerajaan marun-emas, mahkota, dan sanggul hitam sesuai Master Character Sheet Revisi 02. Utusan mendengarkan dengan hormat dalam busana hijau tua bersulam emas. Jangan menggambarkan Ratu menerima pinangan Mayang Sari atau mengubah alasan jawaban.",
       "shot": "Medium close-up Ratu dengan wajah dan gerak bibir terbaca selama dialog Gacrux; setelah kalimat selesai, pindah ke reaksi Utusan melalui over-the-shoulder. Pertahankan sumbu pandang.",
       "motion": "Ratu menyampaikan jawaban dengan gestur tenang dan tegas; gerak bibir hanya mengikuti kalimat yang tercantum. Setelah dialog selesai, kamera menangkap reaksi Utusan tanpa dialog baru.",
@@ -489,7 +489,7 @@
     {
       "number": 18,
       "duration": 10,
-      "title": "UTUSAN KEMBALI",
+      "title": "UTUSAN MENERIMA JAWABAN",
       "visual": "Utusan Pangeran meninggalkan balairung dan kompleks Istana Seri Bunga Tanjung setelah menerima jawaban Ratu. Ia membawa amanah pulang dengan sikap tertib. Busana Utusan tetap hijau tua bersulam emas; jangan menampilkan Ratu atau Pangeran Empang Kuala pada klip ini.",
       "shot": "Medium tracking shot dari belakang-samping Utusan saat meninggalkan balairung dan berjalan keluar dari kompleks istana. Ratu tidak tampak dalam shot ini; fokus hanya pada Utusan dan arah kepulangannya.",
       "motion": "Utusan menundukkan kepala sebagai tanda menerima jawaban, berbalik, lalu berjalan pergi dengan tepak dibawa secara hati-hati. Kamera mengikuti dari belakang dengan gerak stabil.",
@@ -517,7 +517,7 @@
     {
       "number": 19,
       "duration": 10,
-      "title": "KABAR TIBA DI NEGERI PANGERAN",
+      "title": "KEMBALI KE EMPANG KUALA",
       "visual": "Di balairung Kerajaan Empang Kuala, Utusan Pangeran tiba dan menyampaikan jawaban Ratu Cik Sima kepada Pangeran. Pangeran mengenakan busana merah marun tua/burgundy bersulam emas sesuai potret marun resmi; Utusan mengenakan busana hijau tua bersulam emas sesuai keputusan kostum Episode 2. Tampilkan keduanya dalam komposisi yang jelas, tanpa tokoh tambahan.",
       "shot": "Medium two-shot; Utusan berdiri hormat menghadap Pangeran, dengan Pangeran terlihat mendengarkan.",
       "motion": "Dolly-in perlahan ketika Utusan menyampaikan kabar; Pangeran tetap terkendali pada klip ini.",
@@ -547,7 +547,7 @@
     {
       "number": 20,
       "duration": 10,
-      "title": "AMARAH PANGERAN",
+      "title": "KABAR YANG MEMBAWA AMARAH",
       "visual": "Close-up Pangeran Empang Kuala setelah mendengar laporan Utusan. Pangeran wajib mengenakan busana merah marun tua/burgundy bersulam emas sesuai potret marun resmi, dengan wajah, rambut, penutup kepala, dan aksesori yang sama. Ekspresinya berubah dari terkendali menjadi marah, tetapi ia tetap berada di tempatnya. Jangan menambah tindakan kekerasan, tokoh, atau peristiwa yang tidak tercantum dalam Master Storyline.",
       "shot": "Close-up frontal sedikit low angle pada wajah Pangeran; sisakan ruang latar balairung yang lembut dan tidak mengganggu.",
       "motion": "Slow push-in pada perubahan ekspresi Pangeran; gerakan minimal, terkendali, dan berwibawa.",
