@@ -1,0 +1,73 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+
+const file = new URL('../production/PUTRI-TUJUH-EPISODE-2-PACKAGE.json', import.meta.url);
+const pkg = JSON.parse(fs.readFileSync(file, 'utf8'));
+assert.equal(pkg.type, 'lehan-ai-film-studio-episode-package');
+assert.equal(pkg.schemaVersion, 1);
+assert.equal(Number(pkg.episode?.number), 2);
+assert.equal(pkg.episode?.title, 'Pinangan dari Negeri Seberang');
+assert.equal(pkg.clips?.length, 20, 'Episode 2 must contain exactly 20 clips');
+
+const expectedVoices = {
+  'Ratu Cik Sima': 'Gacrux',
+  'Pangeran Empang Kuala': 'Alnilam',
+  'Utusan Pangeran': 'Rasalgethi'
+};
+const required = ['visual','shot','motion','lighting','transition','narration','narrationVoice','narrationLanguage','renderMethod','bgm','ambience','sfx','foley','mix'];
+const titles = new Set();
+const methods = { 'Ingredient to Video': 0, 'Frame-to-Frame': 0 };
+let totalSeconds = 0;
+let dialogueCount = 0;
+
+pkg.clips.forEach((clip, index) => {
+  const n = index + 1;
+  assert.equal(Number(clip.number), n, `Clip ${n}: numbering must be sequential`);
+  assert.equal(Number(clip.duration), 10, `Clip ${n}: duration must be 10 seconds`);
+  totalSeconds += Number(clip.duration);
+  assert.ok(clip.title?.trim(), `Clip ${n}: missing title`);
+  assert.ok(!titles.has(clip.title), `Clip ${n}: duplicate title`);
+  titles.add(clip.title);
+
+  for (const field of required) assert.ok(String(clip[field] ?? '').trim(), `Clip ${n}: missing ${field}`);
+  assert.equal(clip.narrationVoice, 'Charon', `Clip ${n}: narrator must be Charon`);
+  assert.ok(['Ingredient to Video','Frame-to-Frame'].includes(clip.renderMethod), `Clip ${n}: invalid render method`);
+  methods[clip.renderMethod]++;
+  if (clip.renderMethod === 'Frame-to-Frame') assert.ok(clip.frameReference?.trim(), `Clip ${n}: missing source frame`);
+
+  const cast = clip.characterNames ?? [];
+  const speakers = clip.voiceCharacterNames ?? [];
+  assert.ok(Array.isArray(cast) && Array.isArray(speakers), `Clip ${n}: cast/voice lists must be arrays`);
+  if (String(clip.dialogue ?? '').trim()) {
+    dialogueCount++;
+    assert.equal(speakers.length, 1, `Clip ${n}: dialogue must have exactly one assigned speaker`);
+    assert.ok(cast.includes(speakers[0]), `Clip ${n}: speaker must be present in scene cast`);
+    assert.ok(expectedVoices[speakers[0]], `Clip ${n}: unknown speaker voice mapping`);
+  } else {
+    assert.equal(speakers.length, 0, `Clip ${n}: silent clip must not have a voice mapping`);
+  }
+
+  if (cast.includes('Utusan Pangeran')) {
+    assert.match(clip.visual, /hijau tua/i, `Clip ${n}: Utusan wardrobe must be dark green`);
+    assert.match(clip.visual, /emas/i, `Clip ${n}: Utusan wardrobe must include gold embroidery`);
+  }
+  if (cast.includes('Pangeran Empang Kuala')) {
+    assert.match(clip.visual, /marun/i, `Clip ${n}: Pangeran wardrobe must remain maroon`);
+  }
+});
+
+assert.equal(totalSeconds, 200, 'Episode 2 total runtime must be 200 seconds');
+assert.equal(methods['Frame-to-Frame'], 8, 'Expected eight Frame-to-Frame clips');
+assert.equal(methods['Ingredient to Video'], 12, 'Expected twelve Ingredient clips');
+assert.equal(dialogueCount, 9, 'Expected nine dialogue clips');
+
+const visual = pkg.clips.map(c => c.visual).join('\n');
+assert.match(pkg.clips[10].visual, /tepak tetap tertutup/i, 'Clip 11 must keep tepak closed');
+assert.match(pkg.clips[11].visual, /tepat tujuh combol/i, 'Clip 12 must reveal exactly seven combol');
+assert.match(pkg.clips[11].visual, /pinang dan gambir/i, 'Largest combol must contain pinang and gambir');
+assert.match(pkg.clips[11].visual, /enam combol kecil kosong/i, 'Six smaller combol must remain empty');
+assert.match(pkg.clips[17].shot, /Utusan/i, 'Clip 18 shot must center the departing Utusan');
+assert.doesNotMatch(pkg.clips[17].shot, /Ratu tetap terbaca/i, 'Clip 18 must not include Ratu in the shot');
+
+console.log('Episode 2 package validation PASSED');
+console.log(JSON.stringify({ clips: pkg.clips.length, seconds: totalSeconds, dialogueCount, methods }, null, 2));
