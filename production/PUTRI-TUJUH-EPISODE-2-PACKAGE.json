@@ -200,8 +200,8 @@
       "voiceCharacterNames": [],
       "narrationVoice": "Charon",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
-      "renderMethod": "Frame-to-Frame",
-      "frameReference": "KLIP 06 — frame akhir establishing Istana Seri Bunga Tanjung"
+      "renderMethod": "Ingredient to Video",
+      "frameReference": ""
     },
     {
       "number": 8,
@@ -491,8 +491,8 @@
       "duration": 10,
       "title": "UTUSAN KEMBALI",
       "visual": "Utusan Pangeran meninggalkan balairung dan kompleks Istana Seri Bunga Tanjung setelah menerima jawaban Ratu. Ia membawa amanah pulang dengan sikap tertib. Busana Utusan tetap hijau tua bersulam emas; jangan menampilkan Ratu atau Pangeran Empang Kuala pada klip ini.",
-      "shot": "Medium two-shot dengan fokus utama pada Utusan, Ratu tetap terbaca sebagai pemberi jawaban.",
-      "motion": "Utusan menundukkan kepala sebagai tanda menerima jawaban; kamera melakukan push-in kecil lalu berhenti.",
+      "shot": "Medium tracking shot dari belakang-samping Utusan saat meninggalkan balairung dan berjalan keluar dari kompleks istana. Ratu tidak tampak dalam shot ini; fokus hanya pada Utusan dan arah kepulangannya.",
+      "motion": "Utusan menundukkan kepala sebagai tanda menerima jawaban, berbalik, lalu berjalan pergi dengan tepak dibawa secara hati-hati. Kamera mengikuti dari belakang dengan gerak stabil.",
       "lighting": "Cahaya balairung konsisten dengan klip 17, warna kostum terkunci.",
       "dialogue": "",
       "sfx": "Langkah kaki Utusan menjauh; bunyi gerbang hanya jika gerak gerbang terlihat.",
@@ -597,6 +597,7 @@
     "Status episode: STORY_APPROVED berdasarkan Master Storyline pada backup workspace 29 November 2026. Status produksi keseluruhan tetap DEVELOPMENT-DRAFT sampai draf dialog/narasi/musik disetujui dan referensi visual diverifikasi.",
     "Koreksi workflow audio: Google Flow menghasilkan dialog karakter yang ditetapkan, ambience, SFX, dan Foley untuk klip; tidak menghasilkan narasi Charon atau BGM terpisah per klip. Master BGM berkesinambungan dan narasi Charon ditambahkan di CapCut.",
     "Setiap klip kini memiliki renderMethod eksplisit: Ingredient to Video untuk pengenalan lokasi/adegan baru dan Frame-to-Frame hanya untuk kesinambungan adegan yang sama. Lampirkan frame akhir klip sumber yang disebutkan; jangan gunakan frame sebelumnya bila lokasi atau komposisi tidak berkesinambungan.",
-    "Dialog draft telah dipadatkan untuk slot 10 detik agar artikulasi Melayu Pesisir terdengar wajar dan tidak terburu-buru. Tetap perlu audisi suara dan persetujuan produser sebelum render final."
+    "Dialog draft telah dipadatkan untuk slot 10 detik agar artikulasi Melayu Pesisir terdengar wajar dan tidak terburu-buru. Tetap perlu audisi suara dan persetujuan produser sebelum render final.",
+    "QC kontinuitas diperbarui: KLIP 07 memakai Ingredient to Video karena frame akhir KLIP 06 hanya establishing istana dan belum memuat Utusan; jangan memaksakan frame tanpa karakter. KLIP 18 shot dikoreksi agar tidak menampilkan Ratu, sesuai visual dan alur kepulangan Utusan."
   ]
 }
