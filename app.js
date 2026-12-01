@@ -400,7 +400,7 @@ function promptQualityAudit(c,p){
  if((c.dialogue||'').trim()&&voices.length!==1)issues.push({level:'danger',title:'Jumlah pembicara tidak valid',detail:'Setiap klip dialog Episode 2 harus memiliki tepat satu pembicara dan satu voice preset.'});
  if(!(c.narration||'').trim())issues.push({level:'warning',title:'Narasi terpisah belum tersedia',detail:'Isi narasi klip belum ada. Narasi dibuat terpisah dari Google Flow; jangan mengisi voice preset narator pada tahap ini.'});
  if(String(c.narrationVoice||'').trim())issues.push({level:'danger',title:'Voice narator sudah dikunci terlalu dini',detail:'Suara narator harus tetap belum ditentukan sampai produser memilihnya saat rekaman CapCut.'});
- const requirements=Array.isArray(c.referenceRequirements)?c.referenceRequirements:[];
+ let requirements=Array.isArray(c.referenceRequirements)?c.referenceRequirements:[];\n // Local workspaces may still contain older clip records. Recover only explicit, unmistakable prop needs from that clip's own title/visual; never invent people or locations.\n if(!requirements.length){const sceneText=normalize((c.title||'')+' '+(c.visual||''));if(sceneText.includes('tepak sirih'))requirements=[{kind:'prop',title:/tujuh|combol/i.test(sceneText)?'Tepak Sirih dan tujuh combol — sesuai tahap adegan':'Tepak Sirih Kerajaan — tampilan sesuai tahap adegan',matchTerms:['Tepak Sirih Kerajaan','tepak sirih'],reason:'Kebutuhan properti dikenali dari judul/deskripsi klip lokal. Pastikan gambar cocok dengan tahap adegan; jangan membuka tepak sebelum klip pengungkapan.',status:'pending_library_verification'}];}
  if(!requirements.length)issues.push({level:'danger',title:'Pemetaan referensi visual klip kosong',detail:'Tambahkan referenceRequirements untuk setiap karakter, lokasi, properti, dan lingkungan penting yang terlihat.'});
  const unverified=requirements.filter(r=>r.status!=='approved'&&r.status!=='Disetujui sebagai acuan');
  if(unverified.length)issues.push({level:'warning',title:'Referensi visual belum diverifikasi ('+unverified.length+')',detail:unverified.map(r=>r.title).join('; ')+'. Periksa gambar aktual di Master Reference Library dan setujui hanya setelah identitas serta isi gambar cocok.'});
@@ -528,16 +528,16 @@ async function renderClipReferenceGuide(c,p){
   const approvedMatches=matches.filter(x=>x.approved);
   const approved=approvedMatches.length===1?approvedMatches[0]:null;
   const profileImage=ch.referenceFront||ch.referenceImage||'';
-  const image=approved?.url||(approvedMatches.length===0&&matches.length===1?matches[0].url:profileImage)||'';
-  const status=approved?'Disetujui sebagai acuan':approvedMatches.length>1?'AMBIGU — beberapa acuan karakter disetujui':matches.length>1?'AMBIGU — beberapa gambar karakter cocok':profileImage?'Gambar profil tersedia, tetapi belum terbukti disetujui di Library':matches.length?(matches[0].status||'Status belum diketahui'):'BELUM ADA GAMBAR KARAKTER DI LIBRARY';
-  const costume=/utusan pangeran/i.test(ch.name)?'Episode 2: hijau tua bersulam emas.':/pangeran empang kuala/i.test(ch.name)?'Episode 2: marun tua/burgundy bersulam emas.':'Ikuti Master Character Sheet Revisi 02.';
+  const isUtusan=/utusan pangeran/i.test(ch.name);\n  // Never display an unverified legacy full-body Utusan image as the Episode 2 look. Face identity and episode wardrobe are separate references.\n  const image=approved?.url||(!isUtusan&&approvedMatches.length===0&&matches.length===1?matches[0].url:(!isUtusan?profileImage:''))||'';
+  const status=approved?'Disetujui sebagai acuan':isUtusan?'Acuan wajah terpisah — kostum Episode 2 wajib diverifikasi pada kartu kostum hijau tua':approvedMatches.length>1?'AMBIGU — beberapa acuan karakter disetujui':matches.length>1?'AMBIGU — beberapa gambar karakter cocok':profileImage?'Gambar profil tersedia, tetapi belum terbukti disetujui di Library':matches.length?(matches[0].status||'Status belum diketahui'):'BELUM ADA GAMBAR KARAKTER DI LIBRARY';
+  const costume=/utusan pangeran/i.test(ch.name)?'Episode 2: HIJAU TUA bersulam emas. Gambar marun adalah arsip Episode 1 dan dilarang menjadi acuan kostum Episode 2.':/pangeran empang kuala/i.test(ch.name)?'Episode 2: marun tua/burgundy bersulam emas.':'Ikuti Master Character Sheet Revisi 02.';
   const extra='<p class="small-note">'+esc(costume)+'</p><p class="small-note">'+(approved?'Lampirkan acuan wajah ini dan referensi kostum episode yang relevan ke Google Flow.':'HOLD: verifikasi dan setujui acuan wajah serta kostum yang benar sebelum render.')+'</p>';
   return {card:card(ch.name,'Acuan identitas wajah dan karakter',image,status,extra),approved:!!approved,name:ch.name};
  });
  const reqResults=requirements.map(r=>{
   const terms=(r.matchTerms||[r.title]).map(normalize).filter(t=>t.length>=4);
   const kind=String(r.kind||'').toLowerCase();
-  const pool=kind==='character'?charAssets:sceneAssets;
+  const pool=(kind==='character'||kind==='costume')?charAssets:sceneAssets;\n   if(kind==='costume')return x.category==='Kostum dan tekstil'?charAssets.filter(a=>a.category==='Kostum dan tekstil'):[];
   const scoreAsset=x=>{
    const title=normalize(x.title),characters=normalize(x.characters);
    let score=0;
