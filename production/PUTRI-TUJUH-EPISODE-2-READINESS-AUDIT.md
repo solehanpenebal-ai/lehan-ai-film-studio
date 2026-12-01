@@ -63,6 +63,38 @@ The snapshot reports:
 
 **Interpretation:** this historical snapshot identifies a verification backlog, not proof that the same statuses remain in the current app. The live dashboard screenshot reports 22 reference images, which differs from the snapshot's 34 assets. Re-audit the current device library before changing any status or importing assets. Never overwrite the current local library with this historical backup.
 
+
+## 2B. Visual review of the 29 November 2026 backup reference images
+
+A visual contact sheet was generated from all 34 embedded reference assets in the historical backup. Individual assets were opened for closer inspection where relevant.
+
+### Character reference findings
+- The backup includes individual approved character cards for Ratu Cik Sima, Pangeran Empang Kuala, Putri Pertama–Keenam, Mayang Sari, and Jin Hulu Sungai Umai.
+- The Utusan Pangeran card (asset 31) is explicitly titled **"Utusan Pangeran — acuan wajah dan busana marun"** and depicts maroon/gold clothing. Its status is approved in that backup, but it conflicts with the producer's later explicit production decision that the Utusan wears dark green/gold. Treat it as a possible face/identity reference only, not as the Episode 2 costume reference.
+- A separate asset showing the Utusan carrying the royal offering (asset 23) also depicts maroon clothing and is marked **Menunggu verifikasi**. It is not an approved green costume reference.
+- The Master Character Sheet image (asset 14) is a low-resolution composite and marked **Menunggu verifikasi** in the backup. It cannot by itself certify fine facial/accessory details at render-reference quality.
+- The backup does not contain an identifiable, separately approved dark-green/gold Utusan costume image. This remains a production blocker for a visual costume reference. Do not use the maroon costume card as a green outfit reference or recolor/alter the face card without producer approval.
+
+### Tepak sirih findings
+- Asset 4 (closed/open tepak sirih visual) and asset 32 (seven-combol arrangement) are both marked **Menunggu verifikasi** in the backup.
+- The images visibly depict a traditional container and multiple small compartments, but this visual inspection of the compressed backup images does not establish the approved exact seven-combol contents at production detail. The Master Storyline controls the content rule: one largest combol contains pinang and gambir; the other six are empty.
+- Before approval, create a single authoritative prop sheet showing exactly seven countable combol, one clearly containing pinang and gambir and six visibly empty, and verify that the same arrangement persists in all shots where the tepak is open.
+
+### Location and environment findings
+- The backup contains useful visual concepts for Istana Seri Bunga Tanjung exterior, its gate, balairung, kamar Ratu, garden, village, coastal mangrove, river/forest environments, and related landscape references.
+- These assets are mostly marked **Menunggu verifikasi** or **Konsep**. They are concept references, not verified historical reconstructions. The exact palace geography, architecture, vegetation, travel route, and adat staging still need source/provenance review before being described as historically accurate.
+
+## 2C. Master Storyline conflict — blocking narrative QA
+
+The approved local project backup's Episode 2 `masterStoryline` and outline state:
+- The Ratu's answer is that the eldest daughter must marry first.
+- Mayang Sari cannot be directly proposed to ahead of her elder sisters.
+- This is the reason for the refusal/answer and the trigger for the Pangeran's anger.
+
+The repository episode package's `synopsis` and `masterStoryline` currently summarize the seven-combol signal but omit this explicit eldest-daughter-first rule. The package outline titles KLIP 15 as **ADAT TUJUH PUTRI**, while the approved local outline names KLIP 15 **ADAT PUTRI TERTUA** and explicitly states the eldest-daughter rule.
+
+**Required correction before script/prompt finalization:** reconcile the Episode 2 package summary and clip 15–20 beats with the approved local Master Storyline. Do not change the plot to a generic seven-combol interpretation. The narrative must preserve this causal chain: one largest combol containing pinang/gambir and six empty combol → Ratu explains eldest-daughter-first custom → Mayang Sari cannot be directly proposed to → Utusan returns → Pangeran hears the answer and becomes angry. This audit records the conflict; it does not authorize overwriting the local workspace or editing approved storyline data without a safe, reviewed change plan.
+
 ## 3. Canon checks visible in the package
 
 - Pangeran Empang Kuala: maroon / burgundy with gold embroidery.
