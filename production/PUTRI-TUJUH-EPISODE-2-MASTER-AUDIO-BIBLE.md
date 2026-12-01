@@ -44,7 +44,7 @@
 - Keep the character dignified, restrained, and Malay-coastal in colour. Avoid generic “Arabian,” “Chinese,” “Japanese,” or pan-Asian fantasy clichés; avoid belly-dance rhythms and oversized Hollywood trailer impacts.
 - Use flexible rubato for the royal command and adat explanation. A restrained pulse may emerge during the journey and intensify only at the final anger beat.
 - Do not lock a precise scale, BPM, or historical tuning claim before a composer creates and the producer approves the actual master cue.
-- **Continuity rule:** create one continuous master BGM for clips 01–20 and place it on a single music track in CapCut. Do not generate per-clip music in Google Flow. The cue text in this package guides the CapCut score; the approved continuous master track is the final authority.
+- **Continuity rule:** create one continuous master BGM for clips 01–20 and place it on a single music track in CapCut. Do not generate per-clip music in Google Flow. The cue text in this package guides the continuous master score assembled in CapCut; the approved continuous master track is the final authority.
 - No lyrics, singing, choir, or vocalise unless separately approved.
 
 ## 3. Cue map across the episode
@@ -58,7 +58,7 @@
 | 19–20 | Return and anger cliffhanger | Gradually reintroduce low gendang pulse and darker low strings; build tension without changing the theme identity; end with a controlled unresolved cadence or brief stop. |
 
 ## 4. Dialogue and voice performance
-- Use only the exact proposed or later approved line in each clip's `dialogue` field. Record the assigned character voice separately and add it in CapCut; do not generate speech or lip-sync in Google Flow.
+- Use only the exact proposed or later approved line in each clip's `dialogue` field. For Episode 2, Google Flow may generate that assigned character dialogue using the mapped voice preset and animate only that on-screen speaker's mouth. If the generated take fails diction, identity, timing, or lip-sync QC, replace it with a separately recorded take in CapCut.
 - One speaker at a time wherever possible. Do not overlap dialogue with narration.
 - **Pangeran Empang Kuala / Alnilam:** authoritative, controlled, royal; anger in clip 20 rises through restraint breaking, not shouting from the first word.
 - **Utusan Pangeran / Rasalgethi:** respectful, composed, clear articulation; use patik and Tuanku naturally.
@@ -70,7 +70,7 @@
 - One concise narration passage per clip, approximately 12–20 Indonesian words, paced for a 10-second slot.
 - Bahasa Indonesia baku with light Malay Riau nuance; do not imitate an exaggerated dialect.
 - Narration explains the visual/story beat; it must not repeat dialogue word-for-word.
-- Record all narration separately with Charon and add in CapCut. Never include narration, dialogue, or any audio in Google Flow generation prompts; do not request character lip-sync.
+- Record all narration separately with Charon and add in CapCut. Never include Charon narration or narrator voice-over in Google Flow prompts. Character dialogue remains separate from narration and may be generated in Google Flow only when assigned to an on-screen speaker.
 - Maintain consistent loudness, microphone perspective, EQ, compression, and room tone across all clips.
 
 ## 6. Sound design, ambience, SFX, and Foley
@@ -78,11 +78,11 @@
 - **Foley:** only sounds caused by visible actions — footsteps on the shown surface, cloth movement, placement or opening of the tepak sirih, and handling of combol.
 - **SFX:** realistic and restrained. Do not add magical sounds, whooshes, synthetic risers, or impacts unless a visible action justifies them.
 - **Tepak sirih:** use subtle lid and compartment handling sounds. The prop contains exactly seven combol: one largest combol with pinang and gambir; six empty combol. Never add sounds suggesting extra objects or contents.
-- **Mix hierarchy:** dialogue first; narration on a separate CapCut track; BGM ducked approximately 6–10 dB under dialogue; ambience low and continuous; Foley/SFX transient but never masking words. Preserve headroom and avoid clipping.
+- **Mix hierarchy:** dialogue first; Charon narration on a separate CapCut track; continuous BGM ducked approximately 6–10 dB under dialogue; ambience low and continuous; Foley/SFX transient but never masking words. Preserve headroom and avoid clipping. Google Flow generates scene dialogue, ambience, SFX, and Foley; CapCut carries the continuous master BGM, Charon narration, replacement takes when needed, and final mix.
 - **Clip joins:** keep room tone and ambience beds consistent across adjacent clips. The continuous CapCut master BGM is the final authority for musical continuity.
 
 ## 7. Clip-by-clip audio handoff
-The package's `narration`, `narrationVoice`, `dialogue`, `voiceCharacterNames`, and `bgm` fields form the proposed CapCut audio cue sheet for Episode 2. The producer must review and approve dialogue/narration before final recording or rendering.
+The package's `dialogue` and `voiceCharacterNames` fields form the Google Flow scene-dialogue cue; `ambience`, `sfx`, and `foley` form its scene-sound cue. The `narration` and `narrationVoice` fields form the separate Charon/CapCut narration cue, while `bgm` guides the continuous master score assembled in CapCut. The producer must review and approve dialogue/narration before final recording or rendering.
 
 ## 8. Cultural-source discipline
 The selected instrument palette is a creative score proposal informed by documented Riau/Malay instruments; it is not a claim that all listed instruments formed one historical ensemble at the same time or in the same locality. Confirm any specific performance practice with a local practitioner before describing it as historical fact.
