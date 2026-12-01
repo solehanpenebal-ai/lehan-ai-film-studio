@@ -91,7 +91,7 @@ The approved local project backup's Episode 2 `masterStoryline` and outline stat
 - Mayang Sari cannot be directly proposed to ahead of her elder sisters.
 - This is the reason for the refusal/answer and the trigger for the Pangeran's anger.
 
-The repository episode package's `synopsis` and `masterStoryline` currently summarize the seven-combol signal but omit this explicit eldest-daughter-first rule. The package outline titles KLIP 15 as **ADAT TUJUH PUTRI**, while the approved local outline names KLIP 15 **ADAT PUTRI TERTUA** and explicitly states the eldest-daughter rule.
+An earlier package revision did not fully surface the eldest-daughter-first rule and used a conflicting clip 15 label. That discrepancy has been corrected in the current PR branch; see the resolution immediately below.
 
 **Resolution on PR #38:** the current Episode 2 package synopsis and `masterStoryline` explicitly include the eldest-daughter-first rule and its causal role. Clip 15 is titled **ADAT PUTRI TERTUA** and its shot is limited to Ratu Cik Sima and the Utusan; it no longer asks for the seven princesses to appear in that two-shot.
 
@@ -136,11 +136,11 @@ This change affects newly generated prompts only. It does not migrate or overwri
 | Clip titles/order/duration | PASS | Sequential 1–20, 10s each |
 | Costume text locks | PARTIAL | Text is present; verify approved images manually |
 | Character face references | HOLD | Inspect local Reference Library against Master Character Sheet |
-| Character links / voice mapping | HOLD | Confirm local character IDs and speaking assignments |
-| Dialogue | HOLD | 20 fields empty; approve exact Malay Pesisir lines |
-| Narration | HOLD | 20 fields empty; write/approve Charon scripts separately |
-| Music direction | HOLD | Approve music brief; remove contradictory fallback |
-| Ambience / SFX / Foley | PARTIAL | Cues exist; check each against visible action |
+| Character links / voice mapping | PARTIAL | Nine dialogue clips now declare the intended speakers; verify exact character IDs after import to the live Android workspace |
+| Dialogue | HOLD — DRAFT READY | Nine clips now contain proposed Bahasa Melayu Pesisir lines and speaker mapping; producer approval and voice audition remain required |
+| Narration | HOLD — DRAFT READY | 20/20 clips contain proposed concise narration for Charon; producer review and separate CapCut recording remain required |
+| Music direction | HOLD — DRAFT READY | Master Audio Bible and 20 clip cues are drafted; approve motif, arrangement, and final continuous master track |
+| Ambience / SFX / Foley | PARTIAL | 20/20 clips contain cues; review every cue against the final visible action and remove unsupported sounds |
 | Google Flow image handoff | MANUAL | Attach correct images per clip |
 | Android runtime | NOT VERIFIED | Needs live test on Oppo Reno 14 5G |
 | Render quality | NOT STARTED | No final render QC evidence supplied |
@@ -153,8 +153,8 @@ Do not mark Episode 2 as final-render-ready until every HOLD item affecting the 
 
 1. Compare the complete Master Character Sheet Revisi 02 against local character records and approved reference images.
 2. Audit the local Reference Library assets by character, prop, location, episode, source, and approval status.
-3. Reconcile the Episode 2 music fallback in the prompt engine.
-4. Prepare dialogue and narration from the complete approved Episode 2 Master Storyline, then submit for producer approval.
-5. Run the pre-render gate on each of the 20 clips.
+3. Review and approve the draft Master Audio Bible, narration, and nine dialogue clips; revise any wording that departs from the full Master Storyline.
+4. Verify local character IDs and manually attach approved face/costume references in Google Flow.
+5. Run the pre-render gate on each of the 20 clips and inspect a first test render before batch rendering.
 6. Manually attach correct reference images in Google Flow and inspect the first test render before batch rendering.
 7. Preserve the existing backup files and do not test restore against the only live workspace copy.
