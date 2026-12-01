@@ -7,11 +7,12 @@
   <meta name="description" content="Lehan AI Film Studio — LPP cinematic production workspace" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css?v=20261130-84" />
+  <link rel="stylesheet" href="styles.css?v=20261201-auth-01" />
   <title>Lehan AI Film Studio</title>
 </head>
 <body>
-  <div class="app-shell">
+  <section id="authGate" class="auth-gate"><div class="auth-card"><div class="auth-brand">L</div><div class="eyebrow">LEHAN AI · PRIVATE WORKSPACE</div><h1>Lehan AI Film Studio</h1><p>Akses ruang produksi dibatasi untuk akun Google yang telah diizinkan.</p><button id="googleLoginButton" class="btn btn-primary auth-login">Masuk dengan Google</button><p id="authGateStatus" class="auth-status">Memeriksa sesi login…</p><small>Akun yang diizinkan: solehanpenebal@gmail.com</small></div></section>
+<div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <div class="brand"><div class="brand-mark">L</div><div><strong>LEHAN AI</strong><span>FILM STUDIO</span></div></div>
       <div class="workspace-label">WORKSPACE</div>
@@ -29,7 +30,7 @@
       <div class="sidebar-bottom"><div class="local-state"><i></i><span>Tersimpan di perangkat ini</span></div><small>LPP · PRODUCTION SYSTEM<br/>VERSION 0.2.0</small></div>
     </aside>
     <main class="main">
-      <header class="topbar"><button class="mobile-menu" id="menuBtn" aria-label="Buka menu">☰</button><div class="crumb">LPP <span>/</span> <b id="crumbTitle">Dashboard</b></div><div class="top-actions"><span class="offline-pill"><i></i> LOCAL WORKSPACE</span><button class="btn btn-outline btn-small" id="importBtn">↑ Impor JSON</button><button class="btn btn-outline btn-small" id="importEpisodePackageBtn">＋ Impor Episode</button><button class="btn btn-outline btn-small" id="exportBtn">↓ Ekspor proyek</button><button class="btn btn-outline btn-small" id="backupBtn">⇩ Backup semua</button><input id="importFile" type="file" accept="application/json,.json" hidden /><input id="importEpisodePackageFile" type="file" accept="application/json,.json" hidden /></div></header>
+      <header class="topbar"><button class="mobile-menu" id="menuBtn" aria-label="Buka menu">☰</button><div class="crumb">LPP <span>/</span> <b id="crumbTitle">Dashboard</b></div><div class="top-actions"><span class="offline-pill"><i></i> LOCAL WORKSPACE</span><button class="btn btn-outline btn-small" id="importBtn">↑ Impor JSON</button><button class="btn btn-outline btn-small" id="importEpisodePackageBtn">＋ Impor Episode</button><button class="btn btn-outline btn-small" id="exportBtn">↓ Ekspor proyek</button><button class="btn btn-outline btn-small" id="backupBtn">⇩ Backup semua</button><span id="appAuthUser" class="auth-user"></span><button class="btn btn-outline btn-small" id="appSignOut">Keluar</button><input id="importFile" type="file" accept="application/json,.json" hidden /><input id="importEpisodePackageFile" type="file" accept="application/json,.json" hidden /></div></header>
       <div class="content" id="app"></div>
       <footer>LEHAN AI FILM STUDIO <span>·</span> Dibangun untuk produksi sinematik LPP</footer>
     </main>
@@ -43,7 +44,7 @@
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="reference-library.js?v=20261130-58"></script>
   <script src="narrator-studio.js?v=20261130-02"></script>
-  <script src="app.js?v=20261201-episode2-prod-01"></script>
+  <script src="app.js?v=20261201-auth-01"></script>
   <script src="google-drive.js?v=20261129-46"></script>
   <script src="backup-guard.js?v=20261129-2"></script>
   <script src="backup-health-monitor.js?v=20261201-01"></script>
