@@ -400,7 +400,7 @@ function promptQualityAudit(c,p){
  if((c.dialogue||'').trim()&&voices.length!==1)issues.push({level:'danger',title:'Jumlah pembicara tidak valid',detail:'Setiap klip dialog Episode 2 harus memiliki tepat satu pembicara dan satu voice preset.'});
  if(!(c.narration||'').trim())issues.push({level:'warning',title:'Narasi terpisah belum tersedia',detail:'Isi narasi klip belum ada. Narasi dibuat terpisah dari Google Flow; jangan mengisi voice preset narator pada tahap ini.'});
  if(String(c.narrationVoice||'').trim())issues.push({level:'danger',title:'Voice narator sudah dikunci terlalu dini',detail:'Suara narator harus tetap belum ditentukan sampai produser memilihnya saat rekaman CapCut.'});
- let requirements=Array.isArray(c.referenceRequirements)?c.referenceRequirements:[];\n // Local workspaces may still contain older clip records. Recover only explicit, unmistakable prop needs from that clip's own title/visual; never invent people or locations.\n if(!requirements.length){const sceneText=normalize((c.title||'')+' '+(c.visual||''));if(sceneText.includes('tepak sirih'))requirements=[{kind:'prop',title:/tujuh|combol/i.test(sceneText)?'Tepak Sirih dan tujuh combol — sesuai tahap adegan':'Tepak Sirih Kerajaan — tampilan sesuai tahap adegan',matchTerms:['Tepak Sirih Kerajaan','tepak sirih'],reason:'Kebutuhan properti dikenali dari judul/deskripsi klip lokal. Pastikan gambar cocok dengan tahap adegan; jangan membuka tepak sebelum klip pengungkapan.',status:'pending_library_verification'}];}
+ const requirements=Array.isArray(c.referenceRequirements)?c.referenceRequirements:[];
  if(!requirements.length)issues.push({level:'danger',title:'Pemetaan referensi visual klip kosong',detail:'Tambahkan referenceRequirements untuk setiap karakter, lokasi, properti, dan lingkungan penting yang terlihat.'});
  const unverified=requirements.filter(r=>r.status!=='approved'&&r.status!=='Disetujui sebagai acuan');
  if(unverified.length)issues.push({level:'warning',title:'Referensi visual belum diverifikasi ('+unverified.length+')',detail:unverified.map(r=>r.title).join('; ')+'. Periksa gambar aktual di Master Reference Library dan setujui hanya setelah identitas serta isi gambar cocok.'});
@@ -518,7 +518,9 @@ async function renderClipReferenceGuide(c,p){
  const names=selected.map(x=>x.name);
  let assets=[];
  try{assets=await window.LPPReferenceLibrary?.getClipReferenceAssets?.(p.id,c.episodeNumber||1,c.number,names)||[];}catch(error){console.warn('Reference guide lookup failed:',error);}
- const requirements=Array.isArray(c.referenceRequirements)?c.referenceRequirements:[];
+ let requirements=Array.isArray(c.referenceRequirements)?c.referenceRequirements:[];
+ // Local workspaces may still contain older clip records. Recover only explicit, unmistakable prop needs from that clip's own title/visual; never invent people or locations.
+ if(!requirements.length){const sceneText=normalize((c.title||'')+' '+(c.visual||''));if(sceneText.includes('tepak sirih'))requirements=[{kind:'prop',title:/tujuh|combol/i.test(sceneText)?'Tepak Sirih dan tujuh combol — sesuai tahap adegan':'Tepak Sirih Kerajaan — tampilan sesuai tahap adegan',matchTerms:['Tepak Sirih Kerajaan','tepak sirih'],reason:'Kebutuhan properti dikenali dari judul/deskripsi klip lokal. Pastikan gambar cocok dengan tahap adegan; jangan membuka tepak sebelum klip pengungkapan.',status:'pending_library_verification'}];}
  const charAssets=assets.filter(x=>x.category==='Karakter'||x.category==='Kostum dan tekstil');
  const sceneAssets=assets.filter(x=>x.category!=='Karakter'&&x.category!=='Kostum dan tekstil');
  const card=(title,subtitle,image,status,extra='')=>'<article style="display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--border,#333);border-radius:10px;margin:8px 0">'+(image?'<img src="'+esc(image)+'" alt="'+esc(title)+'" style="width:88px;height:96px;object-fit:cover;border-radius:7px">':'<div style="width:88px;height:96px;display:grid;place-items:center;border:1px dashed var(--border,#555);border-radius:7px;font-size:11px;text-align:center">Gambar belum ditemukan</div>')+'<div style="min-width:0;flex:1"><b>'+esc(title)+'</b><p class="small-note" style="margin:4px 0">'+esc(subtitle)+'</p><p class="small-note" style="margin:4px 0">'+esc(status)+'</p>'+extra+'</div></article>';
@@ -537,7 +539,7 @@ async function renderClipReferenceGuide(c,p){
  const reqResults=requirements.map(r=>{
   const terms=(r.matchTerms||[r.title]).map(normalize).filter(t=>t.length>=4);
   const kind=String(r.kind||'').toLowerCase();
-  const pool=(kind==='character'||kind==='costume')?charAssets:sceneAssets;\n   if(kind==='costume')return x.category==='Kostum dan tekstil'?charAssets.filter(a=>a.category==='Kostum dan tekstil'):[];
+  const pool=kind==='costume'?charAssets.filter(a=>a.category==='Kostum dan tekstil'):(kind==='character'?charAssets:sceneAssets);
   const scoreAsset=x=>{
    const title=normalize(x.title),characters=normalize(x.characters);
    let score=0;
