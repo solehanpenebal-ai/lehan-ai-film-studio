@@ -1,5 +1,6 @@
 const APP_FIREBASE_CONFIG={apiKey:"AIzaSyC2KxvCqPPXrwMTOi6M_1VYpF7Qi8Iy_nY",authDomain:"lehan-ai-film-studio.firebaseapp.com",projectId:"lehan-ai-film-studio",storageBucket:"lehan-ai-film-studio.firebasestorage.app",messagingSenderId:"442277514697",appId:"1:442277514697:web:813bbbb2ff101d348eac18"};
 const APP_ALLOWED_EMAIL="solehanpenebal@gmail.com";
+const FIREBASE_CONFIG_KEY="lpp-lehan-firebase-config-v1"; // legacy companion setting key
 let appAuthReady=false,appAuthStarted=false;
 function getFirebaseAuth(){try{if(!window.firebase)return null;if(!firebase.apps.length)firebase.initializeApp(APP_FIREBASE_CONFIG);return firebase.auth();}catch(error){console.error("Firebase initialization failed",error);return null;}}
 const AI_WORKER_URL_KEY="lpp-lehan-ai-worker-url-v1";
