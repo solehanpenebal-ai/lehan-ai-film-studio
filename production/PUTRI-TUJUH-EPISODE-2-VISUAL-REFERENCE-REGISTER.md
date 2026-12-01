@@ -26,6 +26,8 @@ The sheet heading explicitly identifies the Revisi 02 update as the Utusan wardr
 - Do not use the old maroon Utusan costume image as the Episode 2 wardrobe reference.
 - A non-generative crop of the Utusan panel was prepared as `Utusan_Pangeran_Master_Sheet_Revisi02_Hijau_Episode2.png`. It is an exact crop from the latest composite sheet; no face, costume, or pixels were repainted. The crop is available as a conversation file but has not been confirmed imported into the app's own Reference Library. Manual import and Google Flow attachment remain required.
 
+A standalone copy of the verified prop board is prepared as `Tujuh_Combol_Tepak_Sirih_Master_Reference_Episode2.png` for manual app import.
+
 ## 2. Tepak sirih and seven-combol visual check
 
 Two embedded Episode 2 reference boards were inspected from the 29 November workspace backup:
@@ -60,7 +62,7 @@ Episode 1 Utusan maroon footage remains historical archive and must not be recol
 - Import `Utusan_Pangeran_Master_Sheet_Revisi02_Hijau_Episode2.png` into the app's current Master Reference Library as the Episode 2 wardrobe reference; retain the original face anchor separately.
 - Preserve the approved Utusan face anchor as the identity reference; use the green panel only for the Episode 2 wardrobe decision.
 - Do not use `Utusan Kesultanan Hijau Emas.png` as a face reference until its identity is confirmed.
-- Import both tepak/combol reference boards into the app's Episode 2 asset library.
+- Import `Tujuh_Combol_Tepak_Sirih_Master_Reference_Episode2.png` into the app's Episode 2 asset library.
 - Manually attach the relevant character and prop references in Google Flow; the app does not upload reference images automatically.
 - Render only a test clip after producer approval. Check face, costume, prop count, contents, lighting, and audio before proceeding.
 
