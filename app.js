@@ -2,7 +2,7 @@ const FIREBASE_CONFIG_KEY="lpp-lehan-firebase-config-v1";
 const AI_WORKER_URL_KEY="lpp-lehan-ai-worker-url-v1";
 function getFirebaseAuth(){try{if(!window.firebase)return null;const raw=localStorage.getItem(FIREBASE_CONFIG_KEY);if(!raw)return null;const config=JSON.parse(raw);if(!config.apiKey||!config.authDomain||!config.projectId||!config.appId)return null;if(!firebase.apps.length)firebase.initializeApp(config);return firebase.auth();}catch{return null;}}
 const KEY='lpp-lehan-film-studio-v01';
-const PUTRI_TUJUH_BIBLE={setting:'Negeri Seri Bunga Tanjung, kerajaan Melayu legendaris di kawasan pesisir Dumai, Riau, pada masa lampau. Jangan menetapkan abad atau tahun tertentu jika tidak disebutkan dalam Master Storyline.',visualStyle:'Historical cinematic realism; cinematic 16:9; muted earthy historical cinema dengan palet warna dan color grading konsisten; detail realistis, pencahayaan sinematik yang sesuai waktu dan lokasi adegan.',languageRules:'Narasi menggunakan Bahasa Indonesia baku dengan nuansa Melayu Riau dan WAJIB dipisahkan dari Google Flow untuk ditambahkan di CapCut menggunakan suara Charon. Google Flow hanya menghasilkan visual senyap tanpa audio. Narasi Charon, dialog karakter, musik, ambience, SFX, dan Foley disiapkan terpisah untuk CapCut. Jangan membuat suara atau lip-sync di Google Flow. Dialog hanya diucapkan karakter yang ditetapkan; jangan menciptakan dialog baru. Hindari slang modern.',continuity:'Master Character Sheet Revisi 02 adalah acuan resmi wajah, busana, aksesori, dan identitas seluruh karakter. Master Storyline menjadi acuan urutan dan kesinambungan cerita. Jangan mengubah identitas wajah, kostum, aksesori, arsitektur, lingkungan, atau color grading tanpa persetujuan produksi. Tampilkan hanya karakter yang ditetapkan tampil dalam klip; karakter narator atau pengisi suara tidak divisualisasikan kecuali storyboard secara eksplisit memerintahkannya.'};
+const PUTRI_TUJUH_BIBLE={setting:'Negeri Seri Bunga Tanjung, kerajaan Melayu legendaris di kawasan pesisir Dumai, Riau, pada masa lampau. Jangan menetapkan abad atau tahun tertentu jika tidak disebutkan dalam Master Storyline.',visualStyle:'Historical cinematic realism; cinematic 16:9; muted earthy historical cinema dengan palet warna dan color grading konsisten; detail realistis, pencahayaan sinematik yang sesuai waktu dan lokasi adegan.',languageRules:'Narasi menggunakan Bahasa Indonesia baku dengan nuansa Melayu Riau. Episode 1 adalah arsip dan tidak diubah. Untuk Episode 2 dan episode berikutnya, Google Flow menghasilkan dialog persis dari karakter yang ditetapkan beserta ambience, SFX, dan Foley adegan sesuai cue; gunakan voice preset resmi dan lip-sync hanya pada karakter yang sedang berbicara. Jangan menghasilkan narasi Charon, voice-over narator, subtitle, dialog improvisasi, atau BGM terpisah per klip. Narasi Charon dan satu master BGM berkesinambungan ditambahkan di CapCut; CapCut menangani penggantian audio yang gagal QC dan mixing akhir. Gunakan hanya dialog yang telah disetujui dan hindari slang modern.',continuity:'Master Character Sheet Revisi 02 adalah acuan resmi wajah, busana, aksesori, dan identitas seluruh karakter. Master Storyline menjadi acuan urutan dan kesinambungan cerita. Jangan mengubah identitas wajah, kostum, aksesori, arsitektur, lingkungan, atau color grading tanpa persetujuan produksi. Tampilkan hanya karakter yang ditetapkan tampil dalam klip; karakter narator atau pengisi suara tidak divisualisasikan kecuali storyboard secara eksplisit memerintahkannya.'};
 function normalizeBible(p){const b=p.masterBible||{},d=/putri tujuh/i.test(p?.name||'')?PUTRI_TUJUH_BIBLE:{setting:'Setting belum ditentukan dalam Master Bible proyek.',visualStyle:'Cinematic 16:9; ikuti gaya visual proyek yang telah disetujui.',languageRules:'Gunakan bahasa dan aturan dialog yang ditetapkan dalam proyek; jangan menambahkan dialog yang tidak ditentukan.',continuity:'Pertahankan kontinuitas visual dan naratif yang telah disetujui.'};p.masterBible={setting:b.setting?.trim()||d.setting,visualStyle:b.visualStyle?.trim()||d.visualStyle,languageRules:b.languageRules?.trim()||d.languageRules,continuity:b.continuity?.trim()||d.continuity};return p.masterBible}
 const isNarrator=c=>/narator|narrator/i.test(c?.name||'')||c?.id==='narator';
 const $=s=>document.querySelector(s);
@@ -14,7 +14,7 @@ let state=load();let editingProject=null,editingCharacter=null,editingClip=null,
    only conflicting visual descriptions. Storyline, faces, references and other
    characters are intentionally untouched. */
 function repairPrinceEmpangKualaLocalData(data){const report={changed:0,details:[]},canonical='Busana kebesaran kerajaan Melayu merah marun tua/burgundy dengan sulaman dan motif songket emas yang rapat dan mewah. Penutup kepala kerajaan berwarna emas dengan permata hijau di bagian depan, serta ikat pinggang lebar emas berornamen.';const wrong=v=>{const t=String(v||''),patterns=[/(?:busana|pakaian|kostum|jubah)[^.;]{0,120}(?:hijau|kehijauan|green|greenish|teal|hitam kehijauan)/gi,/(?:permata biru|ikat kepala songket merah marun)/gi,/(?:ikat kepala|destar|songket)\\s+(?:hijau|green)/gi];return patterns.some(re=>[...t.matchAll(re)].some(m=>!/(dilarang|jangan|tidak boleh|bukan|never|not)[^.;]{0,24}$/i.test(t.slice(Math.max(0,m.index-42),m.index))));};(data?.projects||[]).forEach(p=>(p.characters||[]).forEach(c=>{if(!isPrinceEmpang(c))return;if(wrong(c.costume)||!String(c.costume||'').trim()){c.costume=canonical;report.changed++;}const ep={...(c.episodeCostumes||{})};let epChanged=false;['1','2'].forEach(k=>{if(!String(ep[k]||'').trim()||wrong(ep[k])){ep[k]=canonical+' Pertahankan desain yang sama kecuali ada perubahan yang secara eksplisit disetujui dalam Master Storyline dan didukung referensi kostum resmi.';epChanged=true;}});if(epChanged){c.episodeCostumes=ep;report.changed++;}const visual=String(c.visual||'');if(wrong(visual)||!/(marun|burgundy|merah tua)/i.test(visual)){c.visual='Pangeran dari Kerajaan Lubuk Sarang Umai. Laki-laki Melayu dewasa dengan rambut hitam sebahu tersisir ke belakang, kumis tipis, janggut tipis, dan postur tegap berwibawa. Mengenakan busana kebesaran kerajaan merah marun tua/burgundy dengan sulaman dan motif songket emas yang rapat dan mewah. Penutup kepala kerajaan berwarna emas dengan permata hijau di bagian depan, serta ikat pinggang lebar emas berornamen dengan permata hijau. Wajah dan seluruh ciri fisik wajib mengikuti potret marun resmi; jangan mengubah identitas wajah.';report.changed++;}const rules=String(c.rules||'');if(wrong(rules)||!/(marun|burgundy|merah tua)/i.test(rules)){c.rules='HARD IDENTITY LOCK: wajah, bentuk wajah, mata, hidung, rahang, usia tampak, rambut hitam sebahu, kumis tipis, dan janggut tipis harus konsisten dengan potret marun resmi. HARD COSTUME LOCK: busana kerajaan merah marun tua/burgundy bersulam emas. HARD HEADWEAR LOCK: penutup kepala kerajaan emas dengan permata hijau di bagian depan dan ikat pinggang emas berornamen sesuai potret marun resmi. Jangan mengganti penutup kepala menjadi destar marun atau permata biru. Dilarang mengubah busana menjadi hijau, hitam kehijauan, atau teal. Jangan menambah/menghilangkan aksesori yang tidak didukung referensi.';report.changed++;}const accessories=String(c.accessories||'');if(wrong(accessories)){c.accessories='Penutup kepala kerajaan emas dengan permata hijau di bagian depan, ikat pinggang lebar emas berornamen dengan permata hijau, dan ornamen emas sebagaimana tampak pada potret marun resmi. Tepak sirih atau kotak hantaran hanya properti adegan bila ditetapkan storyboard.';report.changed++;}if(c.princeMaroonReferenceApproved!==true)c.princeMaroonReferenceApproved=false;}));return report;}
-function repairPutriTujuhWorkflowBibleLocalData(data){let changed=0;(data?.projects||[]).forEach(p=>{if(!/putri tujuh/i.test(p.name||''))return;p.masterBible=p.masterBible||{};const language=String(p.masterBible.languageRules||'');if(/Google Flow menghasilkan visual, musik latar, ambience, SFX, Foley/i.test(language)||/Google Flow.*dialog karakter/i.test(language)){p.masterBible.languageRules=PUTRI_TUJUH_BIBLE.languageRules;changed++;}});return {changed};}
+function repairPutriTujuhWorkflowBibleLocalData(data){let changed=0;(data?.projects||[]).forEach(p=>{if(!/putri tujuh/i.test(p.name||''))return;p.masterBible=p.masterBible||{};const language=String(p.masterBible.languageRules||'');const stale=/visual senyap tanpa audio|seluruh dialog karakter.*diproduksi terpisah di CapCut|jangan membuat suara.*Google Flow/i.test(language);if(stale){p.masterBible.languageRules=PUTRI_TUJUH_BIBLE.languageRules;changed++;}});return {changed};}
 function repairJinHuluSungaiUmaiLocalData(data){let changed=0;const canonical=characterRecoveryProfile({name:'Jin Hulu Sungai Umai',voice:'Algenib'});const wrong=v=>/(cokelat tanah|brown|serban pertapa|tengkuluk pertapa|tongkat kayu|tasbih kayu|bukan jubah kerajaan hijau|dilarang.*mahkota)/i.test(String(v||''));(data?.projects||[]).forEach(p=>(p.characters||[]).forEach(c=>{if(!/jin hulu sungai umai/i.test(c.name||'')&&String(c.voice||'').toLowerCase()!=='algenib')return;['costume','accessories','visual','rules'].forEach(field=>{const value=String(c[field]||'');const expected=field==='costume'?/(hijau|green)/i.test(value)&&/emas|gold/i.test(value):field==='accessories'?/(mahkota|crown)/i.test(value):field==='visual'?/(hijau|green)/i.test(value)&&/(emas|gold)/i.test(value):/(jubah hijau|mahkota emas|khusus milik jin)/i.test(value);if(!value.trim()||wrong(value)||!expected){c[field]=field==='visual'?canonical.identity+' '+canonical.costume+' '+canonical.accessories:canonical[field];changed++;}});const ep={...(c.episodeCostumes||{})};['1','2'].forEach(k=>{if(!String(ep[k]||'').trim()||wrong(ep[k])||!(/hijau|green/i.test(ep[k])&&/emas|gold/i.test(ep[k]))){ep[k]=canonical.costume;changed++;}});c.episodeCostumes=ep;}));return {changed};}
 function repairUtusanPangeranLocalData(data){
  let changed=0;
@@ -485,7 +485,7 @@ function cleanSceneTextForPrompt(value){
 }
 function buildPrompt(c,p){
  const episodeNumber=Number(c.episodeNumber)||1;
- const episodeTwoAudio=episodeNumber===2&&/putri tujuh/i.test(p.name||'');
+ const episodeTwoPlusAudio=episodeNumber>=2&&/putri tujuh/i.test(p.name||'');
  const b=normalizeBible(p),chars=p.characters||[];
  const selected=(c.characterIds||[]).map(id=>chars.find(x=>x.id===id)).filter(Boolean);
  const visualChars=selected.filter(x=>!isNarrator(x));
@@ -515,13 +515,13 @@ function buildPrompt(c,p){
  'PROMPT ENGINE 2.4 — GOOGLE FLOW VISUAL + SCENE AUDIO BRIEF',
  'PROJECT: '+p.name,
  'WORKSPACE: '+(p.workspaceType==='lpp'?'LPP STUDIO — obey this project’s approved LPP Master Bible and character canon only.':'CREATOR STUDIO — obey only this project’s own approved creative bible; do not import LPP story, characters, dialect, or visual canon.'),
- episodeTwoAudio
- ? 'WORKFLOW LOCK — EPISODE 2 ONLY: Google Flow generates scene visuals WITH assigned character dialogue, music/BGM, ambience, action SFX, Foley, sound design, mixing and transitions. EXCLUDE narrator Charon narration completely; narrator text is supplied in a separate storyboard field and added later through Narrator Studio/CapCut. Never generate narrator voice-over or narrator lip-sync.'
- : 'WORKFLOW LOCK — EPISODE 1 / OTHER EPISODES: render visual-only silent footage. Do not generate speech, dialogue, narration, voice-over, music, ambience, SFX, Foley or any audio. Do not animate lip-sync for spoken content. Keep all audio in the separately approved workflow.',
+ episodeTwoPlusAudio
+ ? 'WORKFLOW LOCK — EPISODE 2 ONWARD: Google Flow generates scene visuals with only the exact assigned character dialogue, scene ambience, action SFX and Foley. DO NOT generate BGM or narrator Charon narration in Google Flow. Add one continuous master BGM and Charon narration separately in CapCut. Never generate narrator voice-over or narrator lip-sync.'
+ : 'WORKFLOW LOCK — EPISODE 1 ONLY: render visual-only silent footage. Do not generate speech, dialogue, narration, voice-over, music, ambience, SFX, Foley or any audio. Do not animate lip-sync for spoken content. Keep all audio in the separately approved workflow.',
  '', 'A. APPROVED PROJECT CANON',
  'Setting: '+(b.setting||'Not specified.'),
  'Visual style / format: '+(b.visualStyle||'Not specified.'),
- 'Language and dialogue canon: '+(episodeTwoAudio ? 'EPISODE 2 OVERRIDE: assigned character dialogue, when explicitly supplied in this clip, must use Bahasa Melayu Pesisir and the official Master Character Sheet Revisi 02 voice mapping. Narrator Charon is excluded from Google Flow and added separately in CapCut. This Episode 2 rule overrides any legacy silent-visual wording in the default Master Bible; it does not change Episode 1.' : 'For this episode, use the approved episode-specific workflow. Do not infer or import Episode 2 dialogue/audio rules.'),
+ 'Language and dialogue canon: '+(episodeTwoPlusAudio ? 'EPISODE 2 OVERRIDE: assigned character dialogue, when explicitly supplied in this clip, must use Bahasa Melayu Pesisir and the official Master Character Sheet Revisi 02 voice mapping. Narrator Charon is excluded from Google Flow and added separately in CapCut. This Episode 2 rule overrides any legacy silent-visual wording in the default Master Bible; it does not change Episode 1.' : 'For this episode, use the approved episode-specific workflow. Do not infer or import Episode 2 dialogue/audio rules.'),
  'Global continuity rules: '+(b.continuity||'Not specified.'),
  '', 'B. SCENE IDENTIFICATION',
  'Episode '+(c.episodeNumber||1)+': '+(c.episodeTitle||'Episode '+(c.episodeNumber||1)),
@@ -538,19 +538,19 @@ function buildPrompt(c,p){
  '', 'E. ON-SCREEN CHARACTER LOCK',characterSection,
  '', 'F. REFERENCE IMAGE HANDOFF — MANUAL',referenceHandoff,
  'This workspace does not transmit images to Google Flow. Attach the approved reference files yourself before rendering. Never claim a reference is attached when it is not.',
- '', ...(episodeTwoAudio ? [
- 'G. GOOGLE FLOW SCENE AUDIO — EPISODE 2 ONLY; NARRATOR EXCLUDED',
+ '', ...(episodeTwoPlusAudio ? [
+ 'G. GOOGLE FLOW SCENE AUDIO — EPISODE 2 ONWARD; NARRATOR EXCLUDED',
  'CHARACTER DIALOGUE: '+((c.dialogue||'').trim()||'No dialogue is assigned to this clip. Do not invent speech, vocalizations, laughter, or extra speakers.')+' Use only selected on-screen speaking characters and official voice mapping. Dialogue language: Bahasa Melayu Pesisir. Preserve exact wording; do not paraphrase. Natural mouth movement/lip-sync only for assigned speaking characters.',
  'CHARACTER VOICE MAPPING: '+(visualChars.map(x=>x.name+' — voice preset '+(x.voice||'not specified')).join('; ')||'No speaking character assigned; do not invent voices.'),
- 'BACKGROUND MUSIC / BGM: '+((c.bgm||c.music||'').trim()||'Continue the approved Episode 2 main musical identity from the preceding clip; preserve motif, tempo, tonal center and instrumentation, and hand off naturally to the next clip.'),
+ 'BACKGROUND MUSIC / BGM: DO NOT GENERATE IN GOOGLE FLOW. The clip-level BGM field is a draft CapCut cue only and requires producer approval: '+((c.bgm||c.music||'').trim()||'No approved cue yet; do not invent musical details.'),
  'ENVIRONMENTAL AMBIENCE: '+((c.ambience||'').trim()||deriveSceneAudio(c).ambience),
  'ACTION SFX: '+((c.sfxCues||c.sfx||'').trim()||deriveSceneAudio(c).sfx),
  'FOLEY: '+((c.foley||'').trim()||deriveSceneAudio(c).foley),
  'SOUND DESIGN / MIXING: '+((c.mix||c.audio||'').trim()||'Keep dialogue intelligible; ambience behind dialogue; synchronize Foley and SFX to visible action; preserve spatial perspective and safe headroom.'),
- 'AUDIO TRANSITION: '+((c.transition||'').trim()||'Continue music and ambience smoothly from the preceding clip and prepare a coherent bridge into the next clip.'),
+ 'AUDIO TRANSITION: Preserve only the natural ambience, SFX and Foley decay at the clip boundary. Do not generate BGM. The continuous music bridge is handled by the single master track in CapCut.',
  'NARRATOR EXCLUSION: Do NOT generate, speak, subtitle, visualize, or lip-sync narrator Charon. Narration is authored in the separate Narration column and added later in Narrator Studio/CapCut.'
  ] : [
- 'G. SILENT VISUAL RENDER LOCK — EPISODE 1 / OTHER EPISODES',
+ 'G. SILENT VISUAL RENDER LOCK — EPISODE 1 ONLY',
  'Render a completely silent visual clip. No spoken words, character dialogue, narration, voice-over, singing, humming, music, ambience, SFX, Foley, or generated audio of any kind. Do not animate mouth movement or lip-sync. All audio belongs to the separately approved audio workflow.'
  ]),
  '', 'H. NON-NEGOTIABLE VISUAL CONTINUITY / NEGATIVE CONSTRAINTS',
@@ -587,7 +587,7 @@ function deriveSceneAudio(c){
 function buildAudioPrompt(c,p){
  const chars=p.characters||[],b=normalizeBible(p);
  const episodeNumber=Number(c.episodeNumber)||1;
- const episodeTwoAudio=episodeNumber===2&&/putri tujuh/i.test(p.name||'');
+ const episodeTwoPlusAudio=episodeNumber>=2&&/putri tujuh/i.test(p.name||'');
  const selectedVoice=(c.voiceCharacterIds||[]).map(id=>chars.find(x=>x.id===id)).filter(Boolean);
  const selectedVisual=(c.characterIds||[]).map(id=>chars.find(x=>x.id===id)).filter(Boolean);
  const voiceChars=[...new Map([...selectedVoice,...selectedVisual].filter(x=>!isNarrator(x)).map(x=>[x.id,x])).values()];
@@ -597,20 +597,20 @@ function buildAudioPrompt(c,p){
  const ambience=(c.ambience||'').trim()||inferred.ambience;
  const sfx=(c.sfxCues||c.sfx||'').trim()||inferred.sfx;
  const isLpp=p.workspaceType==='lpp'||/putri tujuh/i.test(p.name||'');
- const music=(c.bgm||c.music||'').trim()||(episodeTwoAudio?'Lanjutkan tema musik utama orisinal Episode 2 yang telah disetujui; pertahankan motif, tempo, pusat tonal, warna instrumen dan karakter aransemen dari klip sebelumnya. Jangan memulai lagu baru. Sesuaikan dinamika dengan emosi adegan.':isLpp?'Ikuti musik dan audio CapCut yang telah disetujui untuk episode ini. Jangan mengimpor tema kontinuitas khusus Episode 2 ke Episode 1.':'Gunakan tema musik proyek ini hanya jika sudah disetujui dalam Master Bible; jika belum, jangan menciptakan identitas musik permanen tanpa persetujuan.');
+ const music=(c.bgm||c.music||'').trim()||(episodeTwoPlusAudio?'Belum ada cue BGM yang disetujui produser. Jangan menciptakan motif, tempo, pusat tonal, instrumen, atau aransemen. Tunggu persetujuan Master Audio Bible sebelum membuat satu trek master berkesinambungan di CapCut.':isLpp?'Ikuti musik dan audio CapCut yang telah disetujui untuk episode ini. Jangan mengimpor tema kontinuitas khusus Episode 2 ke Episode 1.':'Gunakan tema musik proyek ini hanya jika sudah disetujui dalam Master Bible; jika belum, jangan menciptakan identitas musik permanen tanpa persetujuan.');
  const foley=(c.foley||'').trim()||inferred.foley;
  const mix=(c.mix||'').trim()||'Jaga dialog tetap jelas; ambience berada di belakang aksi; sinkronkan SFX dengan gambar; pertahankan perspektif jarak, dinamika, dan headroom.';
  const transition=(c.transition||'').trim()||'Akhiri secara alami. Gunakan audio bridge ke klip berikutnya hanya jika kesinambungan membutuhkannya.';
- const workflow=episodeTwoAudio
-  ? 'EPISODE 2 WORKFLOW: Google Flow renders scene visuals with assigned character dialogue, BGM, ambience, SFX and Foley. Only narrator Charon narration is excluded from Flow and added separately in CapCut.'
-  : 'EPISODE 1 / OTHER EPISODES WORKFLOW: Google Flow renders silent visual-only footage. Prepare dialogue, narration, BGM, ambience, SFX and Foley separately in CapCut according to that episode’s approved production rules.';
- const musicContinuity=episodeTwoAudio
-  ? 'Use one continuous Episode 2 main musical identity across clips 01–20, as required by the production brief. The final theme title, motif, tempo, tonal center and instrumentation must follow the approved music direction when established; do not invent or claim an unapproved named theme. Separate renders cannot guarantee waveform-identical continuity; use one continuous master track in CapCut when exact continuity is required.'
+ const workflow=episodeTwoPlusAudio
+  ? 'EPISODE 2 WORKFLOW: Google Flow renders scene visuals with exact assigned character dialogue, scene ambience, SFX and Foley. One continuous master BGM and narrator Charon narration are added separately in CapCut.'
+  : 'EPISODE 1 WORKFLOW: Google Flow renders silent visual-only footage. Prepare dialogue, narration, BGM, ambience, SFX and Foley separately in CapCut according to that episode’s approved production rules.';
+ const musicContinuity=episodeTwoPlusAudio
+  ? 'Use the approved PUTRI TUJUH master musical identity established in Episode 2 as the default for Episode 2 onward, unless a producer-approved episode addendum changes it. Keep one continuous master BGM track per episode in CapCut; never generate independent per-clip BGM in Google Flow. Do not invent or claim unapproved motif, tempo, tonal center, instrumentation, or a named theme. Separate renders cannot guarantee waveform-identical continuity; use one continuous master track in CapCut.'
   : isLpp
    ? 'Follow only the approved music and audio continuity for this episode. Do not apply Episode 2 music identity or its Google Flow audio workflow to Episode 1.'
    : 'Follow this project’s approved music identity, if defined. Do not import another project’s music identity.';
- const postProduction=episodeTwoAudio
-  ? 'Import the Google Flow clip with its scene audio. Add only the separately generated Charon narration track from Narrator Studio; synchronize narration around character dialogue without masking it. If Flow audio needs correction, repair only that cue in CapCut.'
+ const postProduction=episodeTwoPlusAudio
+  ? 'Import the Google Flow clip with its assigned dialogue, ambience, SFX and Foley. Add the single continuous master BGM and the separately generated Charon narration in CapCut; synchronize and mix without masking dialogue. If Flow audio needs correction, repair only that cue in CapCut.'
   : 'Import the silent Google Flow visual clip. Add this episode’s approved character dialogue, narration, BGM, ambience, SFX and Foley in CapCut. Keep Charon narration on its separate track and do not use Episode 2 scene-audio assumptions.';
  return [
  'NARRATOR / CAPCUT POST-PRODUCTION CUE SHEET 2.5',
@@ -733,6 +733,17 @@ $('#importEpisodePackageFile').onchange=async e=>{
    if(Number(c.number)!==i+1||Number(c.duration)!==10||!String(c.title||'').trim())throw new Error('Validasi gagal pada klip '+String(i+1).padStart(2,'0')+'. Paket harus memiliki nomor 01–20, judul, dan durasi 10 detik.');
    if(c.characterNames!==undefined&&!Array.isArray(c.characterNames))throw new Error('Daftar karakter pada klip '+(i+1)+' tidak valid.');
    if(c.voiceCharacterNames!==undefined&&!Array.isArray(c.voiceCharacterNames))throw new Error('Daftar voice mapping pada klip '+(i+1)+' tidak valid.');
+   const required=['visual','shot','motion','lighting','transition','narration','narrationVoice','narrationLanguage','renderMethod','bgm','ambience','sfx','foley','mix'];
+   const missing=required.filter(key=>!String(c[key]??'').trim());
+   if(missing.length)throw new Error('Klip '+String(i+1).padStart(2,'0')+' belum lengkap: '+missing.join(', ')+'. Impor dibatalkan; lengkapi paket produksi terlebih dahulu.');
+   if(c.narrationVoice!=='Charon')throw new Error('Klip '+String(i+1).padStart(2,'0')+' harus menggunakan narator Charon untuk rekaman terpisah di CapCut.');
+   if(!['Ingredient to Video','Frame-to-Frame'].includes(c.renderMethod))throw new Error('Metode render klip '+String(i+1).padStart(2,'0')+' tidak dikenali.');
+   if(c.renderMethod==='Frame-to-Frame'&&!String(c.frameReference||'').trim())throw new Error('Klip '+String(i+1).padStart(2,'0')+' membutuhkan referensi frame sumber.');
+   const speakers=Array.isArray(c.voiceCharacterNames)?c.voiceCharacterNames:[];
+   if(String(c.dialogue||'').trim()){
+    if(speakers.length!==1)throw new Error('Dialog klip '+String(i+1).padStart(2,'0')+' harus memiliki tepat satu voice preset karakter.');
+    if(!(c.characterNames||[]).includes(speakers[0]))throw new Error('Speaker dialog klip '+String(i+1).padStart(2,'0')+' tidak tercantum sebagai karakter dalam adegan.');
+   }else if(speakers.length)throw new Error('Klip '+String(i+1).padStart(2,'0')+' memiliki voice mapping tanpa dialog.');
   }
   const target=project();
   if(!target||!/putri tujuh/i.test(target.name||''))throw new Error('Pilih proyek PUTRI TUJUH yang akan menerima paket, lalu ulangi impor. Proyek lain tidak disentuh.');
@@ -741,6 +752,15 @@ $('#importEpisodePackageFile').onchange=async e=>{
   const existingClips=(target.clips||[]).filter(c=>Number(c.episodeNumber||1)===Number(ep.number));
   if(existingClips.length)throw new Error('Episode '+ep.number+' sudah memiliki '+existingClips.length+' klip. Impor dibatalkan agar tidak menggandakan atau menimpa storyboard.');
   const characterByName=new Map((target.characters||[]).map(c=>[String(c.name||'').trim().toLocaleLowerCase('id'),c.id]));
+  const characterRecordByName=new Map((target.characters||[]).map(c=>[String(c.name||'').trim().toLocaleLowerCase('id'),c]));
+  const expectedVoiceBySpeaker={'ratu cik sima':'Gacrux','pangeran empang kuala':'Alnilam','utusan pangeran':'Rasalgethi'};
+  const voiceMismatches=[];
+  sorted.forEach((clip,index)=>(clip.voiceCharacterNames||[]).forEach(name=>{
+   const key=String(name||'').trim().toLocaleLowerCase('id'),record=characterRecordByName.get(key),expected=expectedVoiceBySpeaker[key];
+   if(!record) return;
+   if(!expected||String(record.voice||'').trim().toLocaleLowerCase('id')!==expected.toLocaleLowerCase('id'))voiceMismatches.push('Klip '+String(index+1).padStart(2,'0')+': '+name+' harus memakai '+(expected||'voice preset resmi')+', data karakter saat ini '+(record.voice||'belum diatur'));
+  }));
+  if(voiceMismatches.length)throw new Error('Voice mapping Master Character belum sesuai; impor dibatalkan. '+voiceMismatches.join('; ')+'. Perbaiki Master Character dahulu, jangan mengganti preset suara paket.');
   const missingNames=new Set();
   const imported=sorted.map(c=>{
    const mapNames=(names,label)=>{
