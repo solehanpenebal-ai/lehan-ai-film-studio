@@ -8,14 +8,14 @@
     "status": "planning",
     "synopsis": "Pangeran Empang Kuala mengutus pembawa pinangan ke Kerajaan Seri Bunga Tanjung untuk meminang Mayang Sari. Utusan membawa tepak sirih kebesaran. Dalam prosesi adat, tujuh combol melambangkan tujuh putri: enam combol kosong dan satu combol terbesar berisi pinang dan gambir. Ratu Cik Sima menjelaskan bahwa adat mendahulukan putri tertua sehingga Mayang Sari tidak dapat langsung dipinang. Utusan menerima jawaban tersebut dan kembali ke Empang Kuala. Ketika kabar itu disampaikan, Pangeran Empang Kuala marah; peristiwa ini menjadi jembatan konflik Episode 3.",
     "masterStoryline": "MASTER STORYLINE PUTRI TUJUH — EPISODE 2: PINANGAN DARI NEGERI SEBERANG. 20 klip × 10 detik = 200 detik (3 menit 20 detik). Alur yang telah disepakati: perintah Pangeran → persiapan dan keberangkatan utusan → kedatangan di Kerajaan Seri Bunga Tanjung → penyampaian pinangan → penyerahan tepak sirih → tujuh combol sebagai lambang tujuh putri (enam combol kosong dan satu combol terbesar berisi pinang dan gambir) → penjelasan Ratu bahwa adat mendahulukan putri tertua sehingga Mayang Sari tidak dapat langsung dipinang → utusan menerima jawaban dan pulang → jawaban disampaikan kepada Pangeran → Pangeran marah sebagai jembatan konflik Episode 3. Urutan dan ketentuan adat ini dikunci. Jangan membuat Ratu langsung menerima pinangan untuk Mayang Sari.",
-    "outline": "KLIP 01 — PERINTAH SANG PANGERAN\nKLIP 02 — TEPAK SIRIH KEBESARAN\nKLIP 03 — AMANAH KERAJAAN\nKLIP 04 — MENINGGALKAN EMPANG KUALA\nKLIP 05 — PERJALANAN KE NEGERI SERI BUNGA TANJUNG\nKLIP 06 — ISTANA SERI BUNGA TANJUNG\nKLIP 07 — KEDATANGAN UTUSAN DI GERBANG ISTANA\nKLIP 08 — MENGHADAP RATU CIK SIMA\nKLIP 09 — SAMBUTAN SANG RATU\nKLIP 10 — PENYAMPAIAN PINANGAN\nKLIP 11 — TEPAK SIRIH DITERIMA\nKLIP 12 — TUJUH BUAH COMBOL\nKLIP 13 — ISI COMBOL TERBESAR\nKLIP 14 — ENAM COMBOL KOSONG\nKLIP 15 — ADAT PUTRI TERTUA\nKLIP 16 — UTUSAN MEMAHAMI ISYARAT ADAT\nKLIP 17 — JAWABAN RATU CIK SIMA\nKLIP 18 — UTUSAN MENERIMA JAWABAN\nKLIP 19 — KEMBALI KE EMPANG KUALA\nKLIP 20 — KABAR YANG MEMBAWA AMARAH",
+    "outline": "KLIP 01 — PERINTAH PANGERAN\nKLIP 02 — PERSIAPAN TEPAK SIRIH\nKLIP 03 — AMANAH UTUSAN\nKLIP 04 — KEBERANGKATAN UTUSAN\nKLIP 05 — PERJALANAN KE SERI BUNGA TANJUNG\nKLIP 06 — KERAJAAN SERI BUNGA TANJUNG\nKLIP 07 — DI GERBANG ISTANA\nKLIP 08 — UTUSAN MENGHADAP RATU\nKLIP 09 — SAMBUTAN KERAJAAN\nKLIP 10 — PENYAMPAIAN PINANGAN\nKLIP 11 — TEPAK SIRIH DITERIMA\nKLIP 12 — TUJUH COMBOL\nKLIP 13 — COMBOL TERBESAR\nKLIP 14 — ENAM COMBOL KOSONG\nKLIP 15 — ADAT PUTRI TERTUA\nKLIP 16 — UTUSAN MEMAHAMI JAWABAN\nKLIP 17 — JAWABAN RATU\nKLIP 18 — UTUSAN KEMBALI\nKLIP 19 — KABAR TIBA DI NEGERI PANGERAN\nKLIP 20 — AMARAH PANGERAN",
     "notes": "Durasi 10 detik per klip; total 20 klip / 200 detik. Photorealistic Cinematic 3D, 16:9. Pangeran Empang Kuala: merah marun tua bersulam emas. Utusan Pangeran: hijau tua bersulam emas. Master Character Sheet Revisi 02 adalah acuan wajah, tubuh, busana, aksesori, dan voice mapping. Dialog karakter Bahasa Melayu Pesisir sesuai voice mapping resmi. Narator Charon terpisah dari Google Flow dan ditambahkan di CapCut. Audio adegan Google Flow mencakup dialog yang ditetapkan, ambience, Foley, SFX, musik, mixing, dan transisi. Musik Episode 2 harus memiliki satu identitas berkesinambungan sepanjang klip 01–20; rincian musikal spesifik menunggu arahan yang disetujui. Tepak sirih: tepat tujuh combol; satu berisi pinang dan gambir, enam kosong. Jangan mengubah Episode 1."
   },
   "clips": [
     {
       "number": 1,
       "duration": 10,
-      "title": "PERINTAH SANG PANGERAN",
+      "title": "PERINTAH PANGERAN",
       "visual": "Interior balairung Kerajaan Empang Kuala. Pangeran Empang Kuala berdiri di hadapan ruang singgasana, mengenakan busana kerajaan merah marun tua/burgundy bersulam emas sesuai potret marun resmi. Ia memberi perintah kepada Utusan Pangeran yang berdiri hormat di hadapannya. Wajah dan ciri fisik keduanya wajib mengikuti Master Character Sheet Revisi 02; jangan menambah tokoh.",
       "shot": "Medium-wide two-shot dari sudut sedikit rendah, komposisi menempatkan Pangeran sebagai pemegang otoritas dan Utusan dalam sikap hormat.",
       "motion": "Dolly-in perlahan menuju Pangeran; Utusan menundukkan kepala setelah menerima amanah. Gerak minimal dan terkendali.",
@@ -29,7 +29,7 @@
       "foley": "Foley gestur tangan dan kain kerajaan; tanpa efek magis.",
       "mix": "Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
       "transition": "Cut berkesinambungan menuju persiapan tepak sirih.",
-      "narration": "Di Kerajaan Empang Kuala, Pangeran menyiapkan pinangan yang akan dibawa ke Negeri Seri Bunga Tanjung.",
+      "narration": "Titah Pangeran telah disampaikan: pinangan untuk Mayang Sari akan dibawa ke Negeri Seri Bunga Tanjung.",
       "characterNames": [
         "Pangeran Empang Kuala",
         "Utusan Pangeran"
@@ -43,21 +43,21 @@
     {
       "number": 2,
       "duration": 10,
-      "title": "TEPAK SIRIH KEBESARAN",
-      "visual": "Close-up tepak sirih kebesaran kerajaan yang disiapkan untuk dibawa sebagai tanda pinangan. Tampilkan wadah dan susunan tujuh combol secara jelas dan dapat dihitung. Isi adat yang telah ditetapkan: satu combol berisi pinang dan gambir, enam combol lainnya kosong. Jangan menambah atau mengurangi combol maupun mengubah isinya.",
-      "shot": "Macro insert dari sudut tiga-perempat atas, cukup lebar agar seluruh tujuh combol terlihat dalam satu komposisi.",
-      "motion": "Slow controlled push-in lalu rack focus singkat dari keseluruhan tepak ke combol berisi pinang dan gambir.",
+      "title": "PERSIAPAN TEPAK SIRIH",
+      "visual": "Tepak sirih kebesaran kerajaan disiapkan dan diperiksa sebelum dibawa sebagai tanda pinangan. Tampilkan wadah tertutup atau bagian luarnya beserta kain pembungkus dan ornamen yang sesuai referensi properti resmi. Jangan membuka tepak atau memperlihatkan tujuh combol pada klip ini; susunan combol baru diungkap setelah tepak diterima Ratu pada klip 12.",
+      "shot": "Close-up tiga-perempat pada tepak sirih yang masih tertutup, komposisi menampilkan bentuk wadah dan ornamen tanpa membuka isi.",
+      "motion": "Slow controlled push-in pada permukaan dan detail ukiran tepak; tidak ada tangan membuka wadah.",
       "lighting": "Cahaya lembut terarah menonjolkan tekstur wadah dan isi; warna material alami, tanpa kilau fantasi.",
       "dialogue": "",
-      "sfx": "Foley tutup tepak dan sentuhan wadah kecil secara halus.",
+      "sfx": "Foley halus kain pembungkus dan penempatan tepak tertutup di atas alas; tanpa bunyi combol atau isi wadah.",
       "music": "",
       "bgm": "Cue A — Titah dan Amanah: gunakan motif utama orisinal Episode 2; gambus sebagai ostinato petik yang tenang, denyut gendang Melayu/bebano sangat tertahan, dan aksen gong rendah sesekali. Sisakan ruang dialog. Musik harus mengikuti satu komposisi master berkesinambungan untuk klip 01–20; musik final disatukan pada satu track di CapCut. Instrumen tradisi dipakai sebagai palet kreatif, bukan klaim rekonstruksi ansambel sejarah.",
-      "ambience": "Ruang persiapan tenang; bunyi sentuhan halus bahan properti saat tepak dibuka.",
-      "sfxCues": "Foley tutup tepak dan sentuhan wadah kecil secara halus.",
-      "foley": "Foley tutup tepak dan sentuhan wadah kecil secara halus.",
+      "ambience": "Ruang persiapan kerajaan yang tenang; bunyi udara lembut dan gerak kain sangat halus.",
+      "sfxCues": "Foley halus kain pembungkus dan penempatan tepak tertutup di atas alas; tanpa bunyi combol atau isi wadah.",
+      "foley": "Foley halus kain pembungkus dan penempatan tepak tertutup di atas alas; tanpa bunyi combol atau isi wadah.",
       "mix": "Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
-      "transition": "Match cut pada tepak sirih menuju penyerahan amanah.",
-      "narration": "Sebagai tanda kehormatan, tepak sirih kebesaran disiapkan dengan tujuh combol di dalamnya.",
+      "transition": "Cut dari tepak tertutup menuju Pangeran yang menyerahkan amanah kepada Utusan.",
+      "narration": "Tepak sirih kebesaran disiapkan dengan cermat sebagai tanda kehormatan dalam penyampaian pinangan.",
       "characterNames": [],
       "voiceCharacterNames": [],
       "narrationVoice": "Charon",
@@ -66,7 +66,7 @@
     {
       "number": 3,
       "duration": 10,
-      "title": "AMANAH KERAJAAN",
+      "title": "AMANAH UTUSAN",
       "visual": "Utusan Pangeran menerima amanah resmi untuk mengantarkan tepak sirih ke Negeri Seri Bunga Tanjung. Pangeran Empang Kuala tetap memakai busana merah marun tua bersulam emas; Utusan memakai busana hijau tua bersulam emas sesuai referensi kostum Episode 2. Tepak sirih berada di antara keduanya sebagai benda amanah.",
       "shot": "Medium two-shot setinggi mata, tepak sirih terbaca di foreground tanpa menutupi wajah.",
       "motion": "Gerak tangan terukur saat amanah diserahkan; Utusan menerima dengan kedua tangan dan memberi hormat.",
@@ -80,7 +80,7 @@
       "foley": "Foley penyerahan properti, gesekan kain, dan langkah ringan.",
       "mix": "Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
       "transition": "Cut pada Utusan yang menerima amanah menuju keberangkatan.",
-      "narration": "Amanah itu diserahkan kepada utusan kerajaan untuk menyampaikan maksud sang Pangeran dengan penuh adat.",
+      "narration": "Dengan penuh hormat, Utusan menerima amanah untuk membawa pinangan itu ke hadapan Ratu Cik Sima.",
       "characterNames": [
         "Pangeran Empang Kuala",
         "Utusan Pangeran"
@@ -94,7 +94,7 @@
     {
       "number": 4,
       "duration": 10,
-      "title": "MENINGGALKAN EMPANG KUALA",
+      "title": "KEBERANGKATAN UTUSAN",
       "visual": "Utusan Pangeran meninggalkan lingkungan kerajaan Empang Kuala dengan membawa tepak sirih kebesaran secara hati-hati. Busana Utusan tetap hijau tua bersulam emas; properti tepak sirih tidak berubah bentuk atau jumlah combol.",
       "shot": "Wide establishing shot gerbang kerajaan, kemudian komposisi medium dari belakang Utusan saat melangkah keluar.",
       "motion": "Tracking shot mengikuti langkah Utusan menjauhi gerbang; gerakan kain dan langkah realistis, tanpa gerak berlebihan.",
@@ -119,7 +119,7 @@
     {
       "number": 5,
       "duration": 10,
-      "title": "PERJALANAN KE NEGERI SERI BUNGA TANJUNG",
+      "title": "PERJALANAN KE SERI BUNGA TANJUNG",
       "visual": "Perjalanan Utusan Pangeran menuju Negeri Seri Bunga Tanjung. Tampilkan lanskap pesisir dan jalur perjalanan Melayu Riau secara historis, tanpa bangunan modern, kendaraan modern, papan tanda, atau elemen kontemporer. Utusan membawa tepak sirih dengan aman.",
       "shot": "Wide landscape establishing shot dengan Utusan terbaca sebagai subjek perjalanan; sisipkan detail medium pada tepak yang dibawa.",
       "motion": "Kamera tracking lateral perlahan mengikuti perjalanan; lingkungan bergerak alami, tidak membuat perpindahan lokasi yang tidak dijelaskan.",
@@ -144,7 +144,7 @@
     {
       "number": 6,
       "duration": 10,
-      "title": "ISTANA SERI BUNGA TANJUNG",
+      "title": "KERAJAAN SERI BUNGA TANJUNG",
       "visual": "Establishing view Istana Kerajaan Seri Bunga Tanjung di kawasan pesisir Dumai, Riau pada masa lampau. Arsitektur kerajaan Melayu menjadi fokus; tidak menampilkan tokoh yang belum ditetapkan. Hindari unsur modern dan jangan menetapkan detail sejarah spesifik yang tidak tercantum dalam Master Storyline.",
       "shot": "Very wide symmetrical establishing shot dari arah halaman menuju kompleks istana, memperlihatkan skala dan tata ruang.",
       "motion": "Crane-up perlahan atau dolly maju sangat halus untuk membuka keseluruhan fasad istana.",
@@ -167,7 +167,7 @@
     {
       "number": 7,
       "duration": 10,
-      "title": "KEDATANGAN UTUSAN DI GERBANG ISTANA",
+      "title": "DI GERBANG ISTANA",
       "visual": "Utusan Pangeran tiba di gerbang Istana Seri Bunga Tanjung. Ia mengenakan busana hijau tua bersulam emas sesuai referensi kostum Episode 2 dan membawa tepak sirih kebesaran. Penjaga gerbang hanya ditampilkan bila memang tercantum dalam aset karakter resmi; jangan menciptakan tokoh bernama atau dialog baru.",
       "shot": "Wide shot gerbang dan Utusan, dilanjutkan medium profile saat ia berhenti di hadapan gerbang.",
       "motion": "Tracking berhenti bersama Utusan; ia menunggu dengan sikap resmi dan menjaga tepak sirih tetap stabil.",
@@ -192,7 +192,7 @@
     {
       "number": 8,
       "duration": 10,
-      "title": "MENGHADAP RATU CIK SIMA",
+      "title": "UTUSAN MENGHADAP RATU",
       "visual": "Utusan Pangeran menghadap Ratu Cik Sima di balairung Istana Seri Bunga Tanjung. Ratu Cik Sima mengikuti Master Character Sheet Revisi 02: wajah resmi, sanggul hitam, mahkota, dan busana kerajaan marun-emas. Utusan tetap memakai busana hijau tua bersulam emas.",
       "shot": "Formal wide two-shot dengan Ratu pada posisi singgasana dan Utusan pada posisi menghadap; jaga jarak serta tata krama.",
       "motion": "Dolly-in perlahan; Utusan memberi sembah/hormat sesuai blocking yang disetujui, Ratu tetap berwibawa.",
@@ -220,7 +220,7 @@
     {
       "number": 9,
       "duration": 10,
-      "title": "SAMBUTAN SANG RATU",
+      "title": "SAMBUTAN KERAJAAN",
       "visual": "Ratu Cik Sima menerima kedatangan Utusan Pangeran di balairung. Ratu tampil dengan sanggul hitam, mahkota, dan busana kerajaan marun-emas sesuai referensi resmi; Utusan tampil hijau tua bersulam emas. Ekspresi Ratu tenang dan berwibawa.",
       "shot": "Medium close-up Ratu untuk respons, kemudian over-the-shoulder dari belakang Utusan bila diperlukan; pertahankan orientasi ruang.",
       "motion": "Gerak kamera halus; Ratu memberi isyarat penerimaan dengan gestur kecil yang anggun, tanpa dialog rekaan.",
@@ -302,10 +302,10 @@
     {
       "number": 12,
       "duration": 10,
-      "title": "TUJUH BUAH COMBOL",
-      "visual": "Tepak sirih dibuka dan diperlihatkan di hadapan Ratu Cik Sima serta Utusan. Tampilkan tepat tujuh combol yang terpisah dan dapat dihitung. Jangan menggandakan wadah kecil atau menyembunyikan jumlahnya.",
-      "shot": "Top-down insert yang memperlihatkan keseluruhan susunan tujuh combol secara utuh.",
-      "motion": "Kamera bergerak sangat perlahan dari tepak tertutup menuju susunan terbuka; perubahan harus kontinu dan masuk akal.",
+      "title": "TUJUH COMBOL",
+      "visual": "Tepak sirih dibuka di hadapan Ratu Cik Sima dan Utusan Pangeran. Tampilkan tepat tujuh combol yang terpisah dan dapat dihitung. Jangan menggandakan wadah kecil atau menyembunyikan jumlahnya. Wajah dan busana kedua tokoh harus mengikuti referensi resmi Episode 2.",
+      "shot": "High-angle insert yang cukup lebar untuk memperlihatkan tepak terbuka beserta tepat tujuh combol; tangan tokoh boleh terlihat hanya jika sesuai blocking.",
+      "motion": "Slow overhead push-in; tahan komposisi cukup lama agar tujuh combol dapat dihitung.",
       "lighting": "Pencahayaan merata dan lembut agar isi setiap combol terlihat jelas.",
       "dialogue": "",
       "sfx": "Foley pembukaan tepak dan sentuhan combol.",
@@ -315,9 +315,12 @@
       "sfxCues": "Foley pembukaan tepak dan sentuhan combol.",
       "foley": "Foley pembukaan tepak dan sentuhan combol.",
       "mix": "Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
-      "transition": "Match cut dari keseluruhan tujuh combol menuju combol berisi.",
+      "transition": "Match cut dari keseluruhan tujuh combol menuju combol terbesar yang berisi pinang dan gambir.",
       "narration": "Di dalamnya terdapat tujuh combol, perlambang tujuh putri dalam keluarga sang Ratu.",
-      "characterNames": [],
+      "characterNames": [
+        "Ratu Cik Sima",
+        "Utusan Pangeran"
+      ],
       "voiceCharacterNames": [],
       "narrationVoice": "Charon",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus"
@@ -325,7 +328,7 @@
     {
       "number": 13,
       "duration": 10,
-      "title": "ISI COMBOL TERBESAR",
+      "title": "COMBOL TERBESAR",
       "visual": "Detail combol yang berisi pinang dan gambir sebagai satu-satunya combol berisi. Pastikan enam combol lainnya tidak ikut tampak terisi. Jangan menambahkan sirih, kapur, atau benda lain sebagai isi combol dalam shot ini kecuali tercantum dalam referensi properti resmi.",
       "shot": "Extreme close-up pada combol berisi pinang dan gambir; sisakan petunjuk visual susunan tepak tanpa mengaburkan fokus isi.",
       "motion": "Rack focus halus dari pinang ke gambir, kamera nyaris statis.",
@@ -399,7 +402,7 @@
     {
       "number": 16,
       "duration": 10,
-      "title": "UTUSAN MEMAHAMI ISYARAT ADAT",
+      "title": "UTUSAN MEMAHAMI JAWABAN",
       "visual": "Utusan Pangeran memahami penjelasan Ratu Cik Sima bahwa adat mendahulukan putri tertua, sehingga Mayang Sari tidak dapat langsung dipinang. Tampilkan reaksi sadar dan serius yang tertahan, lalu pandangan singkat ke tepak sirih dengan susunan yang tetap konsisten: satu combol terbesar berisi pinang dan gambir, enam combol lainnya kosong. Jangan menambahkan tafsir adat lain atau dialog yang belum disetujui. Identitas dan kostum Utusan hijau tua bersulam emas harus konsisten.",
       "shot": "Medium close-up Utusan dengan insert singkat pada tepak sebagai konteks; jaga kontinuitas posisi.",
       "motion": "Rack focus dari enam combol kosong ke wajah Utusan; ekspresi berubah halus, tidak melodramatis.",
@@ -424,7 +427,7 @@
     {
       "number": 17,
       "duration": 10,
-      "title": "JAWABAN RATU CIK SIMA",
+      "title": "JAWABAN RATU",
       "visual": "Ratu Cik Sima menegaskan jawaban kerajaan kepada Utusan Pangeran: pinangan untuk Mayang Sari tidak dapat langsung diterima karena adat mendahulukan putri tertua. Ratu tetap mengenakan busana kerajaan marun-emas, mahkota, dan sanggul hitam sesuai Master Character Sheet Revisi 02. Utusan mendengarkan dengan hormat dalam busana hijau tua bersulam emas. Jangan menggambarkan Ratu menerima pinangan Mayang Sari atau mengubah alasan jawaban.",
       "shot": "Medium close-up Ratu, lalu komposisi over-the-shoulder menuju Utusan; pertahankan sumbu pandang.",
       "motion": "Ratu memberi jawaban dengan gestur tenang dan tegas; jangan menciptakan dialog verbal atau ekspresi berlebihan.",
@@ -452,49 +455,21 @@
     {
       "number": 18,
       "duration": 10,
-      "title": "UTUSAN MENERIMA JAWABAN",
-      "visual": "Utusan menerima jawaban Ratu Cik Sima dengan sikap resmi dan hormat. Tepak sirih tetap berada dalam kesinambungan adegan; busana Utusan hijau tua bersulam emas dan busana Ratu marun-emas tidak berubah.",
+      "title": "UTUSAN KEMBALI",
+      "visual": "Utusan Pangeran meninggalkan balairung dan kompleks Istana Seri Bunga Tanjung setelah menerima jawaban Ratu. Ia membawa amanah pulang dengan sikap tertib. Busana Utusan tetap hijau tua bersulam emas; jangan menampilkan Ratu atau Pangeran Empang Kuala pada klip ini.",
       "shot": "Medium two-shot dengan fokus utama pada Utusan, Ratu tetap terbaca sebagai pemberi jawaban.",
       "motion": "Utusan menundukkan kepala sebagai tanda menerima jawaban; kamera melakukan push-in kecil lalu berhenti.",
       "lighting": "Cahaya balairung konsisten dengan klip 17, warna kostum terkunci.",
       "dialogue": "Utusan Pangeran (Rasalgethi): “Patik memahami titah Tuanku. Jawaban ini akan patik sampaikan kepada Pangeran Empang Kuala.”",
-      "sfx": "Foley langkah dan gerak kain saat menerima jawaban.",
+      "sfx": "Langkah kaki Utusan menjauh; bunyi gerbang hanya jika gerak gerbang terlihat.",
       "music": "",
       "bgm": "Cue E — Penjelasan Adat: motif yang sama dibawakan rebab secara tertahan, gambus tipis, perkusi sangat minimal. Beri jeda musikal agar penjelasan Ratu terdengar tegas dan berwibawa. Musik harus mengikuti satu komposisi master berkesinambungan untuk klip 01–20; musik final disatukan pada satu track di CapCut. Instrumen tradisi dipakai sebagai palet kreatif, bukan klaim rekonstruksi ansambel sejarah.",
-      "ambience": "Ambience balairung; gerak kain halus dan suasana tertib.",
-      "sfxCues": "Foley langkah dan gerak kain saat menerima jawaban.",
-      "foley": "Foley langkah dan gerak kain saat menerima jawaban.",
+      "ambience": "Ambience halaman dan gerbang istana; langkah Utusan menjauh secara natural.",
+      "sfxCues": "Langkah kaki Utusan menjauh; bunyi gerbang hanya jika gerak gerbang terlihat.",
+      "foley": "Langkah kaki Utusan menjauh; bunyi gerbang hanya jika gerak gerbang terlihat.",
       "mix": "Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
-      "transition": "Cut dari Utusan yang menerima jawaban menuju perjalanan pulang.",
-      "narration": "Utusan menerima jawaban itu dengan hormat, lalu bersiap membawa kabar kembali ke Empang Kuala.",
-      "characterNames": [
-        "Ratu Cik Sima",
-        "Utusan Pangeran"
-      ],
-      "voiceCharacterNames": [
-        "Utusan Pangeran"
-      ],
-      "narrationVoice": "Charon",
-      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus"
-    },
-    {
-      "number": 19,
-      "duration": 10,
-      "title": "KEMBALI KE EMPANG KUALA",
-      "visual": "Utusan Pangeran kembali menempuh perjalanan menuju Kerajaan Empang Kuala setelah menerima jawaban Ratu Cik Sima. Ia tetap membawa amanah perjalanan; jangan menampilkan tepak sirih sebagai isi yang berubah tanpa dasar cerita.",
-      "shot": "Wide rear tracking shot pada jalur pulang, diselingi medium shot Utusan yang tetap menjadi fokus.",
-      "motion": "Tracking menjauh secara stabil, menegaskan perjalanan pulang; tidak ada perpindahan lokasi instan.",
-      "lighting": "Cahaya alam sesuai kesinambungan waktu perjalanan dan palet historis.",
-      "dialogue": "",
-      "sfx": "Langkah/perjalanan dan ambience alam yang konsisten.",
-      "music": "",
-      "bgm": "Cue F — Kembali dan Amarah: kembalikan denyut gendang rendah dan lapisan sinematik rendah secara bertahap; pertahankan identitas motif, lalu akhiri dengan kadensa menggantung atau jeda tegas untuk cliffhanger. Musik harus mengikuti satu komposisi master berkesinambungan untuk klip 01–20; musik final disatukan pada satu track di CapCut. Instrumen tradisi dipakai sebagai palet kreatif, bukan klaim rekonstruksi ansambel sejarah.",
-      "ambience": "Ambience alam perjalanan pulang; angin dan langkah/pergerakan perjalanan.",
-      "sfxCues": "Langkah/perjalanan dan ambience alam yang konsisten.",
-      "foley": "Langkah/perjalanan dan ambience alam yang konsisten.",
-      "mix": "Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
-      "transition": "Cut mengikuti arah perjalanan menuju Empang Kuala.",
-      "narration": "Ia menempuh perjalanan pulang, membawa jawaban yang akan menentukan langkah sang Pangeran.",
+      "transition": "Cut perjalanan pulang menuju kedatangan Utusan di balairung Empang Kuala.",
+      "narration": "Dengan membawa jawaban Ratu, Utusan meninggalkan Seri Bunga Tanjung dan kembali ke Empang Kuala.",
       "characterNames": [
         "Utusan Pangeran"
       ],
@@ -503,29 +478,55 @@
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus"
     },
     {
-      "number": 20,
+      "number": 19,
       "duration": 10,
-      "title": "KABAR YANG MEMBAWA AMARAH",
-      "visual": "Utusan menyampaikan kabar jawaban Ratu Cik Sima kepada Pangeran Empang Kuala di lingkungan kerajaan Empang Kuala. Pangeran wajib mengenakan busana merah marun tua/burgundy bersulam emas sesuai potret marun resmi; Utusan wajib hijau tua bersulam emas. Bangun ketegangan melalui ekspresi Pangeran yang berubah menjadi marah setelah mendengar kabar, tanpa menambahkan tindakan kekerasan atau dialog yang belum disetujui.",
-      "shot": "Medium two-shot formal, lalu close-up Pangeran untuk menangkap perubahan ekspresi; wajah harus konsisten dengan referensi.",
-      "motion": "Utusan menyampaikan kabar melalui gestur tertib; kamera perlahan mendekat ke Pangeran saat ekspresinya mengeras, tanpa gerakan agresif berlebihan.",
-      "lighting": "Cahaya interior lebih kontras namun tetap naturalistik; marun Pangeran dan hijau tua Utusan tetap jelas dan tidak tertukar.",
-      "dialogue": "Utusan Pangeran (Rasalgethi): “Ampun, Tuanku. Ratu mendahulukan putri tertua; pinangan Mayang Sari belum diterima.”\nPangeran Empang Kuala (Alnilam): “Mereka mencabar kehormatan Empang Kuala!”",
-      "sfx": "Foley langkah dan kain; efek ketegangan hanya melalui desain suara halus.",
+      "title": "KABAR TIBA DI NEGERI PANGERAN",
+      "visual": "Di balairung Kerajaan Empang Kuala, Utusan Pangeran tiba dan menyampaikan jawaban Ratu Cik Sima kepada Pangeran. Pangeran mengenakan busana merah marun tua/burgundy bersulam emas sesuai potret marun resmi; Utusan mengenakan busana hijau tua bersulam emas sesuai keputusan kostum Episode 2. Tampilkan keduanya dalam komposisi yang jelas, tanpa tokoh tambahan.",
+      "shot": "Medium two-shot; Utusan berdiri hormat menghadap Pangeran, dengan Pangeran terlihat mendengarkan.",
+      "motion": "Dolly-in perlahan ketika Utusan menyampaikan kabar; Pangeran tetap terkendali pada klip ini.",
+      "lighting": "Cahaya alam sesuai kesinambungan waktu perjalanan dan palet historis.",
+      "dialogue": "Utusan Pangeran (Rasalgethi): “Ampun, Tuanku. Ratu mendahulukan putri tertua; pinangan Mayang Sari belum dapat diterima.”",
+      "sfx": "Foley langkah kedatangan dan gerak kain saat Utusan memberi hormat.",
       "music": "",
       "bgm": "Cue F — Kembali dan Amarah: kembalikan denyut gendang rendah dan lapisan sinematik rendah secara bertahap; pertahankan identitas motif, lalu akhiri dengan kadensa menggantung atau jeda tegas untuk cliffhanger. Musik harus mengikuti satu komposisi master berkesinambungan untuk klip 01–20; musik final disatukan pada satu track di CapCut. Instrumen tradisi dipakai sebagai palet kreatif, bukan klaim rekonstruksi ansambel sejarah.",
-      "ambience": "Ambience balairung Empang Kuala; ruang terasa tegang namun tetap realistis.",
-      "sfxCues": "Foley langkah dan kain; efek ketegangan hanya melalui desain suara halus.",
-      "foley": "Foley langkah dan kain; efek ketegangan hanya melalui desain suara halus.",
-      "mix": "Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
-      "transition": "End beat pada ekspresi Pangeran untuk mengantar konflik episode berikutnya.",
-      "narration": "Ketika mendengar jawaban Ratu, Pangeran Empang Kuala tersulut amarah. Ketegangan pun mulai tumbuh.",
+      "ambience": "Ambience balairung Empang Kuala; ruang luas, tenang, dengan gema alami yang lembut.",
+      "sfxCues": "Foley langkah kedatangan dan gerak kain saat Utusan memberi hormat.",
+      "foley": "Foley langkah kedatangan dan gerak kain saat Utusan memberi hormat.",
+      "mix": "Dialog Utusan menjadi foreground dan jelas. BGM diturunkan 6–10 dB di bawah dialog; ambience tetap rendah; Foley hanya mengikuti gerak yang terlihat. Narasi Charon terpisah untuk CapCut. Hindari clipping.",
+      "transition": "Cut ke close-up Pangeran setelah mendengar jawaban Ratu.",
+      "narration": "Setibanya di Empang Kuala, Utusan menyampaikan jawaban Ratu kepada Pangeran.",
       "characterNames": [
         "Pangeran Empang Kuala",
         "Utusan Pangeran"
       ],
       "voiceCharacterNames": [
-        "Utusan Pangeran",
+        "Utusan Pangeran"
+      ],
+      "narrationVoice": "Charon",
+      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus"
+    },
+    {
+      "number": 20,
+      "duration": 10,
+      "title": "AMARAH PANGERAN",
+      "visual": "Close-up Pangeran Empang Kuala setelah mendengar laporan Utusan. Pangeran wajib mengenakan busana merah marun tua/burgundy bersulam emas sesuai potret marun resmi, dengan wajah, rambut, penutup kepala, dan aksesori yang sama. Ekspresinya berubah dari terkendali menjadi marah, tetapi ia tetap berada di tempatnya. Jangan menambah tindakan kekerasan, tokoh, atau peristiwa yang tidak tercantum dalam Master Storyline.",
+      "shot": "Close-up frontal sedikit low angle pada wajah Pangeran; sisakan ruang latar balairung yang lembut dan tidak mengganggu.",
+      "motion": "Slow push-in pada perubahan ekspresi Pangeran; gerakan minimal, terkendali, dan berwibawa.",
+      "lighting": "Cahaya interior lebih kontras namun tetap naturalistik; marun Pangeran dan hijau tua Utusan tetap jelas dan tidak tertukar.",
+      "dialogue": "Pangeran Empang Kuala (Alnilam): “Berani benar mereka menolak pinangan beta!”",
+      "sfx": "Sound design ketegangan sangat halus melalui penurunan ambience; tanpa hentakan atau efek fantasi.",
+      "music": "",
+      "bgm": "Cue F — Kembali dan Amarah: kembalikan denyut gendang rendah dan lapisan sinematik rendah secara bertahap; pertahankan identitas motif, lalu akhiri dengan kadensa menggantung atau jeda tegas untuk cliffhanger. Musik harus mengikuti satu komposisi master berkesinambungan untuk klip 01–20; musik final disatukan pada satu track di CapCut. Instrumen tradisi dipakai sebagai palet kreatif, bukan klaim rekonstruksi ansambel sejarah.",
+      "ambience": "Ambience balairung Empang Kuala; suasana hening menahan ketegangan.",
+      "sfxCues": "Sound design ketegangan sangat halus melalui penurunan ambience; tanpa hentakan atau efek fantasi.",
+      "foley": "Gerak kain kecil saat Pangeran menegang, hanya jika tampak pada gambar.",
+      "mix": "Dialog Pangeran menjadi foreground; BGM diturunkan 6–10 dB selama dialog lalu naik perlahan pada jeda akhir. Ambience rendah, Foley sangat halus, headroom aman. Narasi Charon terpisah untuk CapCut.",
+      "transition": "Akhiri pada ekspresi Pangeran dan kadensa musik menggantung sebagai jembatan ke konflik Episode 3.",
+      "narration": "Jawaban itu membangkitkan amarah Pangeran Empang Kuala dan membuka jalan bagi konflik berikutnya.",
+      "characterNames": [
+        "Pangeran Empang Kuala"
+      ],
+      "voiceCharacterNames": [
         "Pangeran Empang Kuala"
       ],
       "narrationVoice": "Charon",
@@ -547,6 +548,10 @@
     "Dialog pada klip 01, 03, 08, 09, 10, 15, 17, 18, dan 20 telah disusun sebagai DRAF DIALOG Bahasa Melayu Pesisir; belum berstatus disetujui produser.",
     "Voice mapping dialog: Ratu Cik Sima—Gacrux; Pangeran Empang Kuala—Alnilam; Utusan Pangeran—Rasalgethi. voiceCharacterNames hanya memuat karakter yang berbicara pada klip tersebut.",
     "Musik Episode 2 mengikuti dokumen PUTRI-TUJUH-EPISODE-2-MASTER-AUDIO-BIBLE.md. Gambus, rebab, gendang Melayu/bebano, gedombak, gong/tetawak, dan aksen nafiri/serunai adalah palet kreatif yang perlu disetujui, bukan klaim satu ansambel historis.",
-    "Episode 2 menjadi baseline produksi untuk episode berikutnya; Episode 1 tetap arsip dan tidak menjadi template."
+    "Episode 2 menjadi baseline produksi untuk episode berikutnya; Episode 1 tetap arsip dan tidak menjadi template.",
+    "Storyline dan judul 20 klip telah diselaraskan kembali dengan outline Episode 2 yang tersimpan pada workspace recovery 2026-11-29.",
+    "KLIP 02 hanya memperlihatkan tepak sirih tertutup; pengungkapan tujuh combol ditahan sampai KLIP 12 agar tidak terjadi pengulangan/reveal terlalu awal.",
+    "KLIP 18 menjadi keberangkatan Utusan, KLIP 19 kedatangan dan penyampaian kabar kepada Pangeran, KLIP 20 reaksi amarah Pangeran. Pembagian ini mengikuti urutan Master Storyline.",
+    "Voice mapping tiap klip tetap berbasis nama karakter; aplikasi akan mengubah nama menjadi characterIds dan voiceCharacterIds saat impor."
   ]
 }
