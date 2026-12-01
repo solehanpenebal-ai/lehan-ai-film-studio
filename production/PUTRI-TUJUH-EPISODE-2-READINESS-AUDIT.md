@@ -14,8 +14,8 @@
 - Exactly 20 clips, numbered 1–20, each 10 seconds; total runtime 200 seconds / 3 minutes 20 seconds.
 - All 20 clip titles now match the recovered approved Episode 2 outline in the 29 November workspace backup.
 - The package preserves the required causal sequence: Pangeran's command → tepak preparation → envoy's mandate and departure → journey and arrival → pinangan → tepak received → seven combol revealed → one largest combol with pinang/gambir and six empty combol → Ratu explains eldest-daughter-first custom → Utusan returns → reports to Pangeran → Pangeran becomes angry.
-- Clip 02 now shows the tepak closed; the seven-combol reveal is reserved for Clip 12.
-- Clips 18–20 are correctly separated: Utusan leaves (18), arrives and reports to Pangeran (19), Pangeran reacts in anger (20).
+- Clips 02 and 11 now explicitly keep the tepak closed; the seven-combol reveal is reserved for Clip 12.
+- Clips 18–20 are correctly separated: Utusan leaves (18), arrives and reports to Pangeran (19), Pangeran reacts in anger (20). Clip 18's shot was corrected to show only the departing Utusan, matching its visual description.
 - Clip 15 shows only Ratu Cik Sima and Utusan Pangeran; it does not replace the adat explanation with a group shot of the seven princesses.
 
 ## 2. Dialogue, narration, and voice mapping
@@ -25,6 +25,7 @@
 - Character voice presets from the historical project record: Ratu Cik Sima — Gacrux; Pangeran Empang Kuala — Alnilam; Utusan Pangeran — Rasalgethi; narrator — Charon.
 - The app's safe package importer maps `characterNames` and `voiceCharacterNames` to the active project's own character IDs; it does not trust hard-coded IDs from another workspace. The prompt engine includes exact assigned dialogue, mapped speaker presets, ambience, SFX, Foley, BGM continuity cue, and the selected Ingredient/Frame-to-Video method. For Episode 2 onward, Google Flow generates assigned dialogue and scene sound only; Charon narration and the continuous master BGM are added in CapCut.
 - The prompt engine now reads `voiceCharacterIds` for speaking-character voice mapping. Narrator Charon remains excluded from Google Flow and is recorded separately for CapCut. Speaker framing has been corrected on Clips 09, 10, and 17 so the assigned speaker's face is visible during the line; no dialogue line is paired with a shot that explicitly forbids lip-sync.
+- The global PUTRI TUJUH Master Bible default and the one-time local migration were corrected: Episode 2 onward uses assigned character dialogue plus scene ambience/SFX/Foley in Google Flow; Charon narration and the continuous master BGM remain in CapCut. This removes the contradictory older all-silent rule from existing saved workspaces when the app next loads.
 - All proposed lines are drafts, not producer-approved final dialogue. Perform a voice audition and timing check before final recording.
 
 ## 3. Audio, music, and sound design
@@ -98,12 +99,21 @@ These changes are on the PR branch only. They are not yet merged into the main b
 | Utusan green costume reference | HOLD | Green outfit candidate generated; face identity comparison and live-library upload remain required |
 | Tepak sirih / seven-combol prop | BLOCKED | Relevant backup assets remain pending verification |
 | Palace / gate / balairung references | PARTIAL | Historical assets pending verification |
-| Google Flow handoff | MANUAL | App does not upload reference images automatically; prompts now include dialogue/scene sound and render method |
+| Google Flow handoff | MANUAL | App does not upload reference images automatically; prompts now include dialogue/scene sound and render method. Twelve clips use Ingredient to Video and eight use Frame-to-Frame with a named source frame. |
 | Android runtime / import | NOT VERIFIED | Must test on Oppo Reno 14 5G after importing |
-| GitHub CI / JavaScript syntax | NOT VERIFIED | No current-head status or workflow run was returned by the available GitHub checks |
+| GitHub CI / JavaScript syntax | NOT VERIFIED | No current-head status or workflow run was returned by the available GitHub checks; source-level workflow conflict was corrected but not runtime-tested |
 | Final render QC | NOT STARTED | Render one test clip only after visual gates pass |
 
-## 8. Release gates
+## 8. Latest source-level corrections
+
+- Global Master Bible language rules no longer state that all Episode 2 audio is silent or CapCut-only.
+- The local migration now detects and replaces the obsolete all-silent Master Bible rule instead of reintroducing it.
+- Utusan dark-green/gold wardrobe is explicitly repeated in Clips 01, 03, 04, 05, 07–12, and 15–19 where visible; Pangeran remains maroon.
+- Clip 07 uses Ingredient to Video because Clip 06 is an empty palace establishing shot and contains no Utusan frame to continue from.
+- Narration length is 10–15 words in all 20 clips, within the proposed 10–16-word pacing target.
+- The revised Master Character Sheet image candidate has been generated with the Utusan in dark green/gold. It is not yet an approved identity reference: compare the face with the original Utusan anchor before using it, and do not treat image generation as proof of exact facial preservation.
+
+## 9. Release gates
 
 Do not mark Episode 2 as ready for batch rendering until:
 1. The Utusan green costume candidate is compared against the original face anchor, approved, and saved in the live Reference Library.
