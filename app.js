@@ -742,6 +742,17 @@ $('#importEpisodePackageFile').onchange=async e=>{
    if(Number(c.number)!==i+1||Number(c.duration)!==10||!String(c.title||'').trim())throw new Error('Validasi gagal pada klip '+String(i+1).padStart(2,'0')+'. Paket harus memiliki nomor 01–20, judul, dan durasi 10 detik.');
    if(c.characterNames!==undefined&&!Array.isArray(c.characterNames))throw new Error('Daftar karakter pada klip '+(i+1)+' tidak valid.');
    if(c.voiceCharacterNames!==undefined&&!Array.isArray(c.voiceCharacterNames))throw new Error('Daftar voice mapping pada klip '+(i+1)+' tidak valid.');
+   const required=['visual','shot','motion','lighting','transition','narration','narrationVoice','narrationLanguage','renderMethod','bgm','ambience','sfx','foley','mix'];
+   const missing=required.filter(key=>!String(c[key]??'').trim());
+   if(missing.length)throw new Error('Klip '+String(i+1).padStart(2,'0')+' belum lengkap: '+missing.join(', ')+'. Impor dibatalkan; lengkapi paket produksi terlebih dahulu.');
+   if(c.narrationVoice!=='Charon')throw new Error('Klip '+String(i+1).padStart(2,'0')+' harus menggunakan narator Charon untuk rekaman terpisah di CapCut.');
+   if(!['Ingredient to Video','Frame-to-Frame'].includes(c.renderMethod))throw new Error('Metode render klip '+String(i+1).padStart(2,'0')+' tidak dikenali.');
+   if(c.renderMethod==='Frame-to-Frame'&&!String(c.frameReference||'').trim())throw new Error('Klip '+String(i+1).padStart(2,'0')+' membutuhkan referensi frame sumber.');
+   const speakers=Array.isArray(c.voiceCharacterNames)?c.voiceCharacterNames:[];
+   if(String(c.dialogue||'').trim()){
+    if(speakers.length!==1)throw new Error('Dialog klip '+String(i+1).padStart(2,'0')+' harus memiliki tepat satu voice preset karakter.');
+    if(!(c.characterNames||[]).includes(speakers[0]))throw new Error('Speaker dialog klip '+String(i+1).padStart(2,'0')+' tidak tercantum sebagai karakter dalam adegan.');
+   }else if(speakers.length)throw new Error('Klip '+String(i+1).padStart(2,'0')+' memiliki voice mapping tanpa dialog.');
   }
   const target=project();
   if(!target||!/putri tujuh/i.test(target.name||''))throw new Error('Pilih proyek PUTRI TUJUH yang akan menerima paket, lalu ulangi impor. Proyek lain tidak disentuh.');
