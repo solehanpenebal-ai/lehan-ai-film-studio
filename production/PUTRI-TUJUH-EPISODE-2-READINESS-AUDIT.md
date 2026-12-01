@@ -64,7 +64,7 @@ The inspected backup reports:
 - 11 reference assets marked **Disetujui sebagai acuan**, 22 marked **Menunggu verifikasi**, and 1 marked **Konsep**.
 - The backup audit reports 33 image references in memory but 24 persisted image references, and warns that counts differ.
 - The main PUTRI TUJUH project has 12 character records (11 visual characters plus narrator), 20 Episode 1 clip records, and an Episode 2 record with status `story_approved`; it does not contain the new Episode 2 production clips in that historical snapshot.
-- The 11 individual visual character reference cards are present in the historical library, but the composite Master Character Sheet Revisi 02 is still marked **Menunggu verifikasi** because the Pangeran panel shows the old green costume. The corrected maroon Pangeran portrait is the controlling visual reference for him.
+- The historical backup reports the composite Master Character Sheet Revisi 02 as **Menunggu verifikasi** in the Reference Library. The image supplied in this conversation shows Pangeran Empang Kuala in maroon; the earlier audit's claim that the Pangeran panel was green was incorrect and is withdrawn. Verify the live Library status and use the approved maroon Pangeran portrait as the controlling face/costume reference.
 - Tepak sirih and seven-combol reference assets are marked **Menunggu verifikasi**. They must be checked against the locked prop rule before rendering.
 - Several palace, gate, balairung, and environment references are also marked **Menunggu verifikasi** or **Konsep**.
 
