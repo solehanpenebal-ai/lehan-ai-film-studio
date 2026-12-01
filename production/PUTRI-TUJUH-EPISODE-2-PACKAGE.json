@@ -5,7 +5,7 @@
   "episode": {
     "number": 2,
     "title": "Pinangan dari Negeri Seberang",
-    "status": "planning",
+    "status": "story_approved",
     "synopsis": "Pangeran Empang Kuala mengutus pembawa pinangan ke Kerajaan Seri Bunga Tanjung untuk meminang Mayang Sari. Utusan membawa tepak sirih kebesaran. Dalam prosesi adat, tujuh combol melambangkan tujuh putri: enam combol kosong dan satu combol terbesar berisi pinang dan gambir. Ratu Cik Sima menjelaskan bahwa adat mendahulukan putri tertua sehingga Mayang Sari tidak dapat langsung dipinang. Utusan menerima jawaban tersebut dan kembali ke Empang Kuala. Ketika kabar itu disampaikan, Pangeran Empang Kuala marah; peristiwa ini menjadi jembatan konflik Episode 3.",
     "masterStoryline": "MASTER STORYLINE PUTRI TUJUH — EPISODE 2: PINANGAN DARI NEGERI SEBERANG. 20 klip × 10 detik = 200 detik (3 menit 20 detik). Alur yang telah disepakati: perintah Pangeran → persiapan dan keberangkatan utusan → kedatangan di Kerajaan Seri Bunga Tanjung → penyampaian pinangan → penyerahan tepak sirih → tujuh combol sebagai lambang tujuh putri (enam combol kosong dan satu combol terbesar berisi pinang dan gambir) → penjelasan Ratu bahwa adat mendahulukan putri tertua sehingga Mayang Sari tidak dapat langsung dipinang → utusan menerima jawaban dan pulang → jawaban disampaikan kepada Pangeran → Pangeran marah sebagai jembatan konflik Episode 3. Urutan dan ketentuan adat ini dikunci. Jangan membuat Ratu langsung menerima pinangan untuk Mayang Sari.",
     "outline": "KLIP 01 — PERINTAH PANGERAN\nKLIP 02 — PERSIAPAN TEPAK SIRIH\nKLIP 03 — AMANAH UTUSAN\nKLIP 04 — KEBERANGKATAN UTUSAN\nKLIP 05 — PERJALANAN KE SERI BUNGA TANJUNG\nKLIP 06 — KERAJAAN SERI BUNGA TANJUNG\nKLIP 07 — DI GERBANG ISTANA\nKLIP 08 — UTUSAN MENGHADAP RATU\nKLIP 09 — SAMBUTAN KERAJAAN\nKLIP 10 — PENYAMPAIAN PINANGAN\nKLIP 11 — TEPAK SIRIH DITERIMA\nKLIP 12 — TUJUH COMBOL\nKLIP 13 — COMBOL TERBESAR\nKLIP 14 — ENAM COMBOL KOSONG\nKLIP 15 — ADAT PUTRI TERTUA\nKLIP 16 — UTUSAN MEMAHAMI JAWABAN\nKLIP 17 — JAWABAN RATU\nKLIP 18 — UTUSAN KEMBALI\nKLIP 19 — KABAR TIBA DI NEGERI PANGERAN\nKLIP 20 — AMARAH PANGERAN",
@@ -553,6 +553,7 @@
     "Storyline dan judul 20 klip telah diselaraskan kembali dengan outline Episode 2 yang tersimpan pada workspace recovery 2026-11-29.",
     "KLIP 02 hanya memperlihatkan tepak sirih tertutup; pengungkapan tujuh combol ditahan sampai KLIP 12 agar tidak terjadi pengulangan/reveal terlalu awal.",
     "KLIP 18 menjadi keberangkatan Utusan, KLIP 19 kedatangan dan penyampaian kabar kepada Pangeran, KLIP 20 reaksi amarah Pangeran. Pembagian ini mengikuti urutan Master Storyline.",
-    "Voice mapping tiap klip tetap berbasis nama karakter; aplikasi akan mengubah nama menjadi characterIds dan voiceCharacterIds saat impor."
+    "Voice mapping tiap klip tetap berbasis nama karakter; aplikasi akan mengubah nama menjadi characterIds dan voiceCharacterIds saat impor.",
+    "Status episode: STORY_APPROVED berdasarkan Master Storyline pada backup workspace 29 November 2026. Status produksi keseluruhan tetap DEVELOPMENT-DRAFT sampai draf dialog/narasi/musik disetujui dan referensi visual diverifikasi."
   ]
 }
