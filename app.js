@@ -599,7 +599,7 @@ function buildPrompt(c,p){
    'Body / posture: '+profile.body,
    'EPISODE '+episode+' COSTUME LOCK: '+costume,
    'Accessories: '+profile.accessories,
-   'Visual description: '+(profile.consolidated||x.visual||'Follow official character reference.'),
+   'Visual description: '+(isApprovedEpisodeCostumeOverride(x,episode)?'EPISODE 2 VISUAL OVERRIDE: Utusan Pangeran memakai busana kerajaan Melayu HIJAU TUA dengan sulaman emas. Deskripsi kostum dasar/arsip Episode 1 tidak berlaku untuk adegan ini. Wajah, rambut, postur, dan identitas tetap mengikuti referensi wajah resmi Master Character Sheet Revisi 02.':(profile.consolidated||x.visual||'Follow official character reference.')) ,
    'Continuity rules: '+(x.rules||'Pertahankan identitas wajah, usia tampak, rambut, postur, busana dasar, dan aksesori sesuai Master Character Sheet Revisi 02. Terapkan perubahan kostum hanya jika ditetapkan pada kolom kostum episode dan referensi yang disetujui.'),
    ...(prince?['MASTER CHARACTER SHEET REVISI 02 — HARD COSTUME LOCK: Pangeran Empang Kuala wajib memakai busana merah marun tua/burgundy bersulam emas mewah. Penutup kepala kerajaan emas dengan permata hijau di bagian depan dan ikat pinggang emas berornamen sesuai potret marun resmi. Pertahankan wajah, rambut hitam sebahu, kumis dan janggut tipis persis sesuai acuan.','NEGATIVE COSTUME LOCK: jangan gunakan busana hijau, hijau kehitaman, teal, biru, atau warna lain pada pakaian Pangeran. Warna hijau hanya milik Jin Hulu Sungai Umai pada sheet karakter; bukan Pangeran.'] : []),
    'Reference priority: front reference controls face identity; Episode '+episode+' costume reference controls clothing only. Costume reference must never replace or alter the face.',
