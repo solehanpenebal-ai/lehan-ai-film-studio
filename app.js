@@ -19,7 +19,7 @@ function repairJinHuluSungaiUmaiLocalData(data){let changed=0;const canonical=ch
 function repairUtusanPangeranLocalData(data){
  let changed=0;
  const maroon='Busana kerajaan Melayu merah marun tua dengan sulaman dan motif songket emas, serta destar marun bermotif emas, sesuai Master Character Sheet Revisi 02.';
- const green='Busana kerajaan Melayu berwarna hijau untuk Episode 2, sesuai keputusan produksi yang telah disetujui. Pertahankan potongan, bahan, motif, dan aksesori hanya sesuai referensi visual resmi Episode 2; identitas wajah, rambut, dan postur tetap sama.';
+ const green='Busana kerajaan Melayu berwarna hijau tua bersulam emas untuk Episode 2 dan seluruh episode berikutnya, sesuai keputusan produksi yang telah disetujui. Pertahankan potongan, bahan, motif, dan aksesori hanya sesuai referensi visual resmi Episode 2; identitas wajah, rambut, dan postur tetap sama.';
  const wrongBase=v=>/(?:busana|pakaian|kostum|jubah)[^.;]{0,120}(?:hijau|kehijauan|green|teal)|(?:tanjak|destar|songket) hijau/i.test(String(v||''));
  const hasGreenEpisode2=v=>{const t=String(v||'');return /(?:busana|pakaian|kostum|jubah)[^.;]{0,120}(?:hijau|green)/i.test(t)&&!/(?:jangan|dilarang|bukan|tidak boleh)[^.;]{0,50}(?:hijau|green)/i.test(t);};
  const hasMaroon=v=>/(marun|burgundy|merah tua)/i.test(String(v||''));
@@ -34,7 +34,7 @@ function repairUtusanPangeranLocalData(data){
    c.visual='Laki-laki Melayu dewasa dengan wajah tegas, rambut hitam sebahu, kumis dan janggut tipis. Busana Episode 1 marun tua bersulam emas; busana Episode 2 hijau sesuai referensi visual episode. Wajah, rambut, dan postur wajib mengikuti potret resmi Utusan Pangeran pada Master Character Sheet Revisi 02.';
    changed++;
   }
-  const rules='HARD IDENTITY LOCK: wajah, rambut, kumis, janggut, usia tampak, dan postur mengikuti potret resmi Utusan Pangeran. COSTUME BY EPISODE: Episode 1 menggunakan busana kerajaan Melayu merah marun tua bersulam emas; Episode 2 menggunakan busana kerajaan Melayu hijau sesuai keputusan produksi dan referensi visual Episode 2. Jangan menukar warna antar-episode. Detail aksesori dan destar mengikuti referensi resmi masing-masing episode.';
+  const rules='HARD IDENTITY LOCK: wajah, rambut, kumis, janggut, usia tampak, dan postur mengikuti potret resmi Utusan Pangeran. COSTUME BY EPISODE: Episode 1 yang sudah diproduksi tetap menjadi arsip visual dan tidak diubah; mulai Episode 2 dan seterusnya, Utusan memakai busana kerajaan Melayu hijau tua bersulam emas sesuai keputusan produksi. Jangan menukar warna antar-episode. Detail aksesori dan destar mengikuti referensi resmi masing-masing episode.';
   if(String(c.rules||'')!==rules){c.rules=rules;changed++;}
   if(!String(c.accessories||'').trim()){
    c.accessories='Aksesori dan destar mengikuti referensi visual resmi Utusan Pangeran untuk episode yang sedang diproduksi. Tepak sirih atau kotak hantaran hanya properti adegan penyerahan pinangan sesuai storyboard.';
@@ -66,10 +66,10 @@ function getProjectEpisodes(p){
  if(!Array.isArray(p.episodes)){
   const d=p.storyDevelopment||{},byNumber=new Map();
   (p.clips||[]).forEach(c=>{const n=Math.max(1,Number(c.episodeNumber)||1);if(!byNumber.has(n))byNumber.set(n,{id:'episode-'+n,number:n,title:c.episodeTitle||('Episode '+n),synopsis:'',masterStoryline:'',outline:'',status:'planning',notes:''});});
-  if(!byNumber.has(1))byNumber.set(1,{id:'episode-1',number:1,title:'Episode 1',synopsis:'',masterStoryline:'',outline:'',status:'planning',notes:''});
+  
   const first=byNumber.get(1);
   if(d.episodeNumber&&d.episodeTitle&&d.episodeNumber!==1&&!byNumber.has(Number(d.episodeNumber)))byNumber.set(Number(d.episodeNumber),{id:'episode-'+d.episodeNumber,number:Number(d.episodeNumber),title:d.episodeTitle,synopsis:'',masterStoryline:'',outline:'',status:'planning',notes:''});
-  const active=byNumber.get(Number(d.episodeNumber)||1)||first;
+  const active=byNumber.get(Number(d.episodeNumber)||2)||byNumber.get(2)||[...byNumber.values()].find(x=>x.status!=='archived')||first;
   active.outline=d.episodeOutline||'';
   active.masterStoryline=d.episodeMasterStoryline||'';
   active.synopsis=d.episodeSynopsis||'';
@@ -77,12 +77,14 @@ function getProjectEpisodes(p){
   p.episodes=[...byNumber.values()].sort((x,y)=>x.number-y.number);
   save();
  }
+ const archivedOne=p.episodes.find(x=>Number(x.number)===1);
+ if(archivedOne&&archivedOne.status!=='archived'){archivedOne.status='archived';save();}
  return p.episodes;
 }
 function storyStudio(p){
  if(!p)return empty('Pilih proyek','Buat atau pilih proyek terlebih dahulu.');
  const d=p.storyDevelopment||{},episodes=getProjectEpisodes(p);
- if(!episodes.some(x=>x.id===editingEpisodeId))editingEpisodeId=episodes[0]?.id||null;
+ if(!episodes.some(x=>x.id===editingEpisodeId))editingEpisodeId=(episodes.find(x=>x.number===2)||episodes.find(x=>x.status!=='archived')||episodes[0])?.id||null;
  const active=episodes.find(x=>x.id===editingEpisodeId)||episodes[0];
  const cards=episodes.map(ep=>{
   const count=(p.clips||[]).filter(c=>(Number(c.episodeNumber)||1)===ep.number).length;
@@ -465,7 +467,7 @@ function engines(){return `${head('AI CONNECTIVITY','AI Engine','Pilih alur kerj
 function empty(title,desc){return `<div class="empty"><strong>${title}</strong>${desc}</div>`}
 function isPrinceEmpang(x){return /pangeran empang kuala/i.test(String(x?.name||''))||String(x?.voice||'').toLowerCase()==='alnilam';}
 function isUtusanPangeran(x){return /utusan pangeran/i.test(String(x?.name||''))||String(x?.voice||'').toLowerCase()==='rasalgethi';}
-function isApprovedEpisodeCostumeOverride(x,episode){return Number(episode)===2&&isUtusanPangeran(x);}
+function isApprovedEpisodeCostumeOverride(x,episode){return Number(episode)>=2&&isUtusanPangeran(x);}
 function episodeCostumeFor(x,episode){
  if(isPrinceEmpang(x))return 'WAJIB: busana kerajaan Melayu MERAH MARUN TUA / BURGUNDY dengan sulaman emas mewah, sesuai potret marun resmi. Tidak ada variasi warna kostum Pangeran antar episode. Penutup kepala kerajaan berwarna emas dengan permata hijau di bagian depan, serta ikat pinggang emas berornamen sesuai potret marun resmi.';
  if(isApprovedEpisodeCostumeOverride(x,episode))return 'WAJIB KONTINUITAS SELURUH FILM: Utusan Pangeran memakai busana kerajaan Melayu HIJAU TUA dengan sulaman emas. Keputusan produksi menetapkan hijau tua sebagai warna kostum Utusan untuk seluruh episode; jangan gunakan busana merah marun pada Utusan. Pertahankan wajah, rambut, postur, identitas, aksesori dasar, dan voice mapping Rasalgethi sesuai Master Character Sheet Revisi 02. Keputusan kostum ini adalah addendum kontinuitas produksi dan tidak mengubah Master Character Sheet Revisi 02. Aset render Episode 1 yang sudah selesai tetap tidak diubah atau dirender ulang.';
@@ -485,7 +487,7 @@ function cleanSceneTextForPrompt(value){
 }
 function buildPrompt(c,p){
  const episodeNumber=Number(c.episodeNumber)||1;
- const episodeTwoAudio=episodeNumber===2&&/putri tujuh/i.test(p.name||'');
+ const episodeTwoAudio=episodeNumber>=2&&/putri tujuh/i.test(p.name||'');
  const b=normalizeBible(p),chars=p.characters||[];
  const selected=(c.characterIds||[]).map(id=>chars.find(x=>x.id===id)).filter(Boolean);
  const visualChars=selected.filter(x=>!isNarrator(x));
@@ -516,12 +518,12 @@ function buildPrompt(c,p){
  'PROJECT: '+p.name,
  'WORKSPACE: '+(p.workspaceType==='lpp'?'LPP STUDIO — obey this project’s approved LPP Master Bible and character canon only.':'CREATOR STUDIO — obey only this project’s own approved creative bible; do not import LPP story, characters, dialect, or visual canon.'),
  episodeTwoAudio
- ? 'WORKFLOW LOCK — EPISODE 2 ONLY: Google Flow generates scene visuals WITH assigned character dialogue, music/BGM, ambience, action SFX, Foley, sound design, mixing and transitions. EXCLUDE narrator Charon narration completely; narrator text is supplied in a separate storyboard field and added later through Narrator Studio/CapCut. Never generate narrator voice-over or narrator lip-sync.'
+ ? 'WORKFLOW LOCK — EPISODE 2 AND ALL SUBSEQUENT EPISODES: Google Flow generates scene visuals WITH assigned character dialogue, music/BGM, ambience, action SFX, Foley, sound design, mixing and transitions. EXCLUDE narrator Charon narration completely; narrator text is supplied in a separate storyboard field and added later through Narrator Studio/CapCut. Never generate narrator voice-over or narrator lip-sync.'
  : 'WORKFLOW LOCK — EPISODE 1 / OTHER EPISODES: render visual-only silent footage. Do not generate speech, dialogue, narration, voice-over, music, ambience, SFX, Foley or any audio. Do not animate lip-sync for spoken content. Keep all audio in the separately approved workflow.',
  '', 'A. APPROVED PROJECT CANON',
  'Setting: '+(b.setting||'Not specified.'),
  'Visual style / format: '+(b.visualStyle||'Not specified.'),
- 'Language and dialogue canon: '+(episodeTwoAudio ? 'EPISODE 2 OVERRIDE: assigned character dialogue, when explicitly supplied in this clip, must use Bahasa Melayu Pesisir and the official Master Character Sheet Revisi 02 voice mapping. Narrator Charon is excluded from Google Flow and added separately in CapCut. This Episode 2 rule overrides any legacy silent-visual wording in the default Master Bible; it does not change Episode 1.' : 'For this episode, use the approved episode-specific workflow. Do not infer or import Episode 2 dialogue/audio rules.'),
+ 'Language and dialogue canon: '+(episodeTwoAudio ? 'EPISODE 2-ONWARD STANDARD: assigned character dialogue, when explicitly supplied in this clip, must use Bahasa Melayu Pesisir and the official Master Character Sheet Revisi 02 voice mapping. Narrator Charon is excluded from Google Flow and added separately in CapCut. This Episode 2 rule overrides any legacy silent-visual wording in the default Master Bible; it does not change Episode 1.' : 'For this episode, use the approved episode-specific workflow. Do not infer or import Episode 2 dialogue/audio rules.'),
  'Global continuity rules: '+(b.continuity||'Not specified.'),
  '', 'B. SCENE IDENTIFICATION',
  'Episode '+(c.episodeNumber||1)+': '+(c.episodeTitle||'Episode '+(c.episodeNumber||1)),
@@ -539,7 +541,7 @@ function buildPrompt(c,p){
  '', 'F. REFERENCE IMAGE HANDOFF — MANUAL',referenceHandoff,
  'This workspace does not transmit images to Google Flow. Attach the approved reference files yourself before rendering. Never claim a reference is attached when it is not.',
  '', ...(episodeTwoAudio ? [
- 'G. GOOGLE FLOW SCENE AUDIO — EPISODE 2 ONLY; NARRATOR EXCLUDED',
+ 'G. GOOGLE FLOW SCENE AUDIO — EPISODE 2 AND ALL SUBSEQUENT EPISODES; NARRATOR EXCLUDED',
  'CHARACTER DIALOGUE: '+((c.dialogue||'').trim()||'No dialogue is assigned to this clip. Do not invent speech, vocalizations, laughter, or extra speakers.')+' Use only selected on-screen speaking characters and official voice mapping. Dialogue language: Bahasa Melayu Pesisir. Preserve exact wording; do not paraphrase. Natural mouth movement/lip-sync only for assigned speaking characters.',
  'CHARACTER VOICE MAPPING: '+(visualChars.map(x=>x.name+' — voice preset '+(x.voice||'not specified')).join('; ')||'No speaking character assigned; do not invent voices.'),
  'BACKGROUND MUSIC / BGM: '+((c.bgm||c.music||'').trim()||'Maintain the approved Episode 2 musical identity and continuity. Do not invent or specify a theme name, motif, tempo, tonal center, instruments, or arrangement until the producer approves a music brief. For exact continuity across separate renders, use one continuous approved master music track in CapCut.'),
@@ -587,7 +589,7 @@ function deriveSceneAudio(c){
 function buildAudioPrompt(c,p){
  const chars=p.characters||[],b=normalizeBible(p);
  const episodeNumber=Number(c.episodeNumber)||1;
- const episodeTwoAudio=episodeNumber===2&&/putri tujuh/i.test(p.name||'');
+ const episodeTwoAudio=episodeNumber>=2&&/putri tujuh/i.test(p.name||'');
  const selectedVoice=(c.voiceCharacterIds||[]).map(id=>chars.find(x=>x.id===id)).filter(Boolean);
  const selectedVisual=(c.characterIds||[]).map(id=>chars.find(x=>x.id===id)).filter(Boolean);
  const voiceChars=[...new Map([...selectedVoice,...selectedVisual].filter(x=>!isNarrator(x)).map(x=>[x.id,x])).values()];
