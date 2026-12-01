@@ -52,7 +52,7 @@ A lower-level prompt must never silently override a higher-level source. When so
 - Do not infer individual costume colors or facial details from a generic group description.
 
 ### Voice identity
-- Narrator: Charon. Narration is separate and added in CapCut; never send Charon narration or narrator lip-sync to Google Flow.
+- Narrator: Charon. Narration is separate and added in CapCut; never send separate narration (voice to be selected) or narrator lip-sync to Google Flow.
 - Ratu Cik Sima: Gacrux.
 - Pangeran Empang Kuala: Alnilam.
 - Utusan Pangeran: Rasalgethi.
@@ -73,8 +73,8 @@ The approved production workflow, character voice mapping, dialogue language, so
 - Structure: 20 clips, numbered 01–20, each 10 seconds; total 200 seconds (3 minutes 20 seconds).
 - Character dialogue for Episode 2 onward: Bahasa Melayu Pesisir, only when an exact approved line is present in the clip's dialogue field.
 - Do not invent dialogue, vocalizations, laughter, off-screen speakers, or lip-sync beyond the exact assigned on-screen speaker line.
-- For Episode 2 onward, Google Flow renders the visuals with only the exact assigned character dialogue, mapped character voice, scene ambience, SFX, and Foley. Charon narration and one continuous master BGM are added in CapCut; CapCut also performs final mix and replaces any failed generated dialogue or scene-audio take.
-- Charon narration is excluded from Google Flow and added separately in CapCut for Episode 2 onward.
+- For Episode 2 onward, Google Flow renders the visuals with only the exact assigned character dialogue, mapped character voice, scene ambience, SFX, and Foley. separate narration (voice to be selected) and one continuous master BGM are added in CapCut; CapCut also performs final mix and replaces any failed generated dialogue or scene-audio take.
+- separate narration (voice to be selected) is excluded from Google Flow and added separately in CapCut for Episode 2 onward.
 - Keep one approved musical identity across clips 01–20. Until the producer approves a musical brief, do not invent or claim a named theme, motif, tempo, tonal center, instrumentation, or arrangement.
 - Separate 10-second renders cannot guarantee waveform-identical music continuity. For exact musical continuity, use one approved continuous master music track in CapCut and duck it under dialogue as needed.
 - Use 16:9 framing for every clip.
@@ -106,7 +106,7 @@ Every final clip prompt must contain:
 3. Character face/identity lock and correct costume lock.
 4. Camera composition, camera movement, visible action, lighting, and end-frame/transition.
 5. Manual image-reference handoff list: official face image first; separate costume image only where required.
-6. Include exact dialogue and mapped voice preset only for assigned on-screen speakers; include scene ambience, SFX, and Foley cues. Exclude Charon narration, narrator voice-over, and subtitles from Google Flow. Keep the continuous master BGM and Charon narration for CapCut.
+6. Include exact dialogue and mapped voice preset only for assigned on-screen speakers; include scene ambience, SFX, and Foley cues. Exclude separate narration (voice to be selected), narrator voice-over, and subtitles from Google Flow. Keep the continuous master BGM and separate narration (voice to be selected) for CapCut.
 7. Approved BGM continuity instruction.
 8. Scene ambience, action SFX, Foley, sound design, mixing, and transition.
 9. Narrator exclusion.
@@ -143,7 +143,7 @@ A clip is **READY TO RENDER** only when all applicable checks pass:
 - Dialogue is approved and in Bahasa Melayu Pesisir, or explicitly absent.
 - Voice mapping matches the approved character.
 - Audio cues do not invent unsupported sounds or musical details.
-- Charon narration and the continuous master BGM are excluded from Google Flow and added in CapCut. Assigned character dialogue and scene ambience/SFX/Foley are generated in Google Flow only when explicitly cued.
+- separate narration (voice to be selected) and the continuous master BGM are excluded from Google Flow and added in CapCut. Assigned character dialogue and scene ambience/SFX/Foley are generated in Google Flow only when explicitly cued.
 - Correct images are manually attached in Google Flow.
 - Prompt has been checked for contradictions and unsupported additions.
 
@@ -181,8 +181,12 @@ The following cannot be certified from the repository's text package alone:
 - Exact face, costume, and accessory details in the complete Master Character Sheet Revisi 02.
 - Which uploaded Reference Library images are the approved, correctly labeled face and costume masters.
 - Historical accuracy of specific architecture, textile, ritual gestures, or palace layouts.
-- Final approved Episode 2 dialogue and Charon narration scripts.
+- Final approved Episode 2 dialogue and separate narration (voice to be selected) scripts.
 - Final approved musical direction and continuous master BGM track in CapCut.
 - Actual Google Flow attachment and render results.
 
 These items must be checked against the original source documents/images and producer approval. Do not fill them with guesses.
+
+
+## Producer update — 1 December 2026
+Narration remains separate from Google Flow and is recorded/added in CapCut. The narrator voice is **not selected or locked at this stage**; choose from available voices when the separate narration recording is produced. This current producer instruction supersedes any earlier Charon-only narration label. Character dialogue voice mapping remains unchanged: Ratu Cik Sima — Gacrux; Pangeran Empang Kuala — Alnilam; Utusan Pangeran — Rasalgethi.
