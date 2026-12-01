@@ -23,8 +23,8 @@
 - Proposed Charon narration is populated in 20/20 clips. Narration remains a draft and must be reviewed before recording.
 - Proposed Bahasa Melayu Pesisir dialogue is populated in 9 clips: 01, 03, 08, 09, 10, 15, 17, 19, and 20.
 - Character voice presets from the historical project record: Ratu Cik Sima — Gacrux; Pangeran Empang Kuala — Alnilam; Utusan Pangeran — Rasalgethi; narrator — Charon.
-- The app's safe package importer maps `characterNames` and `voiceCharacterNames` to the active project's own character IDs; it does not trust hard-coded IDs from another workspace.
-- The prompt engine now reads `voiceCharacterIds` for speaking-character voice mapping. Narrator Charon remains excluded from Google Flow and is recorded separately for CapCut.
+- The app's safe package importer maps `characterNames` and `voiceCharacterNames` to the active project's own character IDs; it does not trust hard-coded IDs from another workspace. The prompt engine includes exact assigned dialogue, mapped speaker presets, ambience, SFX, Foley, BGM continuity cue, and the selected Ingredient/Frame-to-Video method. For Episode 2 onward, Google Flow generates assigned dialogue and scene sound only; Charon narration and the continuous master BGM are added in CapCut.
+- The prompt engine now reads `voiceCharacterIds` for speaking-character voice mapping. Narrator Charon remains excluded from Google Flow and is recorded separately for CapCut. Speaker framing has been corrected on Clips 09, 10, and 17 so the assigned speaker's face is visible during the line; no dialogue line is paired with a shot that explicitly forbids lip-sync.
 - All proposed lines are drafts, not producer-approved final dialogue. Perform a voice audition and timing check before final recording.
 
 ## 3. Audio, music, and sound design
@@ -48,7 +48,7 @@ The 29 November historical backup contains an approved card titled **Utusan Pang
 
 A handoff document has been added: `production/PUTRI-TUJUH-EPISODE-2-UTUSAN-COSTUME-REFERENCE-HANDOFF.md`. It specifies a wardrobe-only edit using the approved face anchor, with strict preservation of face, apparent age, hair, moustache, beard, body proportions, and identity. The green image must remain unapproved until the producer compares it with the original face reference. **Do not batch-render clips containing the Utusan until the green costume image is saved and manually attached in Google Flow.**
 
-The application now reports this missing image as a render blocker. It does not claim that a green costume image is already stored.
+The revised Master Character Sheet image now depicts the Utusan in dark green with gold embroidery. It still requires a face-identity comparison against the original approved Utusan portrait and must be uploaded to the live Master Reference Library before the app can claim the costume reference is stored. Until then, retain the manual attachment/identity-check gate.
 
 ## 5. Historical Reference Library snapshot (29 November 2026)
 
@@ -85,12 +85,12 @@ These changes are on the PR branch only. They are not yet merged into the main b
 | Character dialogue | DRAFT READY | 9 clips contain dialogue; approve diction and audition voices |
 | Voice mapping | STRUCTURE PASS | Presets match the historical project records; verify after import |
 | Music direction | DRAFT READY | Master Audio Bible and 20 cue texts exist; no approved master score yet |
-| Ambience / SFX / Foley / mix | STRUCTURE PASS | 20/20 populated; cue-to-shot review still required |
+| Ambience / SFX / Foley / mix | STRUCTURE PASS | 20/20 populated; Flow handles scene sound, CapCut handles Charon narration/master BGM/final mix; cue-to-shot review still required |
 | Ratu / Pangeran face references | PARTIAL | Historical backup marks their individual references approved; verify in live library |
 | Utusan green costume reference | BLOCKED | No approved green image found; wardrobe-only edit required with face identity lock |
 | Tepak sirih / seven-combol prop | BLOCKED | Relevant backup assets remain pending verification |
 | Palace / gate / balairung references | PARTIAL | Historical assets pending verification |
-| Google Flow handoff | MANUAL | App does not upload reference images automatically |
+| Google Flow handoff | MANUAL | App does not upload reference images automatically; prompts now include dialogue/scene sound and render method |
 | Android runtime / import | NOT VERIFIED | Must test on Oppo Reno 14 5G after importing |
 | GitHub CI / JavaScript syntax | NOT VERIFIED | No current-head status or workflow run was returned by the available GitHub checks |
 | Final render QC | NOT STARTED | Render one test clip only after visual gates pass |
