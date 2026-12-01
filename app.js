@@ -496,17 +496,17 @@ function buildPrompt(c,p){
  const selected=(c.characterIds||[]).map(id=>chars.find(x=>x.id===id)).filter(Boolean);
  const visualChars=selected.filter(x=>!isNarrator(x));
  const speakingNames=Array.isArray(c.voiceCharacterNames)?c.voiceCharacterNames:[];
- const speakingVoiceMap=speakingNames.map(name=>{const person=chars.find(x=>String(x.name||'').trim().toLocaleLowerCase('id')===String(name).trim().toLocaleLowerCase('id'));return '- '+name+': '+(person?.voice||'use the exact Master Character Sheet voice preset; do not substitute another voice')}).join('\\n')||'No assigned speaking character. Keep all visible characters silent.';
+ const speakingVoiceMap=speakingNames.map(name=>{const person=chars.find(x=>String(x.name||'').trim().toLocaleLowerCase('id')===String(name).trim().toLocaleLowerCase('id'));return '- '+name+': '+(person?.voice||'use the exact Master Character Sheet voice preset; do not substitute another voice')}).join('\n')||'No assigned speaking character. Keep all visible characters silent.';
  const sceneAudioSection=[
   'EXACT CHARACTER DIALOGUE: '+(String(c.dialogue||'').trim()||'NONE — no character speech, vocalisation, or lip-sync in this clip.'),
-  'ASSIGNED SPEAKER VOICE PRESETS:\\n'+speakingVoiceMap,
+  'ASSIGNED SPEAKER VOICE PRESETS:\n'+speakingVoiceMap,
   'SCENE AMBIENCE: '+(c.ambience||'Use only restrained natural room tone appropriate to the visible location.'),
   'SFX: '+(c.sfx||c.sfxCues||'No added sound effect unless directly caused by visible action.'),
   'FOLEY: '+(c.foley||'Only physical sounds caused by visible actions; otherwise none.'),
   'MUSIC CUE / BGM: '+(c.bgm||'Use the continuous Episode 2 master score prepared in CapCut; do not invent a separate per-clip theme.'),
   'MIX / AUDIO PERSPECTIVE: '+(c.mix||'Dialogue foreground; ambience restrained; Foley/SFX synchronized to visible action; no clipping.'),
   'NARRATOR EXCLUSION: Charon narration is NOT generated in Google Flow. Do not generate narrator speech, voice-over, subtitles, or narrator lip-sync; Charon is added separately in CapCut.'
- ].join('\\n');
+ ].join('\n');
  const visualMethod=String(c.renderMethod||'Ingredient to Video');
  const frameSource=String(c.frameReference||'');
  const characterSection=visualChars.length?visualChars.map(x=>{
