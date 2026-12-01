@@ -530,7 +530,9 @@ async function renderClipReferenceGuide(c,p){
   const approvedMatches=matches.filter(x=>x.approved);
   const approved=approvedMatches.length===1?approvedMatches[0]:null;
   const profileImage=ch.referenceFront||ch.referenceImage||'';
-  const isUtusan=/utusan pangeran/i.test(ch.name);\n  // Never display an unverified legacy full-body Utusan image as the Episode 2 look. Face identity and episode wardrobe are separate references.\n  const image=approved?.url||(!isUtusan&&approvedMatches.length===0&&matches.length===1?matches[0].url:(!isUtusan?profileImage:''))||'';
+  const isUtusan=/utusan pangeran/i.test(ch.name);
+  // Never display an unverified legacy full-body Utusan image as the Episode 2 look. Face identity and episode wardrobe are separate references.
+  const image=approved?.url||(!isUtusan&&approvedMatches.length===0&&matches.length===1?matches[0].url:(!isUtusan?profileImage:''))||'';
   const status=approved?'Disetujui sebagai acuan':isUtusan?'Acuan wajah terpisah — kostum Episode 2 wajib diverifikasi pada kartu kostum hijau tua':approvedMatches.length>1?'AMBIGU — beberapa acuan karakter disetujui':matches.length>1?'AMBIGU — beberapa gambar karakter cocok':profileImage?'Gambar profil tersedia, tetapi belum terbukti disetujui di Library':matches.length?(matches[0].status||'Status belum diketahui'):'BELUM ADA GAMBAR KARAKTER DI LIBRARY';
   const costume=/utusan pangeran/i.test(ch.name)?'Episode 2: HIJAU TUA bersulam emas. Gambar marun adalah arsip Episode 1 dan dilarang menjadi acuan kostum Episode 2.':/pangeran empang kuala/i.test(ch.name)?'Episode 2: marun tua/burgundy bersulam emas.':'Ikuti Master Character Sheet Revisi 02.';
   const extra='<p class="small-note">'+esc(costume)+'</p><p class="small-note">'+(approved?'Lampirkan acuan wajah ini dan referensi kostum episode yang relevan ke Google Flow.':'HOLD: verifikasi dan setujui acuan wajah serta kostum yang benar sebelum render.')+'</p>';
