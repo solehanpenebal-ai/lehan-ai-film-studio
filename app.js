@@ -548,7 +548,7 @@ function buildPrompt(c,p){
  'Scene '+String(c.number).padStart(2,'0')+': '+(c.title||'Untitled scene'),
  'Duration: '+(c.duration||'Not specified')+' seconds',
  'Frame: 16:9 cinematic composition; 10 seconds; photorealistic cinematic 3D; use Google Flow Omni Flash 1.1, not Omni Flash 1.2.',
- 'Render method: '+visualMethod+'. '+(frameSource?'Use the last approved frame from '+frameSource+' as the continuity starting frame; preserve cast, screen direction, lighting, costume and location.':'Use approved Master Character and location/prop ingredient references; do not force a previous-clip frame when location or scene changes.'),
+ 'Render method: '+visualMethod+'. '+(frameSource?'Use the last approved frame from '+frameSource+' as the continuity starting frame; preserve cast, screen direction, lighting, costume and location.':'Use approved Master Character and location/prop ingredient references; do not force a previous-clip frame when location or scene changes. For Frame-to-Frame, manually attach the specified last frame from the preceding clip.'),
  '', 'C. SCENE CONTENT — SOURCE OF TRUTH',
  cleanSceneTextForPrompt(c.visual)||'Scene visual description has not been supplied. Do not invent plot events or character actions.',
  '', 'D. CINEMATOGRAPHY',
