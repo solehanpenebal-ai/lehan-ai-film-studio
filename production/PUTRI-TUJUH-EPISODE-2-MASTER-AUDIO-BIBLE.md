@@ -67,7 +67,7 @@
 - No invented off-screen speaker, guard dialogue, laughter, grunts, or vocal reaction.
 
 ## 5. Narration / Charon
-- One concise narration passage per clip, approximately 12–20 Indonesian words, paced for a 10-second slot.
+- One concise narration passage per clip, approximately 10–16 Indonesian words, paced for a 10-second slot.
 - Bahasa Indonesia baku with light Malay Riau nuance; do not imitate an exaggerated dialect.
 - Narration explains the visual/story beat; it must not repeat dialogue word-for-word.
 - Record all narration separately with Charon and add in CapCut. Never include Charon narration or narrator voice-over in Google Flow prompts. Character dialogue remains separate from narration and may be generated in Google Flow only when assigned to an on-screen speaker.
