@@ -17,7 +17,7 @@
 | 10 | Utusan Pangeran | Rasalgethi | Patik menyampaikan pinangan Pangeran Empang Kuala untuk Mayang Sari, putri bungsu Tuanku. |
 | 15 | Ratu Cik Sima | Gacrux | Menurut adat, putri tertua hendaklah menikah lebih dahulu daripada adik-adiknya. |
 | 17 | Ratu Cik Sima | Gacrux | Maka, pinangan Mayang Sari belum dapat beta terima, selagi kakanda-kakandanya belum menikah. |
-| 19 | Utusan Pangeran | Rasalgethi | Ampun, Tuanku. Ratu mendahulukan putri tertua; pinangan Mayang Sari belum diterima. |
+| 19 | Utusan Pangeran | Rasalgethi | Ampun, Tuanku. Ratu mendahulukan putri tertua; pinangan Mayang Sari belum dapat diterima. |
 | 20 | Pangeran Empang Kuala | Alnilam | Berani benar mereka menolak pinangan beta! |
 
 ### Performance direction
