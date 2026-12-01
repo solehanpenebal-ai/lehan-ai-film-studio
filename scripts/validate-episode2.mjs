@@ -6,14 +6,14 @@ const pkg = JSON.parse(fs.readFileSync(file, 'utf8'));
 const appSource = fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 assert.match(appSource, /expectedVoiceBySpeaker=\{[^}]*'ratu cik sima':'Gacrux'[^}]*'pangeran empang kuala':'Alnilam'[^}]*'utusan pangeran':'Rasalgethi'/, 'Importer must enforce the approved Master Voice presets');
 assert.match(appSource, /voiceMismatches\.length\)throw new Error/, 'Importer must block a Master Voice mismatch');
-assert.ok(appSource.includes('Google Flow menghasilkan dialog persis dari karakter yang ditetapkan beserta ambience, SFX, dan Foley'), 'Episode 2 Master Bible must define the Google Flow scene-audio scope');
+assert.ok(appSource.includes('Google Flow menghasilkan hanya dialog persis dari karakter yang ditetapkan beserta ambience, SFX, dan Foley'), 'Episode 2 Master Bible must define the Google Flow scene-audio scope');
 assert.ok(appSource.includes('BGM terpisah per klip') && appSource.includes('master BGM berkesinambungan ditambahkan di CapCut'), 'Episode 2 Master Bible must route BGM to CapCut');
-assert.ok(appSource.includes('Jangan menghasilkan narasi Charon') && appSource.includes('Narasi Charon'), 'Episode 2 Master Bible must route Charon narration to CapCut');
+assert.ok(appSource.includes('Narration is excluded from Google Flow and recorded separately') || appSource.includes('DO NOT generate BGM or narration in Google Flow'), 'Episode 2 workflow must exclude narration from Google Flow');
 assert.equal((appSource.match(/const episodeTwoPlusAudio=episodeNumber>=2/g)||[]).length, 2, 'Episode 2 audio workflow must remain the default for later PUTRI TUJUH episodes');
 const flowPromptBuilder = appSource.slice(appSource.indexOf('function buildPrompt(c,p){'), appSource.indexOf('function buildAudioPrompt(c,p){'));
 assert.ok(flowPromptBuilder.includes('BACKGROUND MUSIC / BGM: DO NOT GENERATE IN GOOGLE FLOW'), 'Google Flow prompt must exclude per-clip BGM');
-assert.ok(flowPromptBuilder.includes('DO NOT generate BGM or narrator Charon narration in Google Flow'), 'Google Flow prompt must exclude BGM and Charon narration');
-assert.ok(appSource.includes('One continuous master BGM and narrator Charon narration are added separately in CapCut'), 'Episode 2 BGM and Charon narration must be CapCut-only');
+assert.ok(flowPromptBuilder.includes('DO NOT generate BGM or narration in Google Flow'), 'Google Flow prompt must exclude BGM and narration');
+assert.ok(appSource.includes('separately recorded narration using a producer-selected voice') || appSource.includes('voice selected by the producer'), 'Narration voice must remain producer-selected, not hard-locked');
 
 assert.equal(pkg.type, 'lehan-ai-film-studio-episode-package');
 assert.equal(pkg.schemaVersion, 1);
@@ -48,7 +48,7 @@ const expectedTitles = [
   'KEMBALI KE EMPANG KUALA',
   'KABAR YANG MEMBAWA AMARAH'
 ];
-const required = ['visual','shot','motion','lighting','transition','narration','narrationVoice','narrationLanguage','renderMethod','bgm','ambience','sfx','foley','mix'];
+const required = ['visual','shot','motion','lighting','transition','narration','narrationLanguage','renderMethod','bgm','ambience','sfx','foley','mix','referenceRequirements'];
 const titles = new Set();
 const methods = { 'Ingredient to Video': 0, 'Frame-to-Frame': 0 };
 let totalSeconds = 0;
@@ -65,7 +65,8 @@ pkg.clips.forEach((clip, index) => {
   titles.add(clip.title);
 
   for (const field of required) assert.ok(String(clip[field] ?? '').trim(), `Clip ${n}: missing ${field}`);
-  assert.equal(clip.narrationVoice, 'Charon', `Clip ${n}: narrator must be Charon`);
+  assert.ok(Array.isArray(clip.referenceRequirements) && clip.referenceRequirements.length > 0, `Clip ${n}: every clip must have explicit reference requirements`);
+  assert.equal(clip.narrationVoice, '', `Clip ${n}: narration voice must remain unassigned until producer selects it`);
   assert.ok(['Ingredient to Video','Frame-to-Frame'].includes(clip.renderMethod), `Clip ${n}: invalid render method`);
   methods[clip.renderMethod]++;
   if (clip.renderMethod === 'Frame-to-Frame') assert.ok(clip.frameReference?.trim(), `Clip ${n}: missing source frame`);
@@ -95,8 +96,11 @@ assert.equal(totalSeconds, 200, 'Episode 2 total runtime must be 200 seconds');
 assert.equal(methods['Frame-to-Frame'], 8, 'Expected eight Frame-to-Frame clips');
 assert.equal(methods['Ingredient to Video'], 12, 'Expected twelve Ingredient clips');
 assert.equal(dialogueCount, 9, 'Expected nine dialogue clips');
+assert.equal(pkg.clips.reduce((sum, clip) => sum + clip.referenceRequirements.length, 0), 55, 'Expected structured reference mapping for all scene assets');
 
 const visual = pkg.clips.map(c => c.visual).join('\n');
+assert.match(pkg.clips[0].visual, /TERTUTUP/i, 'Clip 01 must show the closed tepak as the entrusted prop');
+assert.match(pkg.clips[9].visual, /tetap tertutup/i, 'Clip 10 must keep tepak closed');
 assert.match(pkg.clips[10].visual, /tepak tetap tertutup/i, 'Clip 11 must keep tepak closed');
 assert.match(pkg.clips[11].visual, /tepat tujuh combol/i, 'Clip 12 must reveal exactly seven combol');
 assert.match(pkg.clips[11].visual, /pinang dan gambir/i, 'Largest combol must contain pinang and gambir');

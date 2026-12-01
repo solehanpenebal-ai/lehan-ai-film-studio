@@ -16,7 +16,7 @@
       "number": 1,
       "duration": 10,
       "title": "PERINTAH SANG PANGERAN",
-      "visual": "Interior balairung Kerajaan Empang Kuala. Pangeran Empang Kuala berdiri di hadapan ruang singgasana, mengenakan busana kerajaan merah marun tua/burgundy bersulam emas sesuai potret marun resmi. Ia memberi perintah kepada Utusan Pangeran yang berdiri hormat di hadapannya dengan busana hijau tua bersulam emas khusus Episode 2. Wajah dan ciri fisik keduanya wajib mengikuti Master Character Sheet Revisi 02; jangan menambah tokoh.",
+      "visual": "Interior balairung Kerajaan Empang Kuala. Tepak sirih kebesaran dalam keadaan TERTUTUP tampak jelas di atas meja rendah di antara kedua tokoh sebagai amanah yang akan dibawa; jangan memperlihatkan isi atau combol. Pangeran Empang Kuala berdiri di hadapan ruang singgasana, mengenakan busana kerajaan merah marun tua/burgundy bersulam emas sesuai potret marun resmi. Ia memberi perintah kepada Utusan Pangeran yang berdiri hormat di hadapannya dengan busana hijau tua bersulam emas khusus Episode 2. Wajah dan ciri fisik keduanya wajib mengikuti Master Character Sheet Revisi 02; jangan menambah tokoh.",
       "shot": "Medium-wide two-shot dari sudut sedikit rendah, komposisi menempatkan Pangeran sebagai pemegang otoritas dan Utusan dalam sikap hormat.",
       "motion": "Dolly-in perlahan menuju Pangeran; Utusan menundukkan kepala setelah menerima amanah. Gerak minimal dan terkendali.",
       "lighting": "Cahaya hangat dari bukaan balairung, pantulan lembut pada sulaman emas, bayangan naturalistik dan palet historis konsisten.",
@@ -37,10 +37,53 @@
       "voiceCharacterNames": [
         "Pangeran Empang Kuala"
       ],
-      "narrationVoice": "Charon",
+      "narrationVoice": "",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
       "renderMethod": "Ingredient to Video",
-      "frameReference": ""
+      "frameReference": "",
+      "narrationVoiceStatus": "Belum ditentukan — pilih suara setelah rekaman narasi terpisah dibuat.",
+      "referenceRequirements": [
+        {
+          "kind": "character",
+          "title": "Pangeran Empang Kuala",
+          "matchTerms": [
+            "Pangeran Empang Kuala"
+          ],
+          "reason": "Wajib sebagai acuan identitas wajah; gunakan referensi wajah resmi, bukan gambar karakter lain.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "character",
+          "title": "Utusan Pangeran",
+          "matchTerms": [
+            "Utusan Pangeran"
+          ],
+          "reason": "Wajib sebagai acuan identitas wajah; gunakan referensi wajah resmi, bukan gambar karakter lain.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "location",
+          "title": "Balairung Kerajaan Empang Kuala",
+          "matchTerms": [
+            "Balairung Empang Kuala",
+            "Empang Kuala",
+            "balairung"
+          ],
+          "reason": "Wajib untuk mengunci bentuk ruang/lokasi dan kesinambungan latar klip.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "prop",
+          "title": "Tepak Sirih Kerajaan — tampilan tertutup",
+          "matchTerms": [
+            "Tepak Sirih Kerajaan",
+            "tepak sirih",
+            "tepak tertutup"
+          ],
+          "reason": "Wajib untuk mengunci bentuk, material, jumlah, dan kontinuitas properti.",
+          "status": "pending_library_verification"
+        }
+      ]
     },
     {
       "number": 2,
@@ -62,10 +105,24 @@
       "narration": "Tepak sirih kebesaran disiapkan dengan cermat sebagai tanda kehormatan dalam penyampaian pinangan.",
       "characterNames": [],
       "voiceCharacterNames": [],
-      "narrationVoice": "Charon",
+      "narrationVoice": "",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
       "renderMethod": "Ingredient to Video",
-      "frameReference": ""
+      "frameReference": "",
+      "narrationVoiceStatus": "Belum ditentukan — pilih suara setelah rekaman narasi terpisah dibuat.",
+      "referenceRequirements": [
+        {
+          "kind": "prop",
+          "title": "Tepak Sirih Kerajaan — tampilan tertutup",
+          "matchTerms": [
+            "Tepak Sirih Kerajaan",
+            "tepak sirih",
+            "tampilan tertutup"
+          ],
+          "reason": "Wajib untuk mengunci bentuk, material, jumlah, dan kontinuitas properti.",
+          "status": "pending_library_verification"
+        }
+      ]
     },
     {
       "number": 3,
@@ -92,10 +149,52 @@
       "voiceCharacterNames": [
         "Utusan Pangeran"
       ],
-      "narrationVoice": "Charon",
+      "narrationVoice": "",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
       "renderMethod": "Ingredient to Video",
-      "frameReference": ""
+      "frameReference": "",
+      "narrationVoiceStatus": "Belum ditentukan — pilih suara setelah rekaman narasi terpisah dibuat.",
+      "referenceRequirements": [
+        {
+          "kind": "character",
+          "title": "Pangeran Empang Kuala",
+          "matchTerms": [
+            "Pangeran Empang Kuala"
+          ],
+          "reason": "Wajib sebagai acuan identitas wajah; gunakan referensi wajah resmi, bukan gambar karakter lain.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "character",
+          "title": "Utusan Pangeran",
+          "matchTerms": [
+            "Utusan Pangeran"
+          ],
+          "reason": "Wajib sebagai acuan identitas wajah; gunakan referensi wajah resmi, bukan gambar karakter lain.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "location",
+          "title": "Balairung Kerajaan Empang Kuala",
+          "matchTerms": [
+            "Balairung Empang Kuala",
+            "Empang Kuala",
+            "balairung"
+          ],
+          "reason": "Wajib untuk mengunci bentuk ruang/lokasi dan kesinambungan latar klip.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "prop",
+          "title": "Tepak Sirih Kerajaan — tampilan tertutup",
+          "matchTerms": [
+            "Tepak Sirih Kerajaan",
+            "tepak sirih"
+          ],
+          "reason": "Wajib untuk mengunci bentuk, material, jumlah, dan kontinuitas properti.",
+          "status": "pending_library_verification"
+        }
+      ]
     },
     {
       "number": 4,
@@ -106,12 +205,12 @@
       "motion": "Tracking shot mengikuti langkah Utusan menjauhi gerbang; gerakan kain dan langkah realistis, tanpa gerak berlebihan.",
       "lighting": "Cahaya luar natural sesuai waktu adegan yang ditetapkan storyboard; pertahankan color grading historis.",
       "dialogue": "",
-      "sfx": "Langkah kaki di halaman dan bunyi gerbang bila tampak bergerak.",
+      "sfx": "Langkah kaki Utusan terdengar berurutan dan berhenti/menjauh sesuai gerak yang terlihat; bunyi gerbang hanya saat daun gerbang benar-benar bergerak.",
       "music": "",
       "bgm": "Cue B — Perjalanan: pertahankan motif utama yang sama dengan petikan gambus lebih ringan, denyut gendang/bebano lembut, dan lapisan atmosferik tipis. Jangan menambah instrumen atau efek perjalanan yang tidak sesuai gambar. Musik harus mengikuti satu komposisi master berkesinambungan untuk klip 01–20; musik final disatukan pada satu track di CapCut. Instrumen tradisi dipakai sebagai palet kreatif, bukan klaim rekonstruksi ansambel sejarah.",
-      "ambience": "Ambience halaman istana dan gerbang; langkah kaki di permukaan halaman.",
+      "ambience": "Ambience halaman kerajaan terbuka: udara luar tenang, angin ringan melewati halaman dan dedaunan sekitar hanya jika terlihat. Tidak ada keramaian atau suara modern.",
       "sfxCues": "Langkah kaki di halaman dan bunyi gerbang bila tampak bergerak.",
-      "foley": "Langkah kaki di halaman dan bunyi gerbang bila tampak bergerak.",
+      "foley": "Gesekan kain hijau tua bersulam emas dan sentuhan tepak saat dibawa, halus dan sinkron dengan gerakan tubuh.",
       "mix": "GOOGLE FLOW AUDIO (KLIP INI): hasilkan hanya dialog karakter yang tertulis persis pada field dialogue, menggunakan suara karakter yang ditetapkan; ambience, SFX, dan Foley sesuai cue klip dan hanya untuk aksi yang tampak. Jika dialogue kosong, jangan membuat ucapan, gumaman, tawa, atau suara karakter. Jangan menghasilkan narasi/voice-over Charon, subtitle, atau suara narator; jangan menggerakkan bibir karakter yang tidak berbicara. MUSIK: jangan membuat BGM baru yang berdiri sendiri per klip. Gunakan cue musik sebagai arahan bagi satu master BGM Episode 2 yang akan dipasang berkesinambungan di CapCut. MIX: dialog menjadi foreground; ambience rendah dan natural; SFX/Foley sinkron dengan aksi dan tidak menutupi dialog. Jaga dinamika wajar, perspektif ruang, transisi ambience antar klip, dan hindari clipping. NARASI Charon direkam terpisah dan ditambahkan di CapCut.",
       "transition": "Cut perjalanan mengikuti arah gerak Utusan.",
       "narration": "Dengan membawa tepak sirih, utusan meninggalkan Empang Kuala menuju Kerajaan Seri Bunga Tanjung.",
@@ -119,10 +218,43 @@
         "Utusan Pangeran"
       ],
       "voiceCharacterNames": [],
-      "narrationVoice": "Charon",
+      "narrationVoice": "",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
       "renderMethod": "Ingredient to Video",
-      "frameReference": ""
+      "frameReference": "",
+      "narrationVoiceStatus": "Belum ditentukan — pilih suara setelah rekaman narasi terpisah dibuat.",
+      "referenceRequirements": [
+        {
+          "kind": "character",
+          "title": "Utusan Pangeran",
+          "matchTerms": [
+            "Utusan Pangeran"
+          ],
+          "reason": "Wajib sebagai acuan identitas wajah; gunakan referensi wajah resmi, bukan gambar karakter lain.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "location",
+          "title": "Gerbang dan halaman Kerajaan Empang Kuala",
+          "matchTerms": [
+            "Gerbang Empang Kuala",
+            "halaman Empang Kuala",
+            "Empang Kuala"
+          ],
+          "reason": "Wajib untuk mengunci bentuk ruang/lokasi dan kesinambungan latar klip.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "prop",
+          "title": "Tepak Sirih Kerajaan — tampilan tertutup",
+          "matchTerms": [
+            "Tepak Sirih Kerajaan",
+            "tepak sirih"
+          ],
+          "reason": "Wajib untuk mengunci bentuk, material, jumlah, dan kontinuitas properti.",
+          "status": "pending_library_verification"
+        }
+      ]
     },
     {
       "number": 5,
@@ -133,12 +265,12 @@
       "motion": "Kamera tracking lateral perlahan mengikuti perjalanan; lingkungan bergerak alami, tidak membuat perpindahan lokasi yang tidak dijelaskan.",
       "lighting": "Cahaya alam lembut dan atmosferik, warna bumi dan hijau pesisir yang terkendali.",
       "dialogue": "",
-      "sfx": "Foley langkah/perjalanan sesuai media transportasi yang benar-benar terlihat; jangan menambah tunggangan.",
+      "sfx": "Bunyi perjalanan hanya sesuai cara bergerak yang benar-benar terlihat. Jangan menambahkan kuda, perahu, dayung, atau roda karena moda perjalanan belum ditetapkan.",
       "music": "",
       "bgm": "Cue B — Perjalanan: pertahankan motif utama yang sama dengan petikan gambus lebih ringan, denyut gendang/bebano lembut, dan lapisan atmosferik tipis. Jangan menambah instrumen atau efek perjalanan yang tidak sesuai gambar. Musik harus mengikuti satu komposisi master berkesinambungan untuk klip 01–20; musik final disatukan pada satu track di CapCut. Instrumen tradisi dipakai sebagai palet kreatif, bukan klaim rekonstruksi ansambel sejarah.",
-      "ambience": "Ambience alam pesisir dan jalur perjalanan; angin dan lingkungan alami tanpa elemen modern.",
+      "ambience": "Angin pesisir lembut, dedaunan dan vegetasi pesisir bergerak ringan; ruang terbuka alami. Jangan menambahkan ombak, burung tertentu, hujan, atau kendaraan jika tidak tampak/ditetapkan.",
       "sfxCues": "Foley langkah/perjalanan sesuai media transportasi yang benar-benar terlihat; jangan menambah tunggangan.",
-      "foley": "Foley langkah/perjalanan sesuai media transportasi yang benar-benar terlihat; jangan menambah tunggangan.",
+      "foley": "Gesekan pakaian Utusan dan gerakan membawa tepak secara halus; langkah kaki hanya jika kaki menyentuh jalur dalam gambar.",
       "mix": "GOOGLE FLOW AUDIO (KLIP INI): hasilkan hanya dialog karakter yang tertulis persis pada field dialogue, menggunakan suara karakter yang ditetapkan; ambience, SFX, dan Foley sesuai cue klip dan hanya untuk aksi yang tampak. Jika dialogue kosong, jangan membuat ucapan, gumaman, tawa, atau suara karakter. Jangan menghasilkan narasi/voice-over Charon, subtitle, atau suara narator; jangan menggerakkan bibir karakter yang tidak berbicara. MUSIK: jangan membuat BGM baru yang berdiri sendiri per klip. Gunakan cue musik sebagai arahan bagi satu master BGM Episode 2 yang akan dipasang berkesinambungan di CapCut. MIX: dialog menjadi foreground; ambience rendah dan natural; SFX/Foley sinkron dengan aksi dan tidak menutupi dialog. Jaga dinamika wajar, perspektif ruang, transisi ambience antar klip, dan hindari clipping. NARASI Charon direkam terpisah dan ditambahkan di CapCut.",
       "transition": "Cut geografis menuju establishing istana tujuan.",
       "narration": "Perjalanan membawanya melintasi lanskap pesisir Melayu, menuju negeri tempat Ratu Cik Sima bersemayam.",
@@ -146,10 +278,33 @@
         "Utusan Pangeran"
       ],
       "voiceCharacterNames": [],
-      "narrationVoice": "Charon",
+      "narrationVoice": "",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
       "renderMethod": "Frame-to-Frame",
-      "frameReference": "KLIP 04 — frame akhir keberangkatan Utusan"
+      "frameReference": "KLIP 04 — frame akhir keberangkatan Utusan",
+      "narrationVoiceStatus": "Belum ditentukan — pilih suara setelah rekaman narasi terpisah dibuat.",
+      "referenceRequirements": [
+        {
+          "kind": "character",
+          "title": "Utusan Pangeran",
+          "matchTerms": [
+            "Utusan Pangeran"
+          ],
+          "reason": "Wajib sebagai acuan identitas wajah; gunakan referensi wajah resmi, bukan gambar karakter lain.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "environment",
+          "title": "Lanskap jalur pesisir Melayu Riau",
+          "matchTerms": [
+            "pesisir",
+            "jalur perjalanan",
+            "lingkungan pesisir"
+          ],
+          "reason": "Wajib bila lingkungan tersebut tampak pada komposisi klip.",
+          "status": "pending_library_verification"
+        }
+      ]
     },
     {
       "number": 6,
@@ -160,21 +315,35 @@
       "motion": "Crane-up perlahan atau dolly maju sangat halus untuk membuka keseluruhan fasad istana.",
       "lighting": "Cahaya siang naturalistik dengan material kayu dan ornamen terbaca realistis; palet historis konsisten.",
       "dialogue": "",
-      "sfx": "Angin lembut dan suara lingkungan halaman.",
+      "sfx": "Tidak ada SFX aksi khusus. Pertahankan angin dan suara lingkungan alami secara halus.",
       "music": "",
       "bgm": "Cue B — Perjalanan: pertahankan motif utama yang sama dengan petikan gambus lebih ringan, denyut gendang/bebano lembut, dan lapisan atmosferik tipis. Jangan menambah instrumen atau efek perjalanan yang tidak sesuai gambar. Musik harus mengikuti satu komposisi master berkesinambungan untuk klip 01–20; musik final disatukan pada satu track di CapCut. Instrumen tradisi dipakai sebagai palet kreatif, bukan klaim rekonstruksi ansambel sejarah.",
-      "ambience": "Ambience halaman istana; angin lembut dan suasana lingkungan kerajaan.",
+      "ambience": "Ambience eksterior kompleks istana: angin lembut melewati pepohonan dan dedaunan, suasana halaman luas yang tenang; tanpa keramaian atau suara modern.",
       "sfxCues": "Angin lembut dan suara lingkungan halaman.",
-      "foley": "Angin lembut dan suara lingkungan halaman.",
+      "foley": "Tidak ada Foley karakter. Jangan menambahkan langkah kaki karena tidak ada tokoh yang ditampilkan.",
       "mix": "GOOGLE FLOW AUDIO (KLIP INI): hasilkan hanya dialog karakter yang tertulis persis pada field dialogue, menggunakan suara karakter yang ditetapkan; ambience, SFX, dan Foley sesuai cue klip dan hanya untuk aksi yang tampak. Jika dialogue kosong, jangan membuat ucapan, gumaman, tawa, atau suara karakter. Jangan menghasilkan narasi/voice-over Charon, subtitle, atau suara narator; jangan menggerakkan bibir karakter yang tidak berbicara. MUSIK: jangan membuat BGM baru yang berdiri sendiri per klip. Gunakan cue musik sebagai arahan bagi satu master BGM Episode 2 yang akan dipasang berkesinambungan di CapCut. MIX: dialog menjadi foreground; ambience rendah dan natural; SFX/Foley sinkron dengan aksi dan tidak menutupi dialog. Jaga dinamika wajar, perspektif ruang, transisi ambience antar klip, dan hindari clipping. NARASI Charon direkam terpisah dan ditambahkan di CapCut.",
       "transition": "Cut ke gerbang saat Utusan tiba.",
       "narration": "Di hadapannya berdiri Istana Seri Bunga Tanjung, pusat pemerintahan kerajaan di pesisir Dumai.",
       "characterNames": [],
       "voiceCharacterNames": [],
-      "narrationVoice": "Charon",
+      "narrationVoice": "",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
       "renderMethod": "Ingredient to Video",
-      "frameReference": ""
+      "frameReference": "",
+      "narrationVoiceStatus": "Belum ditentukan — pilih suara setelah rekaman narasi terpisah dibuat.",
+      "referenceRequirements": [
+        {
+          "kind": "location",
+          "title": "Istana Kerajaan Seri Bunga Tanjung — eksterior",
+          "matchTerms": [
+            "Istana Seri Bunga Tanjung",
+            "Seri Bunga Tanjung",
+            "istana"
+          ],
+          "reason": "Wajib untuk mengunci bentuk ruang/lokasi dan kesinambungan latar klip.",
+          "status": "pending_library_verification"
+        }
+      ]
     },
     {
       "number": 7,
@@ -185,12 +354,12 @@
       "motion": "Tracking berhenti bersama Utusan; ia menunggu dengan sikap resmi dan menjaga tepak sirih tetap stabil.",
       "lighting": "Cahaya luar lembut, detail kostum hijau tua dan sulaman emas tetap akurat.",
       "dialogue": "",
-      "sfx": "Langkah kaki berhenti di depan gerbang; bunyi gerbang hanya jika terlihat dibuka.",
+      "sfx": "Langkah Utusan mendekat lalu berhenti di gerbang; engsel/gerbang berbunyi hanya jika gerbang terlihat dibuka atau bergerak.",
       "music": "",
       "bgm": "Cue B — Perjalanan: pertahankan motif utama yang sama dengan petikan gambus lebih ringan, denyut gendang/bebano lembut, dan lapisan atmosferik tipis. Jangan menambah instrumen atau efek perjalanan yang tidak sesuai gambar. Musik harus mengikuti satu komposisi master berkesinambungan untuk klip 01–20; musik final disatukan pada satu track di CapCut. Instrumen tradisi dipakai sebagai palet kreatif, bukan klaim rekonstruksi ansambel sejarah.",
-      "ambience": "Ambience gerbang istana; langkah kaki berhenti dan suasana halaman.",
+      "ambience": "Ambience gerbang istana terbuka: angin ringan, dedaunan halaman, dan ruang luar yang tenang.",
       "sfxCues": "Langkah kaki berhenti di depan gerbang; bunyi gerbang hanya jika terlihat dibuka.",
-      "foley": "Langkah kaki berhenti di depan gerbang; bunyi gerbang hanya jika terlihat dibuka.",
+      "foley": "Gesekan busana Utusan dan tepak saat ia berhenti serta menata pegangan, hanya bila aksi itu terlihat.",
       "mix": "GOOGLE FLOW AUDIO (KLIP INI): hasilkan hanya dialog karakter yang tertulis persis pada field dialogue, menggunakan suara karakter yang ditetapkan; ambience, SFX, dan Foley sesuai cue klip dan hanya untuk aksi yang tampak. Jika dialogue kosong, jangan membuat ucapan, gumaman, tawa, atau suara karakter. Jangan menghasilkan narasi/voice-over Charon, subtitle, atau suara narator; jangan menggerakkan bibir karakter yang tidak berbicara. MUSIK: jangan membuat BGM baru yang berdiri sendiri per klip. Gunakan cue musik sebagai arahan bagi satu master BGM Episode 2 yang akan dipasang berkesinambungan di CapCut. MIX: dialog menjadi foreground; ambience rendah dan natural; SFX/Foley sinkron dengan aksi dan tidak menutupi dialog. Jaga dinamika wajar, perspektif ruang, transisi ambience antar klip, dan hindari clipping. NARASI Charon direkam terpisah dan ditambahkan di CapCut.",
       "transition": "Cut berkesinambungan dari gerbang menuju ruang menghadap.",
       "narration": "Setibanya di gerbang, utusan membawa amanahnya memasuki lingkungan istana dengan tertib.",
@@ -198,10 +367,43 @@
         "Utusan Pangeran"
       ],
       "voiceCharacterNames": [],
-      "narrationVoice": "Charon",
+      "narrationVoice": "",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
       "renderMethod": "Ingredient to Video",
-      "frameReference": ""
+      "frameReference": "",
+      "narrationVoiceStatus": "Belum ditentukan — pilih suara setelah rekaman narasi terpisah dibuat.",
+      "referenceRequirements": [
+        {
+          "kind": "character",
+          "title": "Utusan Pangeran",
+          "matchTerms": [
+            "Utusan Pangeran"
+          ],
+          "reason": "Wajib sebagai acuan identitas wajah; gunakan referensi wajah resmi, bukan gambar karakter lain.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "location",
+          "title": "Gerbang Istana Seri Bunga Tanjung",
+          "matchTerms": [
+            "Gerbang Seri Bunga Tanjung",
+            "gerbang istana",
+            "Seri Bunga Tanjung"
+          ],
+          "reason": "Wajib untuk mengunci bentuk ruang/lokasi dan kesinambungan latar klip.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "prop",
+          "title": "Tepak Sirih Kerajaan — tampilan tertutup",
+          "matchTerms": [
+            "Tepak Sirih Kerajaan",
+            "tepak sirih"
+          ],
+          "reason": "Wajib untuk mengunci bentuk, material, jumlah, dan kontinuitas properti.",
+          "status": "pending_library_verification"
+        }
+      ]
     },
     {
       "number": 8,
@@ -212,12 +414,12 @@
       "motion": "Dolly-in perlahan; Utusan memberi sembah/hormat sesuai blocking yang disetujui, Ratu tetap berwibawa.",
       "lighting": "Cahaya balairung hangat lembut, marun-emas Ratu tidak tertukar dengan hijau tua Utusan.",
       "dialogue": "Ratu Cik Sima (Gacrux): “Menghadaplah, Utusan. Apakah hajat yang membawa tuan ke hadapan beta?”",
-      "sfx": "Foley langkah dan gerak kain saat memberi hormat.",
+      "sfx": "Langkah terakhir Utusan mereda saat berhenti menghadap Ratu; jangan tambahkan bunyi seremoni yang tidak terlihat.",
       "music": "",
       "bgm": "Cue C — Balairung dan Pinangan: kembangkan motif yang sama dengan garis rebab yang anggun, gambus hangat, dan gong jarang sebagai aksen wibawa. Dialog tetap paling jelas. Musik harus mengikuti satu komposisi master berkesinambungan untuk klip 01–20; musik final disatukan pada satu track di CapCut. Instrumen tradisi dipakai sebagai palet kreatif, bukan klaim rekonstruksi ansambel sejarah.",
-      "ambience": "Ambience balairung dengan gema ruangan lembut.",
+      "ambience": "Room tone balairung yang tenang dengan gema interior lembut; tanpa percakapan latar.",
       "sfxCues": "Foley langkah dan gerak kain saat memberi hormat.",
-      "foley": "Foley langkah dan gerak kain saat memberi hormat.",
+      "foley": "Gesekan kain ketika Utusan memberi hormat dan gerak kecil busana Ratu, sinkron dengan gestur.",
       "mix": "GOOGLE FLOW AUDIO (KLIP INI): hasilkan hanya dialog karakter yang tertulis persis pada field dialogue, menggunakan suara karakter yang ditetapkan; ambience, SFX, dan Foley sesuai cue klip dan hanya untuk aksi yang tampak. Jika dialogue kosong, jangan membuat ucapan, gumaman, tawa, atau suara karakter. Jangan menghasilkan narasi/voice-over Charon, subtitle, atau suara narator; jangan menggerakkan bibir karakter yang tidak berbicara. MUSIK: jangan membuat BGM baru yang berdiri sendiri per klip. Gunakan cue musik sebagai arahan bagi satu master BGM Episode 2 yang akan dipasang berkesinambungan di CapCut. MIX: dialog menjadi foreground; ambience rendah dan natural; SFX/Foley sinkron dengan aksi dan tidak menutupi dialog. Jaga dinamika wajar, perspektif ruang, transisi ambience antar klip, dan hindari clipping. NARASI Charon direkam terpisah dan ditambahkan di CapCut.",
       "transition": "Cut pada posisi Utusan menuju sambutan Ratu.",
       "narration": "Di balairung, utusan akhirnya menghadap Ratu Cik Sima untuk menyampaikan maksud kedatangannya.",
@@ -228,10 +430,42 @@
       "voiceCharacterNames": [
         "Ratu Cik Sima"
       ],
-      "narrationVoice": "Charon",
+      "narrationVoice": "",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
       "renderMethod": "Ingredient to Video",
-      "frameReference": ""
+      "frameReference": "",
+      "narrationVoiceStatus": "Belum ditentukan — pilih suara setelah rekaman narasi terpisah dibuat.",
+      "referenceRequirements": [
+        {
+          "kind": "character",
+          "title": "Ratu Cik Sima",
+          "matchTerms": [
+            "Ratu Cik Sima"
+          ],
+          "reason": "Wajib sebagai acuan identitas wajah; gunakan referensi wajah resmi, bukan gambar karakter lain.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "character",
+          "title": "Utusan Pangeran",
+          "matchTerms": [
+            "Utusan Pangeran"
+          ],
+          "reason": "Wajib sebagai acuan identitas wajah; gunakan referensi wajah resmi, bukan gambar karakter lain.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "location",
+          "title": "Balairung Istana Seri Bunga Tanjung",
+          "matchTerms": [
+            "Balairung Seri Bunga Tanjung",
+            "Seri Bunga Tanjung",
+            "balairung"
+          ],
+          "reason": "Wajib untuk mengunci bentuk ruang/lokasi dan kesinambungan latar klip.",
+          "status": "pending_library_verification"
+        }
+      ]
     },
     {
       "number": 9,
@@ -242,12 +476,12 @@
       "motion": "Gerak kamera halus; Ratu memberi isyarat penerimaan dengan gestur kecil yang anggun, tanpa dialog rekaan.",
       "lighting": "Key light lembut pada wajah Ratu, fill naturalistik; warna kostum tetap sesuai referensi.",
       "dialogue": "Utusan Pangeran (Rasalgethi): “Ampun, Tuanku. Patik membawa amanah daripada Pangeran Empang Kuala.”",
-      "sfx": "Foley gerak kain dan gestur tangan kecil.",
+      "sfx": "Tidak ada SFX tambahan di luar gerak yang terlihat; dialog Utusan harus tetap dominan.",
       "music": "",
       "bgm": "Cue C — Balairung dan Pinangan: kembangkan motif yang sama dengan garis rebab yang anggun, gambus hangat, dan gong jarang sebagai aksen wibawa. Dialog tetap paling jelas. Musik harus mengikuti satu komposisi master berkesinambungan untuk klip 01–20; musik final disatukan pada satu track di CapCut. Instrumen tradisi dipakai sebagai palet kreatif, bukan klaim rekonstruksi ansambel sejarah.",
-      "ambience": "Ambience balairung tenang, kain bergerak halus.",
+      "ambience": "Room tone balairung yang tenang, gema lembut dan kain bergerak halus.",
       "sfxCues": "Foley gerak kain dan gestur tangan kecil.",
-      "foley": "Foley gerak kain dan gestur tangan kecil.",
+      "foley": "Gesekan kain dan gestur tangan Utusan/Ratu secara sangat halus; tanpa bunyi perhiasan berlebihan.",
       "mix": "GOOGLE FLOW AUDIO (KLIP INI): hasilkan hanya dialog karakter yang tertulis persis pada field dialogue, menggunakan suara karakter yang ditetapkan; ambience, SFX, dan Foley sesuai cue klip dan hanya untuk aksi yang tampak. Jika dialogue kosong, jangan membuat ucapan, gumaman, tawa, atau suara karakter. Jangan menghasilkan narasi/voice-over Charon, subtitle, atau suara narator; jangan menggerakkan bibir karakter yang tidak berbicara. MUSIK: jangan membuat BGM baru yang berdiri sendiri per klip. Gunakan cue musik sebagai arahan bagi satu master BGM Episode 2 yang akan dipasang berkesinambungan di CapCut. MIX: dialog menjadi foreground; ambience rendah dan natural; SFX/Foley sinkron dengan aksi dan tidak menutupi dialog. Jaga dinamika wajar, perspektif ruang, transisi ambience antar klip, dan hindari clipping. NARASI Charon direkam terpisah dan ditambahkan di CapCut.",
       "transition": "Cut pada gestur Ratu menuju penyampaian pinangan.",
       "narration": "Sang Ratu menyambut utusan dengan wibawa, sebagaimana adat menerima tamu kerajaan.",
@@ -258,26 +492,58 @@
       "voiceCharacterNames": [
         "Utusan Pangeran"
       ],
-      "narrationVoice": "Charon",
+      "narrationVoice": "",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
       "renderMethod": "Frame-to-Frame",
-      "frameReference": "KLIP 08 — frame akhir Utusan menghadap Ratu"
+      "frameReference": "KLIP 08 — frame akhir Utusan menghadap Ratu",
+      "narrationVoiceStatus": "Belum ditentukan — pilih suara setelah rekaman narasi terpisah dibuat.",
+      "referenceRequirements": [
+        {
+          "kind": "character",
+          "title": "Ratu Cik Sima",
+          "matchTerms": [
+            "Ratu Cik Sima"
+          ],
+          "reason": "Wajib sebagai acuan identitas wajah; gunakan referensi wajah resmi, bukan gambar karakter lain.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "character",
+          "title": "Utusan Pangeran",
+          "matchTerms": [
+            "Utusan Pangeran"
+          ],
+          "reason": "Wajib sebagai acuan identitas wajah; gunakan referensi wajah resmi, bukan gambar karakter lain.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "location",
+          "title": "Balairung Istana Seri Bunga Tanjung",
+          "matchTerms": [
+            "Balairung Seri Bunga Tanjung",
+            "Seri Bunga Tanjung",
+            "balairung"
+          ],
+          "reason": "Wajib untuk mengunci bentuk ruang/lokasi dan kesinambungan latar klip.",
+          "status": "pending_library_verification"
+        }
+      ]
     },
     {
       "number": 10,
       "duration": 10,
       "title": "PENYAMPAIAN PINANGAN",
-      "visual": "Utusan menyampaikan maksud pinangan Pangeran Empang Kuala kepada Ratu Cik Sima. Kedua karakter mempertahankan busana resmi Episode 2: Ratu marun-emas, Utusan hijau tua-emas. Tepak sirih kebesaran dibawa sebagai tanda kehormatan dan diletakkan dalam komposisi yang terlihat.",
+      "visual": "Utusan menyampaikan maksud pinangan Pangeran Empang Kuala kepada Ratu Cik Sima. Kedua karakter mempertahankan busana resmi Episode 2: Ratu marun-emas, Utusan hijau tua-emas. Tepak sirih kebesaran dibawa sebagai tanda kehormatan dan diletakkan dalam komposisi yang terlihat. Tepak sirih harus tetap tertutup pada klip ini; jangan membuka atau memperlihatkan tujuh combol sebelum klip 12.",
       "shot": "Medium two-shot formal dengan wajah Utusan terbaca saat menyampaikan dialog; sisipkan insert tepak sirih tanpa menghilangkan hubungan visual kedua tokoh.",
       "motion": "Utusan menyampaikan maksud pinangan dengan gestur sopan; tampilkan wajahnya jelas selama dialog Rasalgethi yang sudah ditetapkan, tanpa menambah kata.",
       "lighting": "Pencahayaan interior konsisten, fokus lembut pada wajah dan tepak sirih.",
       "dialogue": "Utusan Pangeran (Rasalgethi): “Patik menyampaikan pinangan Pangeran Empang Kuala untuk Mayang Sari, putri bungsu Tuanku.”",
-      "sfx": "Foley penempatan tepak dan gerak kain.",
+      "sfx": "Foley penempatan tepak sirih yang masih tertutup dan gerak kain Utusan; tidak ada bunyi combol atau isi wadah.",
       "music": "",
       "bgm": "Cue C — Balairung dan Pinangan: kembangkan motif yang sama dengan garis rebab yang anggun, gambus hangat, dan gong jarang sebagai aksen wibawa. Dialog tetap paling jelas. Musik harus mengikuti satu komposisi master berkesinambungan untuk klip 01–20; musik final disatukan pada satu track di CapCut. Instrumen tradisi dipakai sebagai palet kreatif, bukan klaim rekonstruksi ansambel sejarah.",
-      "ambience": "Ambience balairung; ruang tetap hening dan berwibawa.",
+      "ambience": "Room tone balairung yang tenang dan berwibawa, gema lembut; tidak ada keramaian atau percakapan latar.",
       "sfxCues": "Foley penempatan tepak dan gerak kain.",
-      "foley": "Foley penempatan tepak dan gerak kain.",
+      "foley": "Gesekan kain dan kontak tangan pada tepak tertutup, sinkron dengan penyerahan; dialog Utusan tetap foreground.",
       "mix": "GOOGLE FLOW AUDIO (KLIP INI): hasilkan hanya dialog karakter yang tertulis persis pada field dialogue, menggunakan suara karakter yang ditetapkan; ambience, SFX, dan Foley sesuai cue klip dan hanya untuk aksi yang tampak. Jika dialogue kosong, jangan membuat ucapan, gumaman, tawa, atau suara karakter. Jangan menghasilkan narasi/voice-over Charon, subtitle, atau suara narator; jangan menggerakkan bibir karakter yang tidak berbicara. MUSIK: jangan membuat BGM baru yang berdiri sendiri per klip. Gunakan cue musik sebagai arahan bagi satu master BGM Episode 2 yang akan dipasang berkesinambungan di CapCut. MIX: dialog menjadi foreground; ambience rendah dan natural; SFX/Foley sinkron dengan aksi dan tidak menutupi dialog. Jaga dinamika wajar, perspektif ruang, transisi ambience antar klip, dan hindari clipping. NARASI Charon direkam terpisah dan ditambahkan di CapCut.",
       "transition": "Cut pada tepak sirih menuju proses penerimaan.",
       "narration": "Utusan menyampaikan pinangan Pangeran Empang Kuala yang ditujukan kepada putri bungsu, Mayang Sari.",
@@ -288,10 +554,52 @@
       "voiceCharacterNames": [
         "Utusan Pangeran"
       ],
-      "narrationVoice": "Charon",
+      "narrationVoice": "",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
       "renderMethod": "Frame-to-Frame",
-      "frameReference": "KLIP 09 — frame akhir sambutan di balairung"
+      "frameReference": "KLIP 09 — frame akhir sambutan di balairung",
+      "narrationVoiceStatus": "Belum ditentukan — pilih suara setelah rekaman narasi terpisah dibuat.",
+      "referenceRequirements": [
+        {
+          "kind": "character",
+          "title": "Ratu Cik Sima",
+          "matchTerms": [
+            "Ratu Cik Sima"
+          ],
+          "reason": "Wajib sebagai acuan identitas wajah; gunakan referensi wajah resmi, bukan gambar karakter lain.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "character",
+          "title": "Utusan Pangeran",
+          "matchTerms": [
+            "Utusan Pangeran"
+          ],
+          "reason": "Wajib sebagai acuan identitas wajah; gunakan referensi wajah resmi, bukan gambar karakter lain.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "location",
+          "title": "Balairung Istana Seri Bunga Tanjung",
+          "matchTerms": [
+            "Balairung Seri Bunga Tanjung",
+            "Seri Bunga Tanjung",
+            "balairung"
+          ],
+          "reason": "Wajib untuk mengunci bentuk ruang/lokasi dan kesinambungan latar klip.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "prop",
+          "title": "Tepak Sirih Kerajaan — tampilan tertutup",
+          "matchTerms": [
+            "Tepak Sirih Kerajaan",
+            "tepak sirih"
+          ],
+          "reason": "Wajib untuk mengunci bentuk, material, jumlah, dan kontinuitas properti.",
+          "status": "pending_library_verification"
+        }
+      ]
     },
     {
       "number": 11,
@@ -302,12 +610,12 @@
       "motion": "Gerakan penyerahan dan penerimaan lambat, sopan, dengan kedua tangan; kamera mengikuti properti secara stabil.",
       "lighting": "Cahaya hangat lembut dengan detail material tepak dan sulaman kostum terlihat.",
       "dialogue": "",
-      "sfx": "Foley penyerahan tepak dan sentuhan wadah.",
+      "sfx": "Foley penyerahan dan penerimaan tepak tertutup: sentuhan alas dan wadah yang lembut, tanpa bunyi combol atau isi.",
       "music": "",
       "bgm": "Cue C — Balairung dan Pinangan: kembangkan motif yang sama dengan garis rebab yang anggun, gambus hangat, dan gong jarang sebagai aksen wibawa. Dialog tetap paling jelas. Musik harus mengikuti satu komposisi master berkesinambungan untuk klip 01–20; musik final disatukan pada satu track di CapCut. Instrumen tradisi dipakai sebagai palet kreatif, bukan klaim rekonstruksi ansambel sejarah.",
-      "ambience": "Ambience balairung; bunyi halus penempatan tepak.",
+      "ambience": "Room tone balairung dengan gema lembut; suasana resmi dan tenang.",
       "sfxCues": "Foley penyerahan tepak dan sentuhan wadah.",
-      "foley": "Foley penyerahan tepak dan sentuhan wadah.",
+      "foley": "Gerak kain kedua tokoh dan kontak tangan pada wadah tertutup, sesuai aksi visual.",
       "mix": "GOOGLE FLOW AUDIO (KLIP INI): hasilkan hanya dialog karakter yang tertulis persis pada field dialogue, menggunakan suara karakter yang ditetapkan; ambience, SFX, dan Foley sesuai cue klip dan hanya untuk aksi yang tampak. Jika dialogue kosong, jangan membuat ucapan, gumaman, tawa, atau suara karakter. Jangan menghasilkan narasi/voice-over Charon, subtitle, atau suara narator; jangan menggerakkan bibir karakter yang tidak berbicara. MUSIK: jangan membuat BGM baru yang berdiri sendiri per klip. Gunakan cue musik sebagai arahan bagi satu master BGM Episode 2 yang akan dipasang berkesinambungan di CapCut. MIX: dialog menjadi foreground; ambience rendah dan natural; SFX/Foley sinkron dengan aksi dan tidak menutupi dialog. Jaga dinamika wajar, perspektif ruang, transisi ambience antar klip, dan hindari clipping. NARASI Charon direkam terpisah dan ditambahkan di CapCut.",
       "transition": "Cut pada tepak yang diterima menuju pembukaan.",
       "narration": "Tepak sirih kebesaran diterima, menjadi tanda bahwa maksud pinangan telah disampaikan.",
@@ -316,10 +624,52 @@
         "Utusan Pangeran"
       ],
       "voiceCharacterNames": [],
-      "narrationVoice": "Charon",
+      "narrationVoice": "",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
       "renderMethod": "Frame-to-Frame",
-      "frameReference": "KLIP 10 — frame akhir penyampaian pinangan"
+      "frameReference": "KLIP 10 — frame akhir penyampaian pinangan",
+      "narrationVoiceStatus": "Belum ditentukan — pilih suara setelah rekaman narasi terpisah dibuat.",
+      "referenceRequirements": [
+        {
+          "kind": "character",
+          "title": "Ratu Cik Sima",
+          "matchTerms": [
+            "Ratu Cik Sima"
+          ],
+          "reason": "Wajib sebagai acuan identitas wajah; gunakan referensi wajah resmi, bukan gambar karakter lain.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "character",
+          "title": "Utusan Pangeran",
+          "matchTerms": [
+            "Utusan Pangeran"
+          ],
+          "reason": "Wajib sebagai acuan identitas wajah; gunakan referensi wajah resmi, bukan gambar karakter lain.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "location",
+          "title": "Balairung Istana Seri Bunga Tanjung",
+          "matchTerms": [
+            "Balairung Seri Bunga Tanjung",
+            "Seri Bunga Tanjung",
+            "balairung"
+          ],
+          "reason": "Wajib untuk mengunci bentuk ruang/lokasi dan kesinambungan latar klip.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "prop",
+          "title": "Tepak Sirih Kerajaan — tampilan tertutup",
+          "matchTerms": [
+            "Tepak Sirih Kerajaan",
+            "tepak sirih"
+          ],
+          "reason": "Wajib untuk mengunci bentuk, material, jumlah, dan kontinuitas properti.",
+          "status": "pending_library_verification"
+        }
+      ]
     },
     {
       "number": 12,
@@ -330,12 +680,12 @@
       "motion": "Slow overhead push-in; tahan komposisi cukup lama agar tujuh combol dapat dihitung.",
       "lighting": "Pencahayaan merata dan lembut agar isi setiap combol terlihat jelas.",
       "dialogue": "",
-      "sfx": "Foley pembukaan tepak dan sentuhan combol.",
+      "sfx": "Bunyi tutup tepak dibuka dan sentuhan wadah kecil yang sangat lembut; jangan gunakan chime magis atau gemerincing berlebihan.",
       "music": "",
       "bgm": "Cue D — Tujuh Combol: kurangi perkusi; gunakan petikan gambus jarang dan lapisan nada panjang yang lembut. Jangan gunakan bunyi magis, gemerincing fantasi, atau efek kilau. Musik harus mengikuti satu komposisi master berkesinambungan untuk klip 01–20; musik final disatukan pada satu track di CapCut. Instrumen tradisi dipakai sebagai palet kreatif, bukan klaim rekonstruksi ansambel sejarah.",
-      "ambience": "Ambience ruangan tenang; bunyi properti sangat halus.",
+      "ambience": "Balairung hening; room tone lembut dan ruang akustik natural.",
       "sfxCues": "Foley pembukaan tepak dan sentuhan combol.",
-      "foley": "Foley pembukaan tepak dan sentuhan combol.",
+      "foley": "Gerak tangan membuka tepak dan menata wadah hanya jika terlihat. Pertahankan tepat tujuh combol; bunyi tidak boleh menyiratkan jumlah berbeda.",
       "mix": "GOOGLE FLOW AUDIO (KLIP INI): hasilkan hanya dialog karakter yang tertulis persis pada field dialogue, menggunakan suara karakter yang ditetapkan; ambience, SFX, dan Foley sesuai cue klip dan hanya untuk aksi yang tampak. Jika dialogue kosong, jangan membuat ucapan, gumaman, tawa, atau suara karakter. Jangan menghasilkan narasi/voice-over Charon, subtitle, atau suara narator; jangan menggerakkan bibir karakter yang tidak berbicara. MUSIK: jangan membuat BGM baru yang berdiri sendiri per klip. Gunakan cue musik sebagai arahan bagi satu master BGM Episode 2 yang akan dipasang berkesinambungan di CapCut. MIX: dialog menjadi foreground; ambience rendah dan natural; SFX/Foley sinkron dengan aksi dan tidak menutupi dialog. Jaga dinamika wajar, perspektif ruang, transisi ambience antar klip, dan hindari clipping. NARASI Charon direkam terpisah dan ditambahkan di CapCut.",
       "transition": "Match cut dari keseluruhan tujuh combol menuju combol terbesar yang berisi pinang dan gambir.",
       "narration": "Di dalamnya terdapat tujuh combol, perlambang tujuh putri dalam keluarga sang Ratu.",
@@ -344,10 +694,64 @@
         "Utusan Pangeran"
       ],
       "voiceCharacterNames": [],
-      "narrationVoice": "Charon",
+      "narrationVoice": "",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
       "renderMethod": "Frame-to-Frame",
-      "frameReference": "KLIP 11 — frame akhir penyerahan tepak"
+      "frameReference": "KLIP 11 — frame akhir penyerahan tepak",
+      "narrationVoiceStatus": "Belum ditentukan — pilih suara setelah rekaman narasi terpisah dibuat.",
+      "referenceRequirements": [
+        {
+          "kind": "character",
+          "title": "Ratu Cik Sima",
+          "matchTerms": [
+            "Ratu Cik Sima"
+          ],
+          "reason": "Wajib sebagai acuan identitas wajah; gunakan referensi wajah resmi, bukan gambar karakter lain.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "character",
+          "title": "Utusan Pangeran",
+          "matchTerms": [
+            "Utusan Pangeran"
+          ],
+          "reason": "Wajib sebagai acuan identitas wajah; gunakan referensi wajah resmi, bukan gambar karakter lain.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "location",
+          "title": "Balairung Istana Seri Bunga Tanjung",
+          "matchTerms": [
+            "Balairung Seri Bunga Tanjung",
+            "Seri Bunga Tanjung",
+            "balairung"
+          ],
+          "reason": "Wajib untuk mengunci bentuk ruang/lokasi dan kesinambungan latar klip.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "prop",
+          "title": "Tepak Sirih Kerajaan — tampilan terbuka",
+          "matchTerms": [
+            "Tepak Sirih Kerajaan",
+            "tepak sirih",
+            "tampilan terbuka"
+          ],
+          "reason": "Wajib untuk mengunci bentuk, material, jumlah, dan kontinuitas properti.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "prop",
+          "title": "Tujuh Combol dalam Tepak Sirih — susunan wajib",
+          "matchTerms": [
+            "Tujuh Combol",
+            "tujuh combol",
+            "combol"
+          ],
+          "reason": "Wajib untuk mengunci bentuk, material, jumlah, dan kontinuitas properti.",
+          "status": "pending_library_verification"
+        }
+      ]
     },
     {
       "number": 13,
@@ -358,21 +762,35 @@
       "motion": "Rack focus halus dari pinang ke gambir, kamera nyaris statis.",
       "lighting": "Cahaya lembut terarah dengan tekstur bahan alami terlihat nyata.",
       "dialogue": "",
-      "sfx": "Foley sangat halus saat kamera menyorot properti; tidak ada bunyi benda bergerak tanpa aksi.",
+      "sfx": "Tidak ada bunyi benda bergerak bila tidak ada tangan/aksi. Hindari bunyi magis, kilau, atau gemerincing fantasi.",
       "music": "",
       "bgm": "Cue D — Tujuh Combol: kurangi perkusi; gunakan petikan gambus jarang dan lapisan nada panjang yang lembut. Jangan gunakan bunyi magis, gemerincing fantasi, atau efek kilau. Musik harus mengikuti satu komposisi master berkesinambungan untuk klip 01–20; musik final disatukan pada satu track di CapCut. Instrumen tradisi dipakai sebagai palet kreatif, bukan klaim rekonstruksi ansambel sejarah.",
-      "ambience": "Ambience ruangan tenang, fokus pada detail properti.",
+      "ambience": "Room tone balairung sangat halus, fokus dekat pada properti.",
       "sfxCues": "Foley sangat halus saat kamera menyorot properti; tidak ada bunyi benda bergerak tanpa aksi.",
-      "foley": "Foley sangat halus saat kamera menyorot properti; tidak ada bunyi benda bergerak tanpa aksi.",
+      "foley": "Foley minimal atau hening; close-up statis pada combol terbesar tidak memerlukan bunyi gerak buatan.",
       "mix": "GOOGLE FLOW AUDIO (KLIP INI): hasilkan hanya dialog karakter yang tertulis persis pada field dialogue, menggunakan suara karakter yang ditetapkan; ambience, SFX, dan Foley sesuai cue klip dan hanya untuk aksi yang tampak. Jika dialogue kosong, jangan membuat ucapan, gumaman, tawa, atau suara karakter. Jangan menghasilkan narasi/voice-over Charon, subtitle, atau suara narator; jangan menggerakkan bibir karakter yang tidak berbicara. MUSIK: jangan membuat BGM baru yang berdiri sendiri per klip. Gunakan cue musik sebagai arahan bagi satu master BGM Episode 2 yang akan dipasang berkesinambungan di CapCut. MIX: dialog menjadi foreground; ambience rendah dan natural; SFX/Foley sinkron dengan aksi dan tidak menutupi dialog. Jaga dinamika wajar, perspektif ruang, transisi ambience antar klip, dan hindari clipping. NARASI Charon direkam terpisah dan ditambahkan di CapCut.",
       "transition": "Match cut detail isi menuju enam combol kosong.",
       "narration": "Satu combol terbesar berisi pinang dan gambir, sebagai isi utama dalam hantaran pinangan.",
       "characterNames": [],
       "voiceCharacterNames": [],
-      "narrationVoice": "Charon",
+      "narrationVoice": "",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
       "renderMethod": "Frame-to-Frame",
-      "frameReference": "KLIP 12 — frame akhir susunan tepat tujuh combol"
+      "frameReference": "KLIP 12 — frame akhir susunan tepat tujuh combol",
+      "narrationVoiceStatus": "Belum ditentukan — pilih suara setelah rekaman narasi terpisah dibuat.",
+      "referenceRequirements": [
+        {
+          "kind": "prop",
+          "title": "Combol terbesar No. 1 — pinang dan gambir",
+          "matchTerms": [
+            "Tujuh Combol",
+            "combol terbesar",
+            "pinang gambir"
+          ],
+          "reason": "Wajib untuk mengunci bentuk, material, jumlah, dan kontinuitas properti.",
+          "status": "pending_library_verification"
+        }
+      ]
     },
     {
       "number": 14,
@@ -383,21 +801,35 @@
       "motion": "Slow lateral slide melintasi enam combol, tanpa mengubah susunan atau menambah wadah.",
       "lighting": "Cahaya rata dan natural agar kekosongan setiap combol terbaca.",
       "dialogue": "",
-      "sfx": "Foley minimal; tidak ada bunyi tambahan yang tidak terlihat.",
+      "sfx": "Tidak ada SFX aksi jika enam combol hanya ditampilkan statis.",
       "music": "",
       "bgm": "Cue D — Tujuh Combol: kurangi perkusi; gunakan petikan gambus jarang dan lapisan nada panjang yang lembut. Jangan gunakan bunyi magis, gemerincing fantasi, atau efek kilau. Musik harus mengikuti satu komposisi master berkesinambungan untuk klip 01–20; musik final disatukan pada satu track di CapCut. Instrumen tradisi dipakai sebagai palet kreatif, bukan klaim rekonstruksi ansambel sejarah.",
-      "ambience": "Ambience ruangan tenang, tanpa bunyi tambahan yang mengganggu.",
+      "ambience": "Room tone balairung sangat halus, tanpa suara tambahan yang mengganggu.",
       "sfxCues": "Foley minimal; tidak ada bunyi tambahan yang tidak terlihat.",
-      "foley": "Foley minimal; tidak ada bunyi tambahan yang tidak terlihat.",
+      "foley": "Foley hening/minimal; jangan menciptakan bunyi wadah bergerak tanpa aksi.",
       "mix": "GOOGLE FLOW AUDIO (KLIP INI): hasilkan hanya dialog karakter yang tertulis persis pada field dialogue, menggunakan suara karakter yang ditetapkan; ambience, SFX, dan Foley sesuai cue klip dan hanya untuk aksi yang tampak. Jika dialogue kosong, jangan membuat ucapan, gumaman, tawa, atau suara karakter. Jangan menghasilkan narasi/voice-over Charon, subtitle, atau suara narator; jangan menggerakkan bibir karakter yang tidak berbicara. MUSIK: jangan membuat BGM baru yang berdiri sendiri per klip. Gunakan cue musik sebagai arahan bagi satu master BGM Episode 2 yang akan dipasang berkesinambungan di CapCut. MIX: dialog menjadi foreground; ambience rendah dan natural; SFX/Foley sinkron dengan aksi dan tidak menutupi dialog. Jaga dinamika wajar, perspektif ruang, transisi ambience antar klip, dan hindari clipping. NARASI Charon direkam terpisah dan ditambahkan di CapCut.",
       "transition": "Cut dari enam combol kosong menuju adat tujuh putri.",
       "narration": "Enam combol lainnya dibiarkan kosong, melengkapi susunan tujuh combol dalam tepak sirih.",
       "characterNames": [],
       "voiceCharacterNames": [],
-      "narrationVoice": "Charon",
+      "narrationVoice": "",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
       "renderMethod": "Ingredient to Video",
-      "frameReference": ""
+      "frameReference": "",
+      "narrationVoiceStatus": "Belum ditentukan — pilih suara setelah rekaman narasi terpisah dibuat.",
+      "referenceRequirements": [
+        {
+          "kind": "prop",
+          "title": "Enam combol kosong No. 2–7",
+          "matchTerms": [
+            "Tujuh Combol",
+            "enam combol kosong",
+            "combol"
+          ],
+          "reason": "Wajib untuk mengunci bentuk, material, jumlah, dan kontinuitas properti.",
+          "status": "pending_library_verification"
+        }
+      ]
     },
     {
       "number": 15,
@@ -408,12 +840,12 @@
       "motion": "Gerak kelompok sangat halus dan tertib; tidak menambahkan gestur atau aksi adat spesifik yang belum ditetapkan.",
       "lighting": "Cahaya istana lembut, warna kostum mengikuti masing-masing referensi resmi; konsistensi wajah menjadi prioritas.",
       "dialogue": "Ratu Cik Sima (Gacrux): “Menurut adat, putri tertua hendaklah menikah lebih dahulu daripada adik-adiknya.”",
-      "sfx": "Foley gerak kain dan langkah kecil bila terlihat.",
+      "sfx": "Dialog Ratu Gacrux menjadi pusat; tidak ada efek dramatis atau bunyi properti yang tidak terlihat.",
       "music": "",
       "bgm": "Cue E — Penjelasan Adat: motif yang sama dibawakan rebab secara tertahan, gambus tipis, perkusi sangat minimal. Beri jeda musikal agar penjelasan Ratu terdengar tegas dan berwibawa. Musik harus mengikuti satu komposisi master berkesinambungan untuk klip 01–20; musik final disatukan pada satu track di CapCut. Instrumen tradisi dipakai sebagai palet kreatif, bukan klaim rekonstruksi ansambel sejarah.",
-      "ambience": "Ambience istana yang tenang; gerak kain dan langkah ringan bila sesuai blocking.",
+      "ambience": "Room tone balairung yang tenang dengan pantulan suara alami; tanpa keramaian.",
       "sfxCues": "Foley gerak kain dan langkah kecil bila terlihat.",
-      "foley": "Foley gerak kain dan langkah kecil bila terlihat.",
+      "foley": "Gesekan kain Ratu dan Utusan sangat halus hanya mengikuti gestur yang terlihat.",
       "mix": "GOOGLE FLOW AUDIO (KLIP INI): hasilkan hanya dialog karakter yang tertulis persis pada field dialogue, menggunakan suara karakter yang ditetapkan; ambience, SFX, dan Foley sesuai cue klip dan hanya untuk aksi yang tampak. Jika dialogue kosong, jangan membuat ucapan, gumaman, tawa, atau suara karakter. Jangan menghasilkan narasi/voice-over Charon, subtitle, atau suara narator; jangan menggerakkan bibir karakter yang tidak berbicara. MUSIK: jangan membuat BGM baru yang berdiri sendiri per klip. Gunakan cue musik sebagai arahan bagi satu master BGM Episode 2 yang akan dipasang berkesinambungan di CapCut. MIX: dialog menjadi foreground; ambience rendah dan natural; SFX/Foley sinkron dengan aksi dan tidak menutupi dialog. Jaga dinamika wajar, perspektif ruang, transisi ambience antar klip, dan hindari clipping. NARASI Charon direkam terpisah dan ditambahkan di CapCut.",
       "transition": "Cut dari Ratu yang selesai menjelaskan adat menuju close-up reaksi Utusan pada klip 16.",
       "narration": "Ratu menjelaskan adat kerajaan: putri tertua harus didahulukan sebelum adik-adiknya menikah.",
@@ -424,10 +856,42 @@
       "voiceCharacterNames": [
         "Ratu Cik Sima"
       ],
-      "narrationVoice": "Charon",
+      "narrationVoice": "",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
       "renderMethod": "Ingredient to Video",
-      "frameReference": ""
+      "frameReference": "",
+      "narrationVoiceStatus": "Belum ditentukan — pilih suara setelah rekaman narasi terpisah dibuat.",
+      "referenceRequirements": [
+        {
+          "kind": "character",
+          "title": "Ratu Cik Sima",
+          "matchTerms": [
+            "Ratu Cik Sima"
+          ],
+          "reason": "Wajib sebagai acuan identitas wajah; gunakan referensi wajah resmi, bukan gambar karakter lain.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "character",
+          "title": "Utusan Pangeran",
+          "matchTerms": [
+            "Utusan Pangeran"
+          ],
+          "reason": "Wajib sebagai acuan identitas wajah; gunakan referensi wajah resmi, bukan gambar karakter lain.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "location",
+          "title": "Balairung Istana Seri Bunga Tanjung",
+          "matchTerms": [
+            "Balairung Seri Bunga Tanjung",
+            "Seri Bunga Tanjung",
+            "balairung"
+          ],
+          "reason": "Wajib untuk mengunci bentuk ruang/lokasi dan kesinambungan latar klip.",
+          "status": "pending_library_verification"
+        }
+      ]
     },
     {
       "number": 16,
@@ -438,12 +902,12 @@
       "motion": "Rack focus dari enam combol kosong ke wajah Utusan; ekspresi berubah halus, tidak melodramatis.",
       "lighting": "Cahaya interior terarah lembut, detail wajah dan kostum hijau tua tetap akurat.",
       "dialogue": "",
-      "sfx": "Foley gerak kain dan napas alami; tanpa efek dramatis.",
+      "sfx": "Tidak ada SFX dramatis. Napas alami tidak perlu dibuat menonjol; hanya ambience ruang dan reaksi visual.",
       "music": "",
       "bgm": "Cue E — Penjelasan Adat: motif yang sama dibawakan rebab secara tertahan, gambus tipis, perkusi sangat minimal. Beri jeda musikal agar penjelasan Ratu terdengar tegas dan berwibawa. Musik harus mengikuti satu komposisi master berkesinambungan untuk klip 01–20; musik final disatukan pada satu track di CapCut. Instrumen tradisi dipakai sebagai palet kreatif, bukan klaim rekonstruksi ansambel sejarah.",
-      "ambience": "Ambience balairung; ruang hening memberi ruang pada reaksi Utusan.",
+      "ambience": "Balairung hening; pertahankan room tone yang sama dengan Klip 15 agar sambungan frame terasa satu ruang.",
       "sfxCues": "Foley gerak kain dan napas alami; tanpa efek dramatis.",
-      "foley": "Foley gerak kain dan napas alami; tanpa efek dramatis.",
+      "foley": "Gesekan busana Utusan saat perubahan ekspresi/gerak kepala hanya jika terlihat; tanpa bunyi langkah bila ia tetap berdiri.",
       "mix": "GOOGLE FLOW AUDIO (KLIP INI): hasilkan hanya dialog karakter yang tertulis persis pada field dialogue, menggunakan suara karakter yang ditetapkan; ambience, SFX, dan Foley sesuai cue klip dan hanya untuk aksi yang tampak. Jika dialogue kosong, jangan membuat ucapan, gumaman, tawa, atau suara karakter. Jangan menghasilkan narasi/voice-over Charon, subtitle, atau suara narator; jangan menggerakkan bibir karakter yang tidak berbicara. MUSIK: jangan membuat BGM baru yang berdiri sendiri per klip. Gunakan cue musik sebagai arahan bagi satu master BGM Episode 2 yang akan dipasang berkesinambungan di CapCut. MIX: dialog menjadi foreground; ambience rendah dan natural; SFX/Foley sinkron dengan aksi dan tidak menutupi dialog. Jaga dinamika wajar, perspektif ruang, transisi ambience antar klip, dan hindari clipping. NARASI Charon direkam terpisah dan ditambahkan di CapCut.",
       "transition": "Cut pada tatapan Utusan menuju jawaban Ratu.",
       "narration": "Utusan memahami bahwa Mayang Sari, sebagai putri bungsu, tidak dapat didahulukan dalam pinangan.",
@@ -451,10 +915,44 @@
         "Utusan Pangeran"
       ],
       "voiceCharacterNames": [],
-      "narrationVoice": "Charon",
+      "narrationVoice": "",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
       "renderMethod": "Frame-to-Frame",
-      "frameReference": "KLIP 15 — frame akhir penjelasan adat"
+      "frameReference": "KLIP 15 — frame akhir penjelasan adat",
+      "narrationVoiceStatus": "Belum ditentukan — pilih suara setelah rekaman narasi terpisah dibuat.",
+      "referenceRequirements": [
+        {
+          "kind": "character",
+          "title": "Utusan Pangeran",
+          "matchTerms": [
+            "Utusan Pangeran"
+          ],
+          "reason": "Wajib sebagai acuan identitas wajah; gunakan referensi wajah resmi, bukan gambar karakter lain.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "location",
+          "title": "Balairung Istana Seri Bunga Tanjung",
+          "matchTerms": [
+            "Balairung Seri Bunga Tanjung",
+            "Seri Bunga Tanjung",
+            "balairung"
+          ],
+          "reason": "Wajib untuk mengunci bentuk ruang/lokasi dan kesinambungan latar klip.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "prop",
+          "title": "Tujuh Combol dalam Tepak Sirih — susunan wajib",
+          "matchTerms": [
+            "Tujuh Combol",
+            "tujuh combol",
+            "combol"
+          ],
+          "reason": "Wajib untuk mengunci bentuk, material, jumlah, dan kontinuitas properti.",
+          "status": "pending_library_verification"
+        }
+      ]
     },
     {
       "number": 17,
@@ -465,12 +963,12 @@
       "motion": "Ratu menyampaikan jawaban dengan gestur tenang dan tegas; gerak bibir hanya mengikuti kalimat yang tercantum. Setelah dialog selesai, kamera menangkap reaksi Utusan tanpa dialog baru.",
       "lighting": "Pencahayaan lembut yang menjaga wibawa Ratu dan detail kostum marun-emas.",
       "dialogue": "Ratu Cik Sima (Gacrux): “Maka, pinangan Mayang Sari belum dapat beta terima, selagi kakanda-kakandanya belum menikah.”",
-      "sfx": "Foley gestur Ratu dan gerak kain.",
+      "sfx": "Dialog Ratu jelas di foreground; tidak ada efek dramatik yang menutupi penjelasan adat.",
       "music": "",
       "bgm": "Cue E — Penjelasan Adat: motif yang sama dibawakan rebab secara tertahan, gambus tipis, perkusi sangat minimal. Beri jeda musikal agar penjelasan Ratu terdengar tegas dan berwibawa. Musik harus mengikuti satu komposisi master berkesinambungan untuk klip 01–20; musik final disatukan pada satu track di CapCut. Instrumen tradisi dipakai sebagai palet kreatif, bukan klaim rekonstruksi ansambel sejarah.",
-      "ambience": "Ambience balairung; gema lembut dan suasana resmi.",
+      "ambience": "Room tone balairung konsisten dengan Klip 15–16; gema lembut.",
       "sfxCues": "Foley gestur Ratu dan gerak kain.",
-      "foley": "Foley gestur Ratu dan gerak kain.",
+      "foley": "Gerak kain dan gestur Ratu serta Utusan sangat halus sesuai gambar.",
       "mix": "GOOGLE FLOW AUDIO (KLIP INI): hasilkan hanya dialog karakter yang tertulis persis pada field dialogue, menggunakan suara karakter yang ditetapkan; ambience, SFX, dan Foley sesuai cue klip dan hanya untuk aksi yang tampak. Jika dialogue kosong, jangan membuat ucapan, gumaman, tawa, atau suara karakter. Jangan menghasilkan narasi/voice-over Charon, subtitle, atau suara narator; jangan menggerakkan bibir karakter yang tidak berbicara. MUSIK: jangan membuat BGM baru yang berdiri sendiri per klip. Gunakan cue musik sebagai arahan bagi satu master BGM Episode 2 yang akan dipasang berkesinambungan di CapCut. MIX: dialog menjadi foreground; ambience rendah dan natural; SFX/Foley sinkron dengan aksi dan tidak menutupi dialog. Jaga dinamika wajar, perspektif ruang, transisi ambience antar klip, dan hindari clipping. NARASI Charon direkam terpisah dan ditambahkan di CapCut.",
       "transition": "Cut pada gestur Ratu menuju penerimaan Utusan.",
       "narration": "Berpegang pada adat, Ratu menyampaikan bahwa pinangan untuk Mayang Sari belum dapat diterima.",
@@ -481,10 +979,42 @@
       "voiceCharacterNames": [
         "Ratu Cik Sima"
       ],
-      "narrationVoice": "Charon",
+      "narrationVoice": "",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
       "renderMethod": "Ingredient to Video",
-      "frameReference": ""
+      "frameReference": "",
+      "narrationVoiceStatus": "Belum ditentukan — pilih suara setelah rekaman narasi terpisah dibuat.",
+      "referenceRequirements": [
+        {
+          "kind": "character",
+          "title": "Ratu Cik Sima",
+          "matchTerms": [
+            "Ratu Cik Sima"
+          ],
+          "reason": "Wajib sebagai acuan identitas wajah; gunakan referensi wajah resmi, bukan gambar karakter lain.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "character",
+          "title": "Utusan Pangeran",
+          "matchTerms": [
+            "Utusan Pangeran"
+          ],
+          "reason": "Wajib sebagai acuan identitas wajah; gunakan referensi wajah resmi, bukan gambar karakter lain.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "location",
+          "title": "Balairung Istana Seri Bunga Tanjung",
+          "matchTerms": [
+            "Balairung Seri Bunga Tanjung",
+            "Seri Bunga Tanjung",
+            "balairung"
+          ],
+          "reason": "Wajib untuk mengunci bentuk ruang/lokasi dan kesinambungan latar klip.",
+          "status": "pending_library_verification"
+        }
+      ]
     },
     {
       "number": 18,
@@ -495,12 +1025,12 @@
       "motion": "Utusan menundukkan kepala sebagai tanda menerima jawaban, berbalik, lalu berjalan pergi dengan tepak dibawa secara hati-hati. Kamera mengikuti dari belakang dengan gerak stabil.",
       "lighting": "Cahaya balairung konsisten dengan klip 17, warna kostum terkunci.",
       "dialogue": "",
-      "sfx": "Langkah kaki Utusan menjauh; bunyi gerbang hanya jika gerak gerbang terlihat.",
+      "sfx": "Langkah kaki Utusan menjauh dengan tekstur permukaan halaman/jalur yang sesuai gambar; bunyi gerbang hanya jika terlihat bergerak.",
       "music": "",
       "bgm": "Cue E — Penjelasan Adat: motif yang sama dibawakan rebab secara tertahan, gambus tipis, perkusi sangat minimal. Beri jeda musikal agar penjelasan Ratu terdengar tegas dan berwibawa. Musik harus mengikuti satu komposisi master berkesinambungan untuk klip 01–20; musik final disatukan pada satu track di CapCut. Instrumen tradisi dipakai sebagai palet kreatif, bukan klaim rekonstruksi ansambel sejarah.",
-      "ambience": "Ambience halaman dan gerbang istana; langkah Utusan menjauh secara natural.",
+      "ambience": "Ambience halaman dan gerbang istana; angin ringan melewati dedaunan, ruang luar tenang.",
       "sfxCues": "Langkah kaki Utusan menjauh; bunyi gerbang hanya jika gerak gerbang terlihat.",
-      "foley": "Langkah kaki Utusan menjauh; bunyi gerbang hanya jika gerak gerbang terlihat.",
+      "foley": "Gesekan busana hijau tua dan gerak tepak yang dibawa; sinkron dengan langkah yang tampak.",
       "mix": "GOOGLE FLOW AUDIO (KLIP INI): hasilkan hanya dialog karakter yang tertulis persis pada field dialogue, menggunakan suara karakter yang ditetapkan; ambience, SFX, dan Foley sesuai cue klip dan hanya untuk aksi yang tampak. Jika dialogue kosong, jangan membuat ucapan, gumaman, tawa, atau suara karakter. Jangan menghasilkan narasi/voice-over Charon, subtitle, atau suara narator; jangan menggerakkan bibir karakter yang tidak berbicara. MUSIK: jangan membuat BGM baru yang berdiri sendiri per klip. Gunakan cue musik sebagai arahan bagi satu master BGM Episode 2 yang akan dipasang berkesinambungan di CapCut. MIX: dialog menjadi foreground; ambience rendah dan natural; SFX/Foley sinkron dengan aksi dan tidak menutupi dialog. Jaga dinamika wajar, perspektif ruang, transisi ambience antar klip, dan hindari clipping. NARASI Charon direkam terpisah dan ditambahkan di CapCut.",
       "transition": "Cut perjalanan pulang menuju kedatangan Utusan di balairung Empang Kuala.",
       "narration": "Dengan membawa jawaban Ratu, Utusan meninggalkan Seri Bunga Tanjung dan kembali ke Empang Kuala.",
@@ -508,11 +1038,34 @@
         "Utusan Pangeran"
       ],
       "voiceCharacterNames": [],
-      "narrationVoice": "Charon",
+      "narrationVoice": "",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
       "productionNote": "Tidak ada dialog pada klip keberangkatan; laporan lisan kepada Pangeran ditempatkan pada KLIP 19 sesuai Master Storyline.",
       "renderMethod": "Ingredient to Video",
-      "frameReference": ""
+      "frameReference": "",
+      "narrationVoiceStatus": "Belum ditentukan — pilih suara setelah rekaman narasi terpisah dibuat.",
+      "referenceRequirements": [
+        {
+          "kind": "character",
+          "title": "Utusan Pangeran",
+          "matchTerms": [
+            "Utusan Pangeran"
+          ],
+          "reason": "Wajib sebagai acuan identitas wajah; gunakan referensi wajah resmi, bukan gambar karakter lain.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "location",
+          "title": "Halaman dan gerbang Istana Seri Bunga Tanjung",
+          "matchTerms": [
+            "Halaman Seri Bunga Tanjung",
+            "Gerbang Seri Bunga Tanjung",
+            "gerbang istana"
+          ],
+          "reason": "Wajib untuk mengunci bentuk ruang/lokasi dan kesinambungan latar klip.",
+          "status": "pending_library_verification"
+        }
+      ]
     },
     {
       "number": 19,
@@ -523,12 +1076,12 @@
       "motion": "Dolly-in perlahan ketika Utusan menyampaikan kabar; Pangeran tetap terkendali pada klip ini.",
       "lighting": "Cahaya alam sesuai kesinambungan waktu perjalanan dan palet historis.",
       "dialogue": "Utusan Pangeran (Rasalgethi): “Ampun, Tuanku. Ratu mendahulukan putri tertua; pinangan Mayang Sari belum dapat diterima.”",
-      "sfx": "Foley langkah kedatangan dan gerak kain saat Utusan memberi hormat.",
+      "sfx": "Langkah Utusan mendekat lalu berhenti; suara kain saat memberi hormat. Jangan menambahkan bunyi pintu bila tidak terlihat.",
       "music": "",
       "bgm": "Cue F — Kembali dan Amarah: kembalikan denyut gendang rendah dan lapisan sinematik rendah secara bertahap; pertahankan identitas motif, lalu akhiri dengan kadensa menggantung atau jeda tegas untuk cliffhanger. Musik harus mengikuti satu komposisi master berkesinambungan untuk klip 01–20; musik final disatukan pada satu track di CapCut. Instrumen tradisi dipakai sebagai palet kreatif, bukan klaim rekonstruksi ansambel sejarah.",
-      "ambience": "Ambience balairung Empang Kuala; ruang luas, tenang, dengan gema alami yang lembut.",
+      "ambience": "Room tone balairung Empang Kuala, gema ruang luas yang lembut dan suasana hening menunggu laporan.",
       "sfxCues": "Foley langkah kedatangan dan gerak kain saat Utusan memberi hormat.",
-      "foley": "Foley langkah kedatangan dan gerak kain saat Utusan memberi hormat.",
+      "foley": "Gesekan busana Utusan hijau tua dan gerak kecil Pangeran marun saat mendengar laporan.",
       "mix": "GOOGLE FLOW AUDIO (KLIP INI): hasilkan hanya dialog karakter yang tertulis persis pada field dialogue, menggunakan suara karakter yang ditetapkan; ambience, SFX, dan Foley sesuai cue klip dan hanya untuk aksi yang tampak. Jika dialogue kosong, jangan membuat ucapan, gumaman, tawa, atau suara karakter. Jangan menghasilkan narasi/voice-over Charon, subtitle, atau suara narator; jangan menggerakkan bibir karakter yang tidak berbicara. MUSIK: jangan membuat BGM baru yang berdiri sendiri per klip. Gunakan cue musik sebagai arahan bagi satu master BGM Episode 2 yang akan dipasang berkesinambungan di CapCut. MIX: dialog menjadi foreground; ambience rendah dan natural; SFX/Foley sinkron dengan aksi dan tidak menutupi dialog. Jaga dinamika wajar, perspektif ruang, transisi ambience antar klip, dan hindari clipping. NARASI Charon direkam terpisah dan ditambahkan di CapCut.",
       "transition": "Cut ke close-up Pangeran setelah mendengar jawaban Ratu.",
       "narration": "Setibanya di Empang Kuala, Utusan menyampaikan jawaban Ratu kepada Pangeran.",
@@ -539,10 +1092,42 @@
       "voiceCharacterNames": [
         "Utusan Pangeran"
       ],
-      "narrationVoice": "Charon",
+      "narrationVoice": "",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
       "renderMethod": "Ingredient to Video",
-      "frameReference": ""
+      "frameReference": "",
+      "narrationVoiceStatus": "Belum ditentukan — pilih suara setelah rekaman narasi terpisah dibuat.",
+      "referenceRequirements": [
+        {
+          "kind": "character",
+          "title": "Pangeran Empang Kuala",
+          "matchTerms": [
+            "Pangeran Empang Kuala"
+          ],
+          "reason": "Wajib sebagai acuan identitas wajah; gunakan referensi wajah resmi, bukan gambar karakter lain.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "character",
+          "title": "Utusan Pangeran",
+          "matchTerms": [
+            "Utusan Pangeran"
+          ],
+          "reason": "Wajib sebagai acuan identitas wajah; gunakan referensi wajah resmi, bukan gambar karakter lain.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "location",
+          "title": "Balairung Kerajaan Empang Kuala",
+          "matchTerms": [
+            "Balairung Empang Kuala",
+            "Empang Kuala",
+            "balairung"
+          ],
+          "reason": "Wajib untuk mengunci bentuk ruang/lokasi dan kesinambungan latar klip.",
+          "status": "pending_library_verification"
+        }
+      ]
     },
     {
       "number": 20,
@@ -553,12 +1138,12 @@
       "motion": "Slow push-in pada perubahan ekspresi Pangeran; gerakan minimal, terkendali, dan berwibawa.",
       "lighting": "Cahaya interior lebih kontras namun tetap naturalistik; marun Pangeran dan hijau tua Utusan tetap jelas dan tidak tertukar.",
       "dialogue": "Pangeran Empang Kuala (Alnilam): “Berani benar mereka menolak pinangan beta!”",
-      "sfx": "Sound design ketegangan sangat halus melalui penurunan ambience; tanpa hentakan atau efek fantasi.",
+      "sfx": "Tidak ada hentakan atau efek fantasi. Biarkan dialog Alnilam dan perubahan ekspresi membangun amarah.",
       "music": "",
       "bgm": "Cue F — Kembali dan Amarah: kembalikan denyut gendang rendah dan lapisan sinematik rendah secara bertahap; pertahankan identitas motif, lalu akhiri dengan kadensa menggantung atau jeda tegas untuk cliffhanger. Musik harus mengikuti satu komposisi master berkesinambungan untuk klip 01–20; musik final disatukan pada satu track di CapCut. Instrumen tradisi dipakai sebagai palet kreatif, bukan klaim rekonstruksi ansambel sejarah.",
-      "ambience": "Ambience balairung Empang Kuala; suasana hening menahan ketegangan.",
+      "ambience": "Room tone balairung Empang Kuala yang hening; turunkan ambience sedikit saat ekspresi Pangeran berubah, tanpa membuat efek supernatural.",
       "sfxCues": "Sound design ketegangan sangat halus melalui penurunan ambience; tanpa hentakan atau efek fantasi.",
-      "foley": "Gerak kain kecil saat Pangeran menegang, hanya jika tampak pada gambar.",
+      "foley": "Gerak kain kecil saat Pangeran menegang, hanya jika tampak; jangan tambahkan pukulan atau benda dibanting.",
       "mix": "GOOGLE FLOW AUDIO (KLIP INI): hasilkan hanya dialog karakter yang tertulis persis pada field dialogue, menggunakan suara karakter yang ditetapkan; ambience, SFX, dan Foley sesuai cue klip dan hanya untuk aksi yang tampak. Jika dialogue kosong, jangan membuat ucapan, gumaman, tawa, atau suara karakter. Jangan menghasilkan narasi/voice-over Charon, subtitle, atau suara narator; jangan menggerakkan bibir karakter yang tidak berbicara. MUSIK: jangan membuat BGM baru yang berdiri sendiri per klip. Gunakan cue musik sebagai arahan bagi satu master BGM Episode 2 yang akan dipasang berkesinambungan di CapCut. MIX: dialog menjadi foreground; ambience rendah dan natural; SFX/Foley sinkron dengan aksi dan tidak menutupi dialog. Jaga dinamika wajar, perspektif ruang, transisi ambience antar klip, dan hindari clipping. NARASI Charon direkam terpisah dan ditambahkan di CapCut.",
       "transition": "Akhiri pada ekspresi Pangeran dan kadensa musik menggantung sebagai jembatan ke konflik Episode 3.",
       "narration": "Jawaban itu membangkitkan amarah Pangeran Empang Kuala dan membuka jalan bagi konflik berikutnya.",
@@ -568,38 +1153,35 @@
       "voiceCharacterNames": [
         "Pangeran Empang Kuala"
       ],
-      "narrationVoice": "Charon",
+      "narrationVoice": "",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
       "renderMethod": "Frame-to-Frame",
-      "frameReference": "KLIP 19 — frame akhir laporan Utusan kepada Pangeran"
+      "frameReference": "KLIP 19 — frame akhir laporan Utusan kepada Pangeran",
+      "narrationVoiceStatus": "Belum ditentukan — pilih suara setelah rekaman narasi terpisah dibuat.",
+      "referenceRequirements": [
+        {
+          "kind": "character",
+          "title": "Pangeran Empang Kuala",
+          "matchTerms": [
+            "Pangeran Empang Kuala"
+          ],
+          "reason": "Wajib sebagai acuan identitas wajah; gunakan referensi wajah resmi, bukan gambar karakter lain.",
+          "status": "pending_library_verification"
+        },
+        {
+          "kind": "location",
+          "title": "Balairung Kerajaan Empang Kuala",
+          "matchTerms": [
+            "Balairung Empang Kuala",
+            "Empang Kuala",
+            "balairung"
+          ],
+          "reason": "Wajib untuk mengunci bentuk ruang/lokasi dan kesinambungan latar klip.",
+          "status": "pending_library_verification"
+        }
+      ]
     }
   ],
-  "productionStatus": "development-draft",
-  "productionNotes": [
-    "Versi pengembangan isi klip; bukan paket final render.",
-    "Visual disusun hanya dari judul klip, Master Storyline Episode 2, aturan kontinuitas, dan keputusan kostum yang telah disetujui.",
-    "Detail arsitektur, blocking adat, properti selain tepak sirih, perjalanan, dan dialog yang belum ditentukan sumber harus diverifikasi terhadap Master Character Sheet Revisi 02 dan Master Storyline lengkap sebelum render.",
-    "Google Flow: audio adegan disiapkan pada prompt Episode 2 sesuai keputusan produksi, tetapi jangan menciptakan dialog yang belum disetujui. Narator Charon ditambahkan terpisah di CapCut.",
-    "Utusan Pangeran: hijau tua bersulam emas. Pangeran Empang Kuala: merah marun tua/burgundy bersulam emas. Ratu Cik Sima: busana marun-emas sesuai Master Character Sheet Revisi 02.",
-    "Tepak sirih: tepat tujuh combol; satu berisi pinang dan gambir, enam kosong.",
-    "Episode 1 tidak boleh diubah.",
-    "Pemetaan karakter menggunakan nama karakter dari seed Master Character aplikasi: Ratu Cik Sima, Pangeran Empang Kuala, Utusan Pangeran, Putri Pertama–Keenam, dan Putri Mayang Sari (Putri Bungsu). Cocokkan kembali dengan nama aktual di proyek lokal sebelum impor; nama harus sama persis setelah normalisasi huruf besar/kecil.",
-    "Nama karakter Putri Mayang Sari (Putri Bungsu) harus sama persis dengan entri Master Character pada proyek lokal; voice mapping resmi: Zephyr.",
-    "Narasi 20 klip telah diisi sebagai DRAF NARASI untuk Charon; rekaman tetap terpisah dan ditambahkan di CapCut.",
-    "Dialog pada klip 01, 03, 08, 09, 10, 15, 17, 18, dan 20 telah disusun sebagai DRAF DIALOG Bahasa Melayu Pesisir; belum berstatus disetujui produser.",
-    "Voice mapping dialog: Ratu Cik Sima—Gacrux; Pangeran Empang Kuala—Alnilam; Utusan Pangeran—Rasalgethi. voiceCharacterNames hanya memuat karakter yang berbicara pada klip tersebut.",
-    "Musik Episode 2 mengikuti dokumen PUTRI-TUJUH-EPISODE-2-MASTER-AUDIO-BIBLE.md. Gambus, rebab, gendang Melayu/bebano, gedombak, gong/tetawak, dan aksen nafiri/serunai adalah palet kreatif yang perlu disetujui, bukan klaim satu ansambel historis.",
-    "Episode 2 menjadi baseline produksi untuk episode berikutnya; Episode 1 tetap arsip dan tidak menjadi template.",
-    "Storyline dan judul 20 klip telah diselaraskan kembali dengan outline Episode 2 yang tersimpan pada workspace recovery 2026-11-29.",
-    "KLIP 02 hanya memperlihatkan tepak sirih tertutup; pengungkapan tujuh combol ditahan sampai KLIP 12 agar tidak terjadi pengulangan/reveal terlalu awal.",
-    "KLIP 18 menjadi keberangkatan Utusan, KLIP 19 kedatangan dan penyampaian kabar kepada Pangeran, KLIP 20 reaksi amarah Pangeran. Pembagian ini mengikuti urutan Master Storyline.",
-    "Voice mapping tiap klip tetap berbasis nama karakter; aplikasi akan mengubah nama menjadi characterIds dan voiceCharacterIds saat impor.",
-    "Status episode: STORY_APPROVED berdasarkan Master Storyline pada backup workspace 29 November 2026. Status produksi keseluruhan tetap DEVELOPMENT-DRAFT sampai draf dialog/narasi/musik disetujui dan referensi visual diverifikasi.",
-    "Koreksi workflow audio: Google Flow menghasilkan dialog karakter yang ditetapkan, ambience, SFX, dan Foley untuk klip; tidak menghasilkan narasi Charon atau BGM terpisah per klip. Master BGM berkesinambungan dan narasi Charon ditambahkan di CapCut.",
-    "Setiap klip kini memiliki renderMethod eksplisit: Ingredient to Video untuk pengenalan lokasi/adegan baru dan Frame-to-Frame hanya untuk kesinambungan adegan yang sama. Lampirkan frame akhir klip sumber yang disebutkan; jangan gunakan frame sebelumnya bila lokasi atau komposisi tidak berkesinambungan.",
-    "Dialog draft telah dipadatkan untuk slot 10 detik agar artikulasi Melayu Pesisir terdengar wajar dan tidak terburu-buru. Tetap perlu audisi suara dan persetujuan produser sebelum render final.",
-    "QC kontinuitas diperbarui: KLIP 07 memakai Ingredient to Video karena frame akhir KLIP 06 hanya establishing istana dan belum memuat Utusan; jangan memaksakan frame tanpa karakter. KLIP 18 shot dikoreksi agar tidak menampilkan Ratu, sesuai visual dan alur kepulangan Utusan.",
-    "QC wardrobe: deskripsi visual KLIP 01 dan KLIP 05 kini secara eksplisit mengunci busana Utusan hijau tua bersulam emas, bukan hanya mengandalkan metadata karakter. QC properti: KLIP 11 menegaskan tepak tetap tertutup; reveal tujuh combol hanya pada KLIP 12.",
-    "Referensi properti visual diverifikasi terhadap dua papan referensi yang tersimpan dalam backup workspace: Master Reference Visual Tepak Sirih (tertutup/terbuka) dan Master Reference Visual 02 — Tujuh Combol. Instruksi referensi langsung ditambahkan pada KLIP 02, 11, 12, 13, dan 14. Pemeriksaan ini mengonfirmasi jumlah/isi visual pada papan, bukan autentisitas etnografis atau persetujuan final produser."
-  ]
+  "productionStatus": "audit_revision_in_progress",
+  "productionNotes": "Versi pengembangan isi klip; bukan paket final render.,Visual disusun hanya dari judul klip, Master Storyline Episode 2, aturan kontinuitas, dan keputusan kostum yang telah disetujui.,Detail arsitektur, blocking adat, properti selain tepak sirih, perjalanan, dan dialog yang belum ditentukan sumber harus diverifikasi terhadap Master Character Sheet Revisi 02 dan Master Storyline lengkap sebelum render.,Google Flow: audio adegan disiapkan pada prompt Episode 2 sesuai keputusan produksi, tetapi jangan menciptakan dialog yang belum disetujui. Narator Charon ditambahkan terpisah di CapCut.,Utusan Pangeran: hijau tua bersulam emas. Pangeran Empang Kuala: merah marun tua/burgundy bersulam emas. Ratu Cik Sima: busana marun-emas sesuai Master Character Sheet Revisi 02.,Tepak sirih: tepat tujuh combol; satu berisi pinang dan gambir, enam kosong.,Episode 1 tidak boleh diubah.,Pemetaan karakter menggunakan nama karakter dari seed Master Character aplikasi: Ratu Cik Sima, Pangeran Empang Kuala, Utusan Pangeran, Putri Pertama–Keenam, dan Putri Mayang Sari (Putri Bungsu). Cocokkan kembali dengan nama aktual di proyek lokal sebelum impor; nama harus sama persis setelah normalisasi huruf besar/kecil.,Nama karakter Putri Mayang Sari (Putri Bungsu) harus sama persis dengan entri Master Character pada proyek lokal; voice mapping resmi: Zephyr.,Narasi 20 klip telah diisi sebagai DRAF NARASI untuk Charon; rekaman tetap terpisah dan ditambahkan di CapCut.,Dialog pada klip 01, 03, 08, 09, 10, 15, 17, 18, dan 20 telah disusun sebagai DRAF DIALOG Bahasa Melayu Pesisir; belum berstatus disetujui produser.,Voice mapping dialog: Ratu Cik Sima—Gacrux; Pangeran Empang Kuala—Alnilam; Utusan Pangeran—Rasalgethi. voiceCharacterNames hanya memuat karakter yang berbicara pada klip tersebut.,Musik Episode 2 mengikuti dokumen PUTRI-TUJUH-EPISODE-2-MASTER-AUDIO-BIBLE.md. Gambus, rebab, gendang Melayu/bebano, gedombak, gong/tetawak, dan aksen nafiri/serunai adalah palet kreatif yang perlu disetujui, bukan klaim satu ansambel historis.,Episode 2 menjadi baseline produksi untuk episode berikutnya; Episode 1 tetap arsip dan tidak menjadi template.,Storyline dan judul 20 klip telah diselaraskan kembali dengan outline Episode 2 yang tersimpan pada workspace recovery 2026-11-29.,KLIP 02 hanya memperlihatkan tepak sirih tertutup; pengungkapan tujuh combol ditahan sampai KLIP 12 agar tidak terjadi pengulangan/reveal terlalu awal.,KLIP 18 menjadi keberangkatan Utusan, KLIP 19 kedatangan dan penyampaian kabar kepada Pangeran, KLIP 20 reaksi amarah Pangeran. Pembagian ini mengikuti urutan Master Storyline.,Voice mapping tiap klip tetap berbasis nama karakter; aplikasi akan mengubah nama menjadi characterIds dan voiceCharacterIds saat impor.,Status episode: STORY_APPROVED berdasarkan Master Storyline pada backup workspace 29 November 2026. Status produksi keseluruhan tetap DEVELOPMENT-DRAFT sampai draf dialog/narasi/musik disetujui dan referensi visual diverifikasi.,Koreksi workflow audio: Google Flow menghasilkan dialog karakter yang ditetapkan, ambience, SFX, dan Foley untuk klip; tidak menghasilkan narasi Charon atau BGM terpisah per klip. Master BGM berkesinambungan dan narasi Charon ditambahkan di CapCut.,Setiap klip kini memiliki renderMethod eksplisit: Ingredient to Video untuk pengenalan lokasi/adegan baru dan Frame-to-Frame hanya untuk kesinambungan adegan yang sama. Lampirkan frame akhir klip sumber yang disebutkan; jangan gunakan frame sebelumnya bila lokasi atau komposisi tidak berkesinambungan.,Dialog draft telah dipadatkan untuk slot 10 detik agar artikulasi Melayu Pesisir terdengar wajar dan tidak terburu-buru. Tetap perlu audisi suara dan persetujuan produser sebelum render final.,QC kontinuitas diperbarui: KLIP 07 memakai Ingredient to Video karena frame akhir KLIP 06 hanya establishing istana dan belum memuat Utusan; jangan memaksakan frame tanpa karakter. KLIP 18 shot dikoreksi agar tidak menampilkan Ratu, sesuai visual dan alur kepulangan Utusan.,QC wardrobe: deskripsi visual KLIP 01 dan KLIP 05 kini secara eksplisit mengunci busana Utusan hijau tua bersulam emas, bukan hanya mengandalkan metadata karakter. QC properti: KLIP 11 menegaskan tepak tetap tertutup; reveal tujuh combol hanya pada KLIP 12.,Referensi properti visual diverifikasi terhadap dua papan referensi yang tersimpan dalam backup workspace: Master Reference Visual Tepak Sirih (tertutup/terbuka) dan Master Reference Visual 02 — Tujuh Combol. Instruksi referensi langsung ditambahkan pada KLIP 02, 11, 12, 13, dan 14. Pemeriksaan ini mengonfirmasi jumlah/isi visual pada papan, bukan autentisitas etnografis atau persetujuan final produser. | Revisi audit: setiap klip memiliki referenceRequirements terstruktur; status referensi harus diverifikasi di Master Reference Library sebelum rendering. Suara narator belum ditentukan dan tidak dikunci ke Charon; narasi tetap terpisah dari Google Flow. Dialog karakter tetap memakai voice mapping resmi."
 }

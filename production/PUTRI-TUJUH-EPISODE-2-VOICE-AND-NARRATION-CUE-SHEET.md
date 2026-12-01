@@ -3,7 +3,7 @@
 **Episode:** 2 — Pinangan dari Negeri Seberang  
 **Status:** DRAFT — requires producer approval and voice audition  
 **Format:** 20 clips × 10 seconds; 16:9  
-**Narrator:** Charon — recorded separately in CapCut  
+**Narrator voice:** Not yet selected — recorded separately in CapCut  
 **Character dialogue:** generated in Google Flow only when the named speaker is visible; exact line and assigned voice preset must be followed.
 
 ## A. Character dialogue — Google Flow
@@ -28,7 +28,7 @@
 - The assigned speaker's face must be visible during their line. Do not ask a non-speaking character to lip-sync.
 - Keep each line within the 10-second clip with a measured delivery and natural breath; if a line cannot be delivered clearly, request approval for a shortened version rather than improvising.
 
-## B. Narration — Charon / CapCut only
+## B. Narration — separate CapCut track; voice to be selected
 
 All 20 narration passages are draft text. Do not send these lines to Google Flow and do not animate narrator lip-sync.
 
@@ -107,15 +107,23 @@ Jawaban itu membangkitkan amarah Pangeran Empang Kuala dan membuka jalan bagi ko
 | Putri Kelima | Laomedeia |
 | Putri Keenam | Leda |
 | Mayang Sari / Putri Ketujuh | Zephyr |
-| Narrator | Charon |
+| Narrator | Not yet selected — producer chooses during separate recording |
 
 Only Ratu Cik Sima, Pangeran Empang Kuala, and Utusan Pangeran have dialogue in Episode 2. The other presets are continuity references for later episodes; they do not authorize extra speakers in this episode.
 
 ## D. Audio division of labour
 
 - **Google Flow:** scene visuals, exact assigned character dialogue, scene ambience, SFX, and Foley as cued.
-- **CapCut:** Charon narration, one continuous master BGM across clips 01–20, replacement dialogue/SFX takes when a Flow result fails QC, and final mix.
-- **Never in Google Flow:** Charon narration, narrator voice-over, subtitles, unassigned speech, or per-clip independent BGM.
+- **CapCut:** separate narration (voice to be selected), one continuous master BGM across clips 01–20, replacement dialogue/SFX takes when a Flow result fails QC, and final mix.
+- **Never in Google Flow:** separate narration (voice to be selected), narrator voice-over, subtitles, unassigned speech, or per-clip independent BGM.
 - Dialogue foreground; continuous BGM ducked approximately 6–10 dB under dialogue; ambience low; SFX/Foley synchronized and never masking words.
 
 **Approval gate:** No dialogue or narration is considered final until Bang Lehan approves the wording and voice audition.
+
+
+## Producer update — 1 December 2026
+Narration remains separate from Google Flow and is recorded/added in CapCut. The narrator voice is **not selected or locked at this stage**; choose from available voices when the separate narration recording is produced. This current producer instruction supersedes any earlier Charon-only narration label. Character dialogue voice mapping remains unchanged: Ratu Cik Sima — Gacrux; Pangeran Empang Kuala — Alnilam; Utusan Pangeran — Rasalgethi.
+
+
+## Producer update — 1 December 2026
+Narrator voice is not selected or locked. The producer chooses from available voices during separate narration recording. This instruction supersedes earlier Charon-only narrator labels. Character dialogue mappings remain unchanged.
