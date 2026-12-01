@@ -495,6 +495,20 @@ function buildPrompt(c,p){
  const b=normalizeBible(p),chars=p.characters||[];
  const selected=(c.characterIds||[]).map(id=>chars.find(x=>x.id===id)).filter(Boolean);
  const visualChars=selected.filter(x=>!isNarrator(x));
+ const speakingNames=Array.isArray(c.voiceCharacterNames)?c.voiceCharacterNames:[];
+ const speakingVoiceMap=speakingNames.map(name=>{const person=chars.find(x=>String(x.name||'').trim().toLocaleLowerCase('id')===String(name).trim().toLocaleLowerCase('id'));return '- '+name+': '+(person?.voice||'use the exact Master Character Sheet voice preset; do not substitute another voice')}).join('\\n')||'No assigned speaking character. Keep all visible characters silent.';
+ const sceneAudioSection=[
+  'EXACT CHARACTER DIALOGUE: '+(String(c.dialogue||'').trim()||'NONE — no character speech, vocalisation, or lip-sync in this clip.'),
+  'ASSIGNED SPEAKER VOICE PRESETS:\\n'+speakingVoiceMap,
+  'SCENE AMBIENCE: '+(c.ambience||'Use only restrained natural room tone appropriate to the visible location.'),
+  'SFX: '+(c.sfx||c.sfxCues||'No added sound effect unless directly caused by visible action.'),
+  'FOLEY: '+(c.foley||'Only physical sounds caused by visible actions; otherwise none.'),
+  'MUSIC CUE / BGM: '+(c.bgm||'Use the continuous Episode 2 master score prepared in CapCut; do not invent a separate per-clip theme.'),
+  'MIX / AUDIO PERSPECTIVE: '+(c.mix||'Dialogue foreground; ambience restrained; Foley/SFX synchronized to visible action; no clipping.'),
+  'NARRATOR EXCLUSION: Charon narration is NOT generated in Google Flow. Do not generate narrator speech, voice-over, subtitles, or narrator lip-sync; Charon is added separately in CapCut.'
+ ].join('\\n');
+ const visualMethod=String(c.renderMethod||'Ingredient to Video');
+ const frameSource=String(c.frameReference||'');
  const characterSection=visualChars.length?visualChars.map(x=>{
   const prince=isPrinceEmpang(x),profile=compactCharacterProfile(x),episode=Number(c.episodeNumber)||1,costume=episodeCostumeFor(x,episode),costumeRef=episodeCostumeReferenceFor(x,episode);
   return [
@@ -518,7 +532,7 @@ function buildPrompt(c,p){
   return '- '+x.name+': official face reference '+(x.referenceFront||x.referenceImage?'saved':'MISSING')+'; '+views+'/3 character views saved; Episode '+ep+' costume reference '+(approvedOverride?'approved green-and-gold Utusan costume continuity lock recorded; attach the correct green costume image reference in Google Flow before rendering':needsCostumeRef?(epRef?'saved':'REQUIRED for approved costume change'):'not separately required; use approved Master Character costume')+'. '+(isPrince?'IMPORTANT: do NOT attach any old green/black-green Pangeran image. Use the approved maroon Pangeran portrait linked from Master Reference Library as the face-and-costume anchor. Never attach an old green or black-green Pangeran image.':approvedOverride?'EPISODE 2 COSTUME OVERRIDE: use dark green with gold embroidery for Utusan Pangeran; this does not alter the Master Character Sheet. Preserve the official face reference.':'Attach face reference first. Attach a separate costume image only for an approved episode-specific costume change.')+' App does not upload images to Google Flow automatically.';
  }).join('\n'):'No on-screen character reference attachment is selected for this clip.';
  return [
- 'PROMPT ENGINE 2.4 — GOOGLE FLOW VISUAL + SCENE AUDIO BRIEF',
+ 'PROMPT ENGINE 2.5 — GOOGLE FLOW VISUAL + CHARACTER DIALOGUE + SCENE AUDIO',
  'PROJECT: '+p.name,
  'WORKSPACE: '+(p.workspaceType==='lpp'?'LPP STUDIO — obey this project’s approved LPP Master Bible and character canon only.':'CREATOR STUDIO — obey only this project’s own approved creative bible; do not import LPP story, characters, dialect, or visual canon.'),
  episodeTwoAudio
@@ -533,7 +547,8 @@ function buildPrompt(c,p){
  'Episode '+(c.episodeNumber||1)+': '+(c.episodeTitle||'Episode '+(c.episodeNumber||1)),
  'Scene '+String(c.number).padStart(2,'0')+': '+(c.title||'Untitled scene'),
  'Duration: '+(c.duration||'Not specified')+' seconds',
- 'Frame: 16:9 cinematic composition.',
+ 'Frame: 16:9 cinematic composition; 10 seconds; photorealistic cinematic 3D; use Google Flow Omni Flash 1.1, not Omni Flash 1.2.',
+ 'Render method: '+visualMethod+'. '+(frameSource?'Use the last approved frame from '+frameSource+' as the continuity starting frame; preserve cast, screen direction, lighting, costume and location.':'Use approved Master Character and location/prop ingredient references; do not force a previous-clip frame when location or scene changes.'),
  '', 'C. SCENE CONTENT — SOURCE OF TRUTH',
  cleanSceneTextForPrompt(c.visual)||'Scene visual description has not been supplied. Do not invent plot events or character actions.',
  '', 'D. CINEMATOGRAPHY',
@@ -541,11 +556,12 @@ function buildPrompt(c,p){
  'Camera movement / on-screen action: '+(c.motion||'Use restrained, motivated camera movement. Do not add actions not stated in the scene.'),
  'Lighting / color grade: '+(c.lighting||b.visualStyle||'Maintain natural, coherent lighting and the approved project color language.'),
  'End frame / transition: '+(c.transition||'End on a stable, coherent frame; do not introduce a new event.'),
+ '', 'E2. DIALOGUE AND SCENE AUDIO',sceneAudioSection,
  '', 'E. ON-SCREEN CHARACTER LOCK',characterSection,
  '', 'F. REFERENCE IMAGE HANDOFF — MANUAL',referenceHandoff,
  'This workspace does not transmit images to Google Flow. Attach the approved reference files yourself before rendering. Never claim a reference is attached when it is not.',
- '', 'G. SCENE AUDIO — EPISODE 2 ONWARD',
- 'When dialogue is present, generate only the exact supplied line using the named on-screen character voice preset. One speaker at a time; natural Malay Pesisir delivery; no added words, no off-screen speaker, no vocal improvisation. Animate only the assigned speaker’s mouth during that line. If dialogue is empty, all characters remain silent with neutral natural expressions. Generate the listed ambience, SFX, and Foley only when consistent with visible action. Do not generate Charon narration, narrator voice-over, subtitles, or a separate per-clip music track. The continuous master BGM and Charon narration are added in CapCut. Preserve natural dialogue intelligibility and realistic room perspective.' ,
+ '', 'G. DIALOGUE AND SCENE AUDIO LOCK — EPISODE 2 ONWARD',
+ 'Generate only the exact assigned character dialogue and the listed scene ambience, SFX, and Foley. No Charon narration, narrator voice-over, subtitles, unassigned speech, vocal improvisation, or extra character reactions. Only the assigned on-screen speaker may move their mouth during the exact dialogue line. Do not generate a separate per-clip BGM; the continuous master BGM and Charon narration are added in CapCut.' ,
  '', 'H. NON-NEGOTIABLE VISUAL CONTINUITY / NEGATIVE CONSTRAINTS',
  'IDENTITY LOCK: preserve exact approved face identity, facial proportions, apparent age, hairstyle, facial hair, body proportions and character identity. Never age, rejuvenate, beautify, morph or replace a face. COSTUME LOCK: follow the explicit episode-specific costume for each character; never mix episode colors or accessories. HISTORICAL ENVIRONMENT LOCK: depict a pre-modern Malay coastal/riverine world only as described by the storyboard; use natural riverbanks, earth paths, tropical lowland vegetation and historically plausible traditional surroundings where specified. Exclude asphalt, concrete embankments, sidewalks, electric poles/wires, streetlights, metal guardrails, modern bridges, vehicles, road markings, modern boats/engines, plastic objects and contemporary buildings. Do not invent a specific century or exact historical architecture not established by the Master Storyline. No duplicate people, extra characters, unsupported weather/animals/props, flicker, warped anatomy, text, subtitles, logos or watermarks. Preserve established environment, lighting logic and color grade across adjacent clips.',
  '', 'I. SOURCE DISCIPLINE',
