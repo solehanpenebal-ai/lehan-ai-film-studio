@@ -6,6 +6,9 @@ const pkg = JSON.parse(fs.readFileSync(file, 'utf8'));
 const appSource = fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 assert.match(appSource, /expectedVoiceBySpeaker=\{[^}]*'ratu cik sima':'Gacrux'[^}]*'pangeran empang kuala':'Alnilam'[^}]*'utusan pangeran':'Rasalgethi'/, 'Importer must enforce the approved Master Voice presets');
 assert.match(appSource, /voiceMismatches\.length\)throw new Error/, 'Importer must block a Master Voice mismatch');
+assert.ok(appSource.includes("const byNames=(c.characterNames||[])"), 'Prompt builder must recover selected characters by canonical names when clip IDs are missing');
+assert.ok(appSource.includes("const pool=String(r.kind||'').toLowerCase()==='character'?charAssets:sceneAssets"), 'Reference guide must match character requirements against character assets, not scene assets');
+assert.ok(appSource.includes('HOLD — JANGAN RENDER'), 'Reference guide must visibly hold clips with unapproved references');
 assert.ok(appSource.includes('Google Flow menghasilkan hanya dialog persis dari karakter yang ditetapkan beserta ambience, SFX, dan Foley'), 'Episode 2 Master Bible must define the Google Flow scene-audio scope');
 assert.ok(appSource.includes('BGM terpisah per klip') && appSource.includes('master BGM berkesinambungan ditambahkan di CapCut'), 'Episode 2 Master Bible must route BGM to CapCut');
 assert.ok(appSource.includes('Narration is excluded from Google Flow and recorded separately') || appSource.includes('DO NOT generate BGM or narration in Google Flow'), 'Episode 2 workflow must exclude narration from Google Flow');
@@ -68,6 +71,11 @@ pkg.clips.forEach((clip, index) => {
   assert.ok(Array.isArray(clip.referenceRequirements) && clip.referenceRequirements.length > 0, `Clip ${n}: every clip must have explicit reference requirements`);
   assert.equal(clip.narrationVoice, '', `Clip ${n}: narration voice must remain unassigned until producer selects it`);
   assert.ok(['Ingredient to Video','Frame-to-Frame'].includes(clip.renderMethod), `Clip ${n}: invalid render method`);
+  assert.doesNotMatch(clip.mix, /Charon|Bella|Matilda|Will|Daniel/i, `Clip ${n}: narrator voice must not be hard-coded into Flow audio mix`);
+  assert.match(clip.mix, /suara narator belum dipilih/i, `Clip ${n}: narration voice must remain producer-selected`);
+  assert.match(clip.bgm, /BELUM DISETUJUI/i, `Clip ${n}: unapproved BGM must remain unassigned`);
+  assert.doesNotMatch(clip.bgm, /gambus|rebab|bebano|gong|tempo|tonalitas/i, `Clip ${n}: do not invent BGM instrumentation or arrangement before approval`);
+  for (const ref of clip.referenceRequirements) assert.ok(ref.kind && ref.title && ref.status, `Clip ${n}: reference item needs kind, title, and verification status`);
   methods[clip.renderMethod]++;
   if (clip.renderMethod === 'Frame-to-Frame') assert.ok(clip.frameReference?.trim(), `Clip ${n}: missing source frame`);
 
@@ -79,6 +87,7 @@ pkg.clips.forEach((clip, index) => {
     assert.equal(speakers.length, 1, `Clip ${n}: dialogue must have exactly one assigned speaker`);
     assert.ok(cast.includes(speakers[0]), `Clip ${n}: speaker must be present in scene cast`);
     assert.ok(expectedVoices[speakers[0]], `Clip ${n}: unknown speaker voice mapping`);
+    assert.ok(String(clip.dialogue).includes(expectedVoices[speakers[0]]), `Clip ${n}: dialogue label must name the approved voice preset`);
   } else {
     assert.equal(speakers.length, 0, `Clip ${n}: silent clip must not have a voice mapping`);
   }
