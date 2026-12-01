@@ -990,6 +990,8 @@ async function syncApprovedCharacterReferences(){
  let linked=0,replaced=0,missing=[];
  for(const c of (p.characters||[])){
   if(isNarrator(c))continue;
+  // Utusan has episode-specific wardrobe references. Never collapse its Episode 1 maroon and Episode 2 dark-green images into one global front-reference slot; the clip Reference Image Guide resolves the correct episode asset instead.
+  if(isUtusanPangeran(c))continue;
   const ref=await window.LPPReferenceLibrary.findApprovedCharacterReference(p.id,c.name);
   if(!ref){missing.push(c.name);continue;}
   if(c.referenceFront!==ref||c.referenceImage!==ref){if(c.referenceFront||c.referenceImage)replaced++;c.referenceFront=ref;c.referenceImage=ref;linked++;}
