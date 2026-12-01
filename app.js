@@ -465,7 +465,7 @@ function engines(){return `${head('AI CONNECTIVITY','AI Engine','Pilih alur kerj
 function empty(title,desc){return `<div class="empty"><strong>${title}</strong>${desc}</div>`}
 function isPrinceEmpang(x){return /pangeran empang kuala/i.test(String(x?.name||''))||String(x?.voice||'').toLowerCase()==='alnilam';}
 function isUtusanPangeran(x){return /utusan pangeran/i.test(String(x?.name||''))||String(x?.voice||'').toLowerCase()==='rasalgethi';}
-function isApprovedEpisodeCostumeOverride(x,episode){return Number(episode)>=1&&isUtusanPangeran(x);}
+function isApprovedEpisodeCostumeOverride(x,episode){return Number(episode)===2&&isUtusanPangeran(x);}
 function episodeCostumeFor(x,episode){
  if(isPrinceEmpang(x))return 'WAJIB: busana kerajaan Melayu MERAH MARUN TUA / BURGUNDY dengan sulaman emas mewah, sesuai potret marun resmi. Tidak ada variasi warna kostum Pangeran antar episode. Penutup kepala kerajaan berwarna emas dengan permata hijau di bagian depan, serta ikat pinggang emas berornamen sesuai potret marun resmi.';
  if(isApprovedEpisodeCostumeOverride(x,episode))return 'WAJIB KONTINUITAS SELURUH FILM: Utusan Pangeran memakai busana kerajaan Melayu HIJAU TUA dengan sulaman emas. Keputusan produksi menetapkan hijau tua sebagai warna kostum Utusan untuk seluruh episode; jangan gunakan busana merah marun pada Utusan. Pertahankan wajah, rambut, postur, identitas, aksesori dasar, dan voice mapping Rasalgethi sesuai Master Character Sheet Revisi 02. Keputusan kostum ini adalah addendum kontinuitas produksi dan tidak mengubah Master Character Sheet Revisi 02. Aset render Episode 1 yang sudah selesai tetap tidak diubah atau dirender ulang.';
