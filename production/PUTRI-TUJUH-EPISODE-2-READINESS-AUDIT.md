@@ -21,7 +21,7 @@
 ## 2. Dialogue, narration, and voice mapping
 
 - Proposed Charon narration is populated in 20/20 clips. Narration remains a draft and must be reviewed before recording.
-- Proposed Bahasa Melayu Pesisir dialogue is populated in 9 clips: 01, 03, 08, 09, 10, 15, 19, and 20? **Correction:** the current package contains dialogue in clips 01, 03, 08, 09, 10, 15, 19, and 20; verify the count from the package before final approval.
+- Proposed Bahasa Melayu Pesisir dialogue is populated in 9 clips: 01, 03, 08, 09, 10, 15, 17, 19, and 20.
 - Character voice presets from the historical project record: Ratu Cik Sima — Gacrux; Pangeran Empang Kuala — Alnilam; Utusan Pangeran — Rasalgethi; narrator — Charon.
 - The app's safe package importer maps `characterNames` and `voiceCharacterNames` to the active project's own character IDs; it does not trust hard-coded IDs from another workspace.
 - The prompt engine now reads `voiceCharacterIds` for speaking-character voice mapping. Narrator Charon remains excluded from Google Flow and is recorded separately for CapCut.
@@ -82,7 +82,7 @@ These changes are on the PR branch only. They are not yet merged into the main b
 | Storyline / 20-clip order | PASS | Aligned to recovered approved outline |
 | Duration and numbering | PASS | 20 × 10 seconds = 200 seconds |
 | Charon narration | DRAFT READY | 20/20 populated; producer review and CapCut recording required |
-| Character dialogue | DRAFT READY | 8 clips currently contain dialogue; approve diction and audition voices |
+| Character dialogue | DRAFT READY | 9 clips contain dialogue; approve diction and audition voices |
 | Voice mapping | STRUCTURE PASS | Presets match the historical project records; verify after import |
 | Music direction | DRAFT READY | Master Audio Bible and 20 cue texts exist; no approved master score yet |
 | Ambience / SFX / Foley / mix | STRUCTURE PASS | 20/20 populated; cue-to-shot review still required |
