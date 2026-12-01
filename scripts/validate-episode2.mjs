@@ -65,7 +65,8 @@ pkg.clips.forEach((clip, index) => {
   titles.add(clip.title);
 
   for (const field of required) assert.ok(String(clip[field] ?? '').trim(), `Clip ${n}: missing ${field}`);
-  assert.ok(Array.isArray(clip.referenceRequirements) && clip.referenceRequirements.length > 0, `Clip ${n}: every clip must have explicit reference requirements`);\n  assert.equal(clip.narrationVoice, '', `Clip ${n}: narration voice must remain unassigned until producer selects it`);
+  assert.ok(Array.isArray(clip.referenceRequirements) && clip.referenceRequirements.length > 0, `Clip ${n}: every clip must have explicit reference requirements`);
+  assert.equal(clip.narrationVoice, '', `Clip ${n}: narration voice must remain unassigned until producer selects it`);
   assert.ok(['Ingredient to Video','Frame-to-Frame'].includes(clip.renderMethod), `Clip ${n}: invalid render method`);
   methods[clip.renderMethod]++;
   if (clip.renderMethod === 'Frame-to-Frame') assert.ok(clip.frameReference?.trim(), `Clip ${n}: missing source frame`);
