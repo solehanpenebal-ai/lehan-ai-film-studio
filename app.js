@@ -583,7 +583,7 @@ function buildAudioPrompt(c,p){
  const episodeTwoAudio=episodeNumber>=2&&/putri tujuh/i.test(p.name||'');
  const selectedVoice=(c.voiceCharacterIds||[]).map(id=>chars.find(x=>x.id===id)).filter(Boolean);
  const selectedVisual=(c.characterIds||[]).map(id=>chars.find(x=>x.id===id)).filter(Boolean);
- const voiceChars=[...new Map([...selectedVoice,...selectedVisual].filter(x=>!isNarrator(x)).map(x=>[x.id,x])).values()];
+ const voiceChars=[...new Map(selectedVoice.filter(x=>!isNarrator(x)).map(x=>[x.id,x])).values()];
  const voiceMap=voiceChars.length?voiceChars.map(x=>'- '+x.name+' — '+(selectedVisual.some(v=>v.id===x.id)?'voice of selected on-screen character':'OFF-SCREEN CHARACTER VOICE; do not visualize speaker')+'; approved voice preset: '+(x.voice||'not specified')+'; performance/continuity: '+(x.rules||'follow approved voice identity without substitution')).join('\n'):'No character voice mapping selected. Do not invent a character voice.';
  const dialogue=(c.dialogue||'').trim()||'Tidak ada dialog tertulis pada kolom dialog. Jangan menciptakan kalimat, gumaman, tawa, atau lip-sync.';
  const inferred=deriveSceneAudio(c);
@@ -595,7 +595,7 @@ function buildAudioPrompt(c,p){
  const mix=(c.mix||'').trim()||'Jaga dialog tetap jelas; ambience berada di belakang aksi; sinkronkan SFX dengan gambar; pertahankan perspektif jarak, dinamika, dan headroom.';
  const transition=(c.transition||'').trim()||'Akhiri secara alami. Gunakan audio bridge ke klip berikutnya hanya jika kesinambungan membutuhkannya.';
  const workflow=episodeTwoAudio
-  ? 'EPISODE 2 WORKFLOW: Google Flow renders scene visuals with assigned character dialogue, BGM, ambience, SFX and Foley. Only narrator Charon narration is excluded from Flow and added separately in CapCut.'
+  ? 'EPISODE 2-ONWARD WORKFLOW: Google Flow renders silent visual-only footage. All character dialogue, Charon narration, BGM, ambience, SFX, Foley and final mixing are produced separately in CapCut using this cue sheet. Do not generate audio or lip-sync in Google Flow.'
   : 'EPISODE 1 / OTHER EPISODES WORKFLOW: Google Flow renders silent visual-only footage. Prepare dialogue, narration, BGM, ambience, SFX and Foley separately in CapCut according to that episode’s approved production rules.';
  const musicContinuity=episodeTwoAudio
   ? 'Use one continuous Episode 2 main musical identity across clips 01–20, as required by the production brief. The final theme title, motif, tempo, tonal center and instrumentation must follow the approved music direction when established; do not invent or claim an unapproved named theme. Separate renders cannot guarantee waveform-identical continuity; use one continuous master track in CapCut when exact continuity is required.'
@@ -603,7 +603,7 @@ function buildAudioPrompt(c,p){
    ? 'Follow only the approved music and audio continuity for this episode. Do not apply Episode 2 music identity or its Google Flow audio workflow to Episode 1.'
    : 'Follow this project’s approved music identity, if defined. Do not import another project’s music identity.';
  const postProduction=episodeTwoAudio
-  ? 'Import the Google Flow clip with its scene audio. Add only the separately generated Charon narration track from Narrator Studio; synchronize narration around character dialogue without masking it. If Flow audio needs correction, repair only that cue in CapCut.'
+  ? 'Import the silent Google Flow visual clip. Record and add assigned character dialogue, Charon narration, BGM, ambience, SFX and Foley separately in CapCut. Keep Charon narration on its own track; synchronize dialogue and Foley to the image. Do not use generated Google Flow audio.'
   : 'Import the silent Google Flow visual clip. Add this episode’s approved character dialogue, narration, BGM, ambience, SFX and Foley in CapCut. Keep Charon narration on its separate track and do not use Episode 2 scene-audio assumptions.';
  return [
  'NARRATOR / CAPCUT POST-PRODUCTION CUE SHEET 2.5',
