@@ -24,6 +24,32 @@ async function findExactDuplicateGroups(items){
  for(const item of items){const key=await assetFingerprint(item);if(!key)continue;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(item);}
  return [...groups.values()].filter(group=>group.length>1);
 }
+async function perceptualImageHash(item){
+ const blob=item.blob instanceof Blob?item.blob:null;if(!blob)return '';
+ let bitmap;
+ try{bitmap=await createImageBitmap(blob);}catch(_){return '';}
+ try{
+  const canvas=document.createElement('canvas');canvas.width=9;canvas.height=8;
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(bitmap,0,0,9,8);
+  const px=ctx.getImageData(0,0,9,8).data;let bits=0n;
+  for(let y=0;y<8;y++)for(let x=0;x<8;x++){
+   const a=(y*9+x)*4,b=(y*9+x+1)*4;
+   const ga=.299*px[a]+.587*px[a+1]+.114*px[a+2],gb=.299*px[b]+.587*px[b+1]+.114*px[b+2];
+   bits=(bits<<1n)|(ga>gb?1n:0n);
+  }
+  return bits.toString(16).padStart(16,'0');
+ }finally{bitmap.close?.();}
+}
+function hashDistance(a,b){let v=BigInt('0x'+a)^BigInt('0x'+b),n=0;while(v){n++;v&=v-1n;}return n;}
+async function findVisualDuplicateGroups(items,threshold=6){
+ const entries=[];
+ for(const item of items){const hash=await perceptualImageHash(item);if(hash)entries.push({item,hash});}
+ const parent=entries.map((_,i)=>i);
+ const root=i=>{while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i];}return i;};
+ for(let i=0;i<entries.length;i++)for(let j=i+1;j<entries.length;j++)if(hashDistance(entries[i].hash,entries[j].hash)<=threshold){const a=root(i),b=root(j);if(a!==b)parent[b]=a;}
+ const groups=new Map();entries.forEach((e,i)=>{const r=root(i);if(!groups.has(r))groups.set(r,[]);groups.get(r).push(e.item);});
+ return [...groups.values()].filter(g=>g.length>1);
+}
 function blobToDataUrl(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error||new Error('Gagal membaca gambar referensi.'));reader.readAsDataURL(blob);});}
 async function exportAll(){const items=(await allAssets()).filter(x=>!String(x.id||'').startsWith('__lpp_restore_stage__'));return Promise.all(items.map(async x=>({id:x.id,projectId:x.projectId,title:x.title,category:x.category,episode:x.episode,clips:x.clips,characters:x.characters||'',princeMaroonConfirmed:princeMaroonConfirmed(x),status:x.status,note:x.note,sourceType:x.sourceType,sourceName:x.sourceName,sourceUrl:x.sourceUrl,verifiedBy:x.verifiedBy,createdAt:x.createdAt,dataUrl:await blobToDataUrl(x.blob)})));}
 async function findApprovedCharacterReference(projectId,characterName){
@@ -156,12 +182,12 @@ document.addEventListener('click',async e=>{
  if(e.target.closest('#refDuplicateAudit')){
   try{
    const items=await all(window.__lppProjectForReferences?.id||'');
-   const groups=await findExactDuplicateGroups(items);
-   if(!groups.length){alert('Audit selesai. Tidak ditemukan file gambar yang identik secara byte dengan metadata aset yang sama pada proyek aktif. Gambar yang hanya tampak mirip tetap memerlukan pemeriksaan visual manual.');}
-   else{
-    const lines=groups.map((g,i)=>(i+1)+'. '+g.length+' salinan: '+g.map(x=>x.title||'Tanpa judul').join(' / '));
-    alert('Ditemukan '+groups.length+' kelompok aset identik (total '+groups.reduce((n,g)=>n+g.length,0)+' entri). Tidak ada gambar yang dihapus.\\n\\n'+lines.join('\\n'));
-   }
+   const exact=await findExactDuplicateGroups(items);
+   const visual=await findVisualDuplicateGroups(items,6);
+   const lines=visual.map((g,i)=>(i+1)+'. '+g.length+' gambar mirip: '+g.map(x=>x.title||'Tanpa judul').join(' / '));
+   const exactCount=exact.reduce((n,g)=>n+g.length,0);
+   if(!visual.length){alert('Audit visual selesai. Tidak ditemukan kelompok gambar yang cukup mirip berdasarkan perceptual hash. Pemeriksaan manual tetap diperlukan untuk gambar dengan sudut, crop, atau pose berbeda. File identik byte: '+exactCount+'. Tidak ada gambar yang dihapus.');}
+   else{alert('AUDIT VISUAL SELESAI\\nKelompok gambar mirip: '+visual.length+'\\nTotal aset dalam kelompok: '+visual.reduce((n,g)=>n+g.length,0)+'\\nFile identik byte: '+exactCount+'\\n\\n'+lines.join('\\n')+'\\n\\nIni kandidat kemiripan otomatis, bukan keputusan penghapusan. Tidak ada gambar yang dihapus.');}
   }catch(err){alert('Audit duplikasi gagal: '+(err.message||err));}
   return;
  }
