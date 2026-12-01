@@ -17,8 +17,7 @@ async function assetFingerprint(x){
  const blob=x.blob instanceof Blob?x.blob:null;if(!blob)return '';
  const bytes=await blob.arrayBuffer(),digest=await crypto.subtle.digest('SHA-256',bytes);
  const hash=Array.from(new Uint8Array(digest)).map(v=>v.toString(16).padStart(2,'0')).join('');
- const meta=[x.projectId||'',x.title||'',x.category||'',x.episode||'all',x.clips||'',x.characters||''].join('|');
- return hash+'::'+meta;
+ return hash;
 }
 async function findExactDuplicateGroups(items){
  const groups=new Map();
