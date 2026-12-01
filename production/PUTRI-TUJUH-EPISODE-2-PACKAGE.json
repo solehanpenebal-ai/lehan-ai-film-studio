@@ -16,7 +16,7 @@
       "number": 1,
       "duration": 10,
       "title": "PERINTAH PANGERAN",
-      "visual": "Interior balairung Kerajaan Empang Kuala. Pangeran Empang Kuala berdiri di hadapan ruang singgasana, mengenakan busana kerajaan merah marun tua/burgundy bersulam emas sesuai potret marun resmi. Ia memberi perintah kepada Utusan Pangeran yang berdiri hormat di hadapannya. Wajah dan ciri fisik keduanya wajib mengikuti Master Character Sheet Revisi 02; jangan menambah tokoh.",
+      "visual": "Interior balairung Kerajaan Empang Kuala. Pangeran Empang Kuala berdiri di hadapan ruang singgasana, mengenakan busana kerajaan merah marun tua/burgundy bersulam emas sesuai potret marun resmi. Ia memberi perintah kepada Utusan Pangeran yang berdiri hormat di hadapannya dengan busana hijau tua bersulam emas khusus Episode 2. Wajah dan ciri fisik keduanya wajib mengikuti Master Character Sheet Revisi 02; jangan menambah tokoh.",
       "shot": "Medium-wide two-shot dari sudut sedikit rendah, komposisi menempatkan Pangeran sebagai pemegang otoritas dan Utusan dalam sikap hormat.",
       "motion": "Dolly-in perlahan menuju Pangeran; Utusan menundukkan kepala setelah menerima amanah. Gerak minimal dan terkendali.",
       "lighting": "Cahaya hangat dari bukaan balairung, pantulan lembut pada sulaman emas, bayangan naturalistik dan palet historis konsisten.",
@@ -128,7 +128,7 @@
       "number": 5,
       "duration": 10,
       "title": "PERJALANAN KE SERI BUNGA TANJUNG",
-      "visual": "Perjalanan Utusan Pangeran menuju Negeri Seri Bunga Tanjung. Tampilkan lanskap pesisir dan jalur perjalanan Melayu Riau secara historis, tanpa bangunan modern, kendaraan modern, papan tanda, atau elemen kontemporer. Utusan membawa tepak sirih dengan aman.",
+      "visual": "Perjalanan Utusan Pangeran menuju Negeri Seri Bunga Tanjung. Tampilkan lanskap pesisir dan jalur perjalanan Melayu Riau secara historis, tanpa bangunan modern, kendaraan modern, papan tanda, atau elemen kontemporer. Utusan mengenakan busana hijau tua bersulam emas dan membawa tepak sirih dengan aman.",
       "shot": "Wide landscape establishing shot dengan Utusan terbaca sebagai subjek perjalanan; sisipkan detail medium pada tepak yang dibawa.",
       "motion": "Kamera tracking lateral perlahan mengikuti perjalanan; lingkungan bergerak alami, tidak membuat perpindahan lokasi yang tidak dijelaskan.",
       "lighting": "Cahaya alam lembut dan atmosferik, warna bumi dan hijau pesisir yang terkendali.",
@@ -297,7 +297,7 @@
       "number": 11,
       "duration": 10,
       "title": "TEPAK SIRIH DITERIMA",
-      "visual": "Ratu Cik Sima menerima tepak sirih kebesaran dari Utusan Pangeran. Ratu tetap mengenakan busana marun-emas; Utusan tetap hijau tua-emas. Properti tepak sirih harus sama dengan klip sebelumnya dan memiliki tepat tujuh combol.",
+      "visual": "Ratu Cik Sima menerima tepak sirih kebesaran dari Utusan Pangeran. Ratu tetap mengenakan busana marun-emas; Utusan tetap hijau tua-emas. Tepak sirih tetap tertutup selama proses penerimaan; jangan memperlihatkan atau menghitung combol pada klip ini. Properti harus sama dengan klip sebelumnya. Tujuh combol baru diperlihatkan setelah tepak dibuka pada klip 12.",
       "shot": "Medium close-up pada proses penerimaan, lalu insert tangan dan tepak sirih; jangan menutupi wajah atau mengubah bentuk properti.",
       "motion": "Gerakan penyerahan dan penerimaan lambat, sopan, dengan kedua tangan; kamera mengikuti properti secara stabil.",
       "lighting": "Cahaya hangat lembut dengan detail material tepak dan sulaman kostum terlihat.",
@@ -598,6 +598,7 @@
     "Koreksi workflow audio: Google Flow menghasilkan dialog karakter yang ditetapkan, ambience, SFX, dan Foley untuk klip; tidak menghasilkan narasi Charon atau BGM terpisah per klip. Master BGM berkesinambungan dan narasi Charon ditambahkan di CapCut.",
     "Setiap klip kini memiliki renderMethod eksplisit: Ingredient to Video untuk pengenalan lokasi/adegan baru dan Frame-to-Frame hanya untuk kesinambungan adegan yang sama. Lampirkan frame akhir klip sumber yang disebutkan; jangan gunakan frame sebelumnya bila lokasi atau komposisi tidak berkesinambungan.",
     "Dialog draft telah dipadatkan untuk slot 10 detik agar artikulasi Melayu Pesisir terdengar wajar dan tidak terburu-buru. Tetap perlu audisi suara dan persetujuan produser sebelum render final.",
-    "QC kontinuitas diperbarui: KLIP 07 memakai Ingredient to Video karena frame akhir KLIP 06 hanya establishing istana dan belum memuat Utusan; jangan memaksakan frame tanpa karakter. KLIP 18 shot dikoreksi agar tidak menampilkan Ratu, sesuai visual dan alur kepulangan Utusan."
+    "QC kontinuitas diperbarui: KLIP 07 memakai Ingredient to Video karena frame akhir KLIP 06 hanya establishing istana dan belum memuat Utusan; jangan memaksakan frame tanpa karakter. KLIP 18 shot dikoreksi agar tidak menampilkan Ratu, sesuai visual dan alur kepulangan Utusan.",
+    "QC wardrobe: deskripsi visual KLIP 01 dan KLIP 05 kini secara eksplisit mengunci busana Utusan hijau tua bersulam emas, bukan hanya mengandalkan metadata karakter. QC properti: KLIP 11 menegaskan tepak tetap tertutup; reveal tujuh combol hanya pada KLIP 12."
   ]
 }
