@@ -9,6 +9,7 @@ assert.match(appSource, /voiceMismatches\.length\)throw new Error/, 'Importer mu
 assert.ok(appSource.includes('Google Flow menghasilkan dialog persis dari karakter yang ditetapkan beserta ambience, SFX, dan Foley'), 'Episode 2 Master Bible must define the Google Flow scene-audio scope');
 assert.ok(appSource.includes('BGM terpisah per klip') && appSource.includes('master BGM berkesinambungan ditambahkan di CapCut'), 'Episode 2 Master Bible must route BGM to CapCut');
 assert.ok(appSource.includes('Jangan menghasilkan narasi Charon') && appSource.includes('Narasi Charon'), 'Episode 2 Master Bible must route Charon narration to CapCut');
+assert.equal((appSource.match(/const episodeTwoPlusAudio=episodeNumber>=2/g)||[]).length, 2, 'Episode 2 audio workflow must remain the default for later PUTRI TUJUH episodes');
 const flowPromptBuilder = appSource.slice(appSource.indexOf('function buildPrompt(c,p){'), appSource.indexOf('function buildAudioPrompt(c,p){'));
 assert.ok(flowPromptBuilder.includes('BACKGROUND MUSIC / BGM: DO NOT GENERATE IN GOOGLE FLOW'), 'Google Flow prompt must exclude per-clip BGM');
 assert.ok(flowPromptBuilder.includes('DO NOT generate BGM or narrator Charon narration in Google Flow'), 'Google Flow prompt must exclude BGM and Charon narration');
