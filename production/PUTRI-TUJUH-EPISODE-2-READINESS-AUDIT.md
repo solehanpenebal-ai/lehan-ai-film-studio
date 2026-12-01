@@ -95,6 +95,17 @@ The repository episode package's `synopsis` and `masterStoryline` currently summ
 
 **Required correction before script/prompt finalization:** reconcile the Episode 2 package summary and clip 15–20 beats with the approved local Master Storyline. Do not change the plot to a generic seven-combol interpretation. The narrative must preserve this causal chain: one largest combol containing pinang/gambir and six empty combol → Ratu explains eldest-daughter-first custom → Mayang Sari cannot be directly proposed to → Utusan returns → Pangeran hears the answer and becomes angry. This audit records the conflict; it does not authorize overwriting the local workspace or editing approved storyline data without a safe, reviewed change plan.
 
+
+## 2D. Prompt-engine change verification (PR branch only)
+
+The PR branch now contains the following prompt-engine edits in `app.js`:
+- Utusan Pangeran's green/gold costume lock applies to newly generated prompts for every episode, not only Episode 2.
+- The wording explicitly says existing Episode 1 rendered assets are not to be changed or rerendered and that Master Character Sheet Revisi 02 is not modified.
+- Google Flow's Episode 2 BGM fallback no longer assumes an already-approved motif, tempo, tonal center, instruments, or arrangement.
+- The CapCut cue-sheet music fallback uses the same approval guard and recommends a single continuous approved master track for exact continuity.
+
+A static source-string check on the PR branch confirms the new lock/fallback strings are present and the old unsafe music fallback strings are absent. This is **not** a JavaScript syntax test, GitHub Actions pass, Android runtime test, or live-site verification. The two successful PR workflow runs currently visible were created before the latest `app.js` change; no workflow run for the latest PR head SHA has yet been observed. Keep the PR unmerged until a fresh CI validation is available.
+
 ## 3. Canon checks visible in the package
 
 - Pangeran Empang Kuala: maroon / burgundy with gold embroidery.
