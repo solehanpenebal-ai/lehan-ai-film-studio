@@ -834,6 +834,7 @@ $('#importEpisodePackageFile').onchange=async e=>{
    if(Number(c.number)!==i+1||Number(c.duration)!==10||!String(c.title||'').trim())throw new Error('Validasi gagal pada klip '+String(i+1).padStart(2,'0')+'. Paket harus memiliki nomor 01–20, judul, dan durasi 10 detik.');
    if(c.characterNames!==undefined&&!Array.isArray(c.characterNames))throw new Error('Daftar karakter pada klip '+(i+1)+' tidak valid.');
    if(c.voiceCharacterNames!==undefined&&!Array.isArray(c.voiceCharacterNames))throw new Error('Daftar voice mapping pada klip '+(i+1)+' tidak valid.');
+   if(!Array.isArray(c.referenceRequirements)||!c.referenceRequirements.length||c.referenceRequirements.some(r=>!r||!String(r.kind||'').trim()||!String(r.title||'').trim()||!Array.isArray(r.matchTerms)||!r.matchTerms.length||!String(r.status||'').trim()))throw new Error('Reference Image Guide klip '+String(i+1).padStart(2,'0')+' belum memiliki kebutuhan referensi terstruktur. Impor dibatalkan agar panduan produksi tidak kosong.');
    const required=['visual','shot','motion','lighting','transition','narration','narrationLanguage','renderMethod','bgm','ambience','sfx','foley','mix'];
    const missing=required.filter(key=>!String(c[key]??'').trim());
    if(missing.length)throw new Error('Klip '+String(i+1).padStart(2,'0')+' belum lengkap: '+missing.join(', ')+'. Impor dibatalkan; lengkapi paket produksi terlebih dahulu.');
@@ -844,6 +845,13 @@ $('#importEpisodePackageFile').onchange=async e=>{
     if(speakers.length!==1)throw new Error('Dialog klip '+String(i+1).padStart(2,'0')+' harus memiliki tepat satu voice preset karakter.');
     if(!(c.characterNames||[]).includes(speakers[0]))throw new Error('Speaker dialog klip '+String(i+1).padStart(2,'0')+' tidak tercantum sebagai karakter dalam adegan.');
    }else if(speakers.length)throw new Error('Klip '+String(i+1).padStart(2,'0')+' memiliki voice mapping tanpa dialog.');
+  }
+  if(Number(ep.number)===2&&/putri tujuh/i.test(String(data.targetProjectNameIncludes||'PUTRI TUJUH'))){
+   const utusanClips=sorted.filter(c=>(c.characterNames||[]).some(n=>/utusan pangeran/i.test(n)));
+   const costumeLocks=utusanClips.filter(c=>(c.referenceRequirements||[]).some(r=>r.kind==='costume'&&/hijau tua bersulam emas/i.test(r.title)));
+   const referenceCount=sorted.reduce((n,c)=>n+c.referenceRequirements.length,0);
+   if(utusanClips.length!==15||costumeLocks.length!==15||referenceCount!==70)throw new Error('Validasi khusus Episode 2 gagal: wajib 15 kemunculan Utusan dengan kunci kostum hijau tua bersulam emas dan 70 kebutuhan referensi terstruktur. Tidak ada data yang diubah.');
+   if(sorted.some(c=>(c.characterNames||[]).some(n=>/utusan pangeran/i.test(n))&&!/hijau tua/i.test(c.visual)))throw new Error('Deskripsi visual Utusan Pangeran belum mengunci kostum hijau tua pada seluruh kemunculan. Impor dibatalkan.');
   }
   const target=project();
   if(!target||!/putri tujuh/i.test(target.name||''))throw new Error('Pilih proyek PUTRI TUJUH yang akan menerima paket, lalu ulangi impor. Proyek lain tidak disentuh.');
