@@ -178,6 +178,40 @@ async function renderAssets(p){
  }catch(e){host.textContent='Pustaka gagal dibuka: '+e.message;}
 }
 document.addEventListener('submit',async e=>{const form=e.target.closest('[data-ref-edit]');if(!form)return;e.preventDefault();try{const pid=window.__lppProjectForReferences?.id;if(!pid)throw new Error('Proyek aktif tidak ditemukan.');const items=await all(pid),item=items.find(x=>x.id===form.dataset.refEdit);if(!item)throw new Error('Aset referensi tidak ditemukan.');const fd=new FormData(form),next={...item,title:String(fd.get('title')||'').trim(),category:String(fd.get('category')||'Lainnya'),episode:String(fd.get('episode')||'all'),clips:String(fd.get('clips')||'').trim(),characters:String(fd.get('characters')||'').trim(),princeMaroonConfirmed:fd.get('princeMaroonConfirmed')==='on',status:String(fd.get('status')||'Konsep'),sourceType:String(fd.get('sourceType')||'Belum dicatat'),sourceName:String(fd.get('sourceName')||'').trim(),sourceUrl:String(fd.get('sourceUrl')||'').trim(),verifiedBy:String(fd.get('verifiedBy')||'').trim(),note:String(fd.get('note')||'').trim()};if(next.sourceUrl&&!/^https:\/\//i.test(next.sourceUrl))throw new Error('URL sumber harus menggunakan HTTPS.');if(['Terverifikasi','Disetujui sebagai acuan'].includes(next.status)&&(!next.verifiedBy||(!next.sourceName&&!next.sourceUrl)))throw new Error('Status verifikasi memerlukan nama verifikator dan nama sumber atau URL sumber.');if(isPrinceAsset(next)&&['Terverifikasi','Disetujui sebagai acuan'].includes(next.status)&&!princeMaroonConfirmed(next))throw new Error('Aset memuat Pangeran Empang Kuala. Periksa gambar dan centang konfirmasi busana merah marun sebelum menetapkan status verifikasi.');await put(next);await renderAssets(window.__lppProjectForReferences);if(window.toast)toast('Metadata referensi berhasil diperbarui.');}catch(err){alert('Metadata belum tersimpan: '+err.message);}});
+
+async function openVisualAuditReview(groups){
+ const old=document.getElementById('refVisualAuditDialog');if(old)old.remove();
+ const dialog=document.createElement('dialog');dialog.id='refVisualAuditDialog';
+ dialog.style.cssText='width:min(980px,94vw);max-height:88vh;overflow:auto;background:#17191f;color:#f4f4f5;border:1px solid #454955;border-radius:16px;padding:18px';
+ const urls=[];
+ const groupsHtml=groups.map((group,index)=>{
+  const cards=group.map(item=>{
+   const url=URL.createObjectURL(item.blob);urls.push(url);
+   return '<article style="min-width:0;border:1px solid #454955;border-radius:12px;overflow:hidden;background:#20232b"><img src="'+url+'" alt="'+esc(item.title)+'" style="display:block;width:100%;height:240px;object-fit:contain;background:#090a0d"><div style="padding:12px"><b>'+esc(item.title||'Tanpa judul')+'</b><p style="font-size:12px;color:#b8bdc8;margin:6px 0">'+esc(item.category||'Tanpa kategori')+' · '+(item.episode==='all'?'Master / semua episode':'Episode '+esc(item.episode||'?'))+'</p><p style="font-size:12px;color:#b8bdc8;margin:6px 0">Karakter: '+esc(item.characters||'Tidak dicatat')+'</p><p style="font-size:12px;color:#b8bdc8;margin:6px 0">'+esc(item.note||'Tidak ada catatan')+'</p><button type="button" class="btn btn-outline btn-small" data-ref-audit-archive="'+esc(item.id)+'">Arsipkan aset ini</button></div></article>';
+  }).join('');
+  return '<section style="margin:16px 0;padding:14px;border:1px solid #3b3f49;border-radius:12px"><h3 style="margin:0 0 10px">Kelompok '+(index+1)+' — '+group.length+' kandidat mirip</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">'+cards+'</div></section>';
+ }).join('');
+ dialog.innerHTML='<div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><div><div style="font-size:11px;letter-spacing:1px;color:#c8a95d">PEMERIKSAAN MANUAL</div><h2 style="margin:4px 0">Perbandingan aset yang mirip</h2></div><button type="button" class="btn btn-outline" data-ref-audit-close>Tutup</button></div><p style="color:#c5c8d0;font-size:13px">Sistem hanya mendeteksi kemiripan visual, bukan memastikan bahwa dua gambar adalah duplikat. Periksa wajah, pose, busana, sudut, dan fungsi aset. Aset yang diarsipkan tidak dihapus; gambar tetap tersimpan dan dapat ditemukan melalui filter status Arsip.</p>'+groupsHtml+'<div style="display:flex;justify-content:flex-end;margin-top:12px"><button type="button" class="btn btn-primary" data-ref-audit-close>Selesai memeriksa</button></div>';
+ document.body.appendChild(dialog);
+ const cleanup=()=>{urls.forEach(url=>URL.revokeObjectURL(url));dialog.remove();};
+ dialog.addEventListener('click',async event=>{
+  if(event.target.closest('[data-ref-audit-close]')){cleanup();return;}
+  const archive=event.target.closest('[data-ref-audit-archive]');if(!archive)return;
+  const id=archive.dataset.refAuditArchive;
+  if(!confirm('Arsipkan aset ini? Gambar tidak akan dihapus, tetapi statusnya berubah menjadi Arsip. Pastikan aset ini bukan satu-satunya acuan wajah atau kostum yang disetujui.'))return;
+  try{
+   const pid=window.__lppProjectForReferences?.id,items=await all(pid),item=items.find(x=>x.id===id);
+   if(!item)throw new Error('Aset tidak ditemukan.');
+   await put({...item,status:'Arsip',visualAuditReviewedAt:new Date().toISOString()});
+   archive.disabled=true;archive.textContent='Sudah diarsipkan';
+   await renderAssets(window.__lppProjectForReferences);
+   if(window.toast)toast('Aset diarsipkan; file gambar tetap tersimpan.');
+  }catch(error){alert('Aset belum dapat diarsipkan: '+(error.message||error));}
+ });
+ dialog.addEventListener('close',cleanup,{once:true});
+ if(typeof dialog.showModal==='function')dialog.showModal();else{dialog.setAttribute('open','');}
+}
+
 document.addEventListener('click',async e=>{
  if(e.target.closest('#refDuplicateAudit')){
   try{
@@ -187,7 +221,7 @@ document.addEventListener('click',async e=>{
    const lines=visual.map((g,i)=>(i+1)+'. '+g.length+' gambar mirip: '+g.map(x=>x.title||'Tanpa judul').join(' / '));
    const exactCount=exact.reduce((n,g)=>n+g.length,0);
    if(!visual.length){alert('Audit visual selesai. Tidak ditemukan kelompok gambar yang cukup mirip berdasarkan perceptual hash. Pemeriksaan manual tetap diperlukan untuk gambar dengan sudut, crop, atau pose berbeda. File identik byte: '+exactCount+'. Tidak ada gambar yang dihapus.');}
-   else{alert('AUDIT VISUAL SELESAI\\nKelompok gambar mirip: '+visual.length+'\\nTotal aset dalam kelompok: '+visual.reduce((n,g)=>n+g.length,0)+'\\nFile identik byte: '+exactCount+'\\n\\n'+lines.join('\\n')+'\\n\\nIni kandidat kemiripan otomatis, bukan keputusan penghapusan. Tidak ada gambar yang dihapus.');}
+   else{openVisualAuditReview(visual);}
   }catch(err){alert('Audit duplikasi gagal: '+(err.message||err));}
   return;
  }
