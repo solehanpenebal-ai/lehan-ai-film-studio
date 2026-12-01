@@ -32,9 +32,10 @@
 - Proposed BGM cue is present in 20/20 clips.
 - Ambience, SFX, Foley, and mixing instructions are populated in 20/20 clips.
 - The Episode 2 Master Audio Bible is a draft and defines the reusable sound identity, dialogue hierarchy, narration workflow, per-clip cue map, and one continuous CapCut master music track.
+- A separate `PUTRI-TUJUH-EPISODE-2-VOICE-AND-NARRATION-CUE-SHEET.md` now consolidates all 9 dialogue lines, speaker presets, and 20 Charon narration drafts for review.
 - The instrument palette has been tightened against cultural sources: gambus, bebano, gedombak, and nafiri are listed for Riau in the Ministry of Education source; rebab and gong are treated as broader Bengkalis/Malay regional colours, not proof of one fixed royal ensemble. Serunai is not part of the default Riau score.
 - No final composition, recorded stems, approved mix, or master music file has been produced or auditioned. The cue text is not equivalent to a completed score.
-- BGM in per-clip Google Flow outputs must not be treated as the final continuity master. The final soundtrack requires a single continuous approved music track in CapCut.
+- Google Flow is instructed not to generate a separate BGM per clip. The `bgm` field is a musical direction cue; the final soundtrack requires one continuous approved master track in CapCut.
 
 ## 4. Character and costume verification
 
@@ -88,8 +89,8 @@ These changes are on the PR branch only. They are not yet merged into the main b
 |---|---|---|
 | Storyline / 20-clip order | PASS | Aligned to recovered approved outline |
 | Duration and numbering | PASS | 20 × 10 seconds = 200 seconds |
-| Charon narration | DRAFT READY | 20/20 populated; producer review and CapCut recording required |
-| Character dialogue | DRAFT READY | 9 clips contain dialogue; approve diction and audition voices |
+| Charon narration | DRAFT READY | 20/20 populated; consolidated cue sheet created; producer review and CapCut recording required |
+| Character dialogue | DRAFT READY | 9 clips contain dialogue; consolidated voice cue sheet created; approve diction and audition voices |
 | Voice mapping | STRUCTURE PASS | Presets match the historical project records; verify after import |
 | Music direction | DRAFT READY | Master Audio Bible and 20 cue texts exist; no approved master score yet |
 | Ambience / SFX / Foley / mix | STRUCTURE PASS | 20/20 populated; Flow handles scene sound, CapCut handles Charon narration/master BGM/final mix; cue-to-shot review still required |
