@@ -13,6 +13,18 @@ function displayedStatus(x){return isPrinceAsset(x)&&!princeMaroonConfirmed(x)?'
 function db(){if(dbPromise)return dbPromise;dbPromise=new Promise((resolve,reject)=>{const q=indexedDB.open(DB,1);q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains(STORE))q.result.createObjectStore(STORE,{keyPath:'id'});};q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);});return dbPromise;}
 function all(pid){return db().then(d=>new Promise((resolve,reject)=>{const q=d.transaction(STORE).objectStore(STORE).getAll();q.onsuccess=()=>resolve(q.result.filter(x=>x.projectId===pid&&!String(x.id||'').startsWith('__lpp_restore_stage__')).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)));q.onerror=()=>reject(q.error);}));}
 function allAssets(){return db().then(d=>new Promise((resolve,reject)=>{const q=d.transaction(STORE).objectStore(STORE).getAll();q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);}));}
+async function assetFingerprint(x){
+ const blob=x.blob instanceof Blob?x.blob:null;if(!blob)return '';
+ const bytes=await blob.arrayBuffer(),digest=await crypto.subtle.digest('SHA-256',bytes);
+ const hash=Array.from(new Uint8Array(digest)).map(v=>v.toString(16).padStart(2,'0')).join('');
+ const meta=[x.projectId||'',x.title||'',x.category||'',x.episode||'all',x.clips||'',x.characters||''].join('|');
+ return hash+'::'+meta;
+}
+async function findExactDuplicateGroups(items){
+ const groups=new Map();
+ for(const item of items){const key=await assetFingerprint(item);if(!key)continue;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(item);}
+ return [...groups.values()].filter(group=>group.length>1);
+}
 function blobToDataUrl(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error||new Error('Gagal membaca gambar referensi.'));reader.readAsDataURL(blob);});}
 async function exportAll(){const items=(await allAssets()).filter(x=>!String(x.id||'').startsWith('__lpp_restore_stage__'));return Promise.all(items.map(async x=>({id:x.id,projectId:x.projectId,title:x.title,category:x.category,episode:x.episode,clips:x.clips,characters:x.characters||'',princeMaroonConfirmed:princeMaroonConfirmed(x),status:x.status,note:x.note,sourceType:x.sourceType,sourceName:x.sourceName,sourceUrl:x.sourceUrl,verifiedBy:x.verifiedBy,createdAt:x.createdAt,dataUrl:await blobToDataUrl(x.blob)})));}
 async function findApprovedCharacterReference(projectId,characterName){
@@ -113,7 +125,7 @@ function put(x){return db().then(d=>new Promise((resolve,reject)=>{const t=d.tra
 function del(id){return db().then(d=>new Promise((resolve,reject)=>{const t=d.transaction(STORE,'readwrite');t.objectStore(STORE).delete(id);t.oncomplete=resolve;t.onerror=()=>reject(t.error);}));}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function page(p){
- return '<div class="page-head"><div><div class="eyebrow">PRODUCTION ASSETS</div><h1>Master Reference Library</h1><p>Pustaka gambar induk untuk karakter, properti, lokasi, kostum, dan storyboard. Gambar disimpan terpisah dari data proyek.</p></div><div class="card-actions"><button class="btn btn-outline" id="refExportAudit">Unduh paket audit visual</button><button class="btn btn-outline" id="refImportSeed">＋ Impor paket 33 aset</button><button class="btn btn-primary" id="refChoose">＋ Tambah referensi</button></div></div>'+
+ return '<div class="page-head"><div><div class="eyebrow">PRODUCTION ASSETS</div><h1>Master Reference Library</h1><p>Pustaka gambar induk untuk karakter, properti, lokasi, kostum, dan storyboard. Gambar disimpan terpisah dari data proyek.</p></div><div class="card-actions"><button class="btn btn-outline" id="refDuplicateAudit">Audit duplikasi</button><button class="btn btn-outline" id="refExportAudit">Unduh paket audit visual</button><button class="btn btn-outline" id="refImportSeed">＋ Impor paket 33 aset</button><button class="btn btn-primary" id="refChoose">＋ Tambah referensi</button></div></div>'+
  '<section class="panel" style="margin-top:16px"><h3>Tambah referensi visual</h3><div class="form-grid">'+
  '<label>Nama referensi<input id="refTitle" maxlength="100" placeholder="Contoh: Tepak Sirih — tampilan terbuka"></label>'+
  '<label>Kategori<select id="refCategory"><option>Arsitektur</option><option>Lokasi</option><option>Geografi dan lingkungan</option><option>Flora dan fauna</option><option>Adat dan upacara</option><option>Properti adat</option><option>Karakter</option><option>Kostum dan tekstil</option><option>Warna dan tekstur</option><option>Storyboard</option><option>Lainnya</option></select></label>'+
@@ -142,6 +154,18 @@ async function renderAssets(p){
 }
 document.addEventListener('submit',async e=>{const form=e.target.closest('[data-ref-edit]');if(!form)return;e.preventDefault();try{const pid=window.__lppProjectForReferences?.id;if(!pid)throw new Error('Proyek aktif tidak ditemukan.');const items=await all(pid),item=items.find(x=>x.id===form.dataset.refEdit);if(!item)throw new Error('Aset referensi tidak ditemukan.');const fd=new FormData(form),next={...item,title:String(fd.get('title')||'').trim(),category:String(fd.get('category')||'Lainnya'),episode:String(fd.get('episode')||'all'),clips:String(fd.get('clips')||'').trim(),characters:String(fd.get('characters')||'').trim(),princeMaroonConfirmed:fd.get('princeMaroonConfirmed')==='on',status:String(fd.get('status')||'Konsep'),sourceType:String(fd.get('sourceType')||'Belum dicatat'),sourceName:String(fd.get('sourceName')||'').trim(),sourceUrl:String(fd.get('sourceUrl')||'').trim(),verifiedBy:String(fd.get('verifiedBy')||'').trim(),note:String(fd.get('note')||'').trim()};if(next.sourceUrl&&!/^https:\/\//i.test(next.sourceUrl))throw new Error('URL sumber harus menggunakan HTTPS.');if(['Terverifikasi','Disetujui sebagai acuan'].includes(next.status)&&(!next.verifiedBy||(!next.sourceName&&!next.sourceUrl)))throw new Error('Status verifikasi memerlukan nama verifikator dan nama sumber atau URL sumber.');if(isPrinceAsset(next)&&['Terverifikasi','Disetujui sebagai acuan'].includes(next.status)&&!princeMaroonConfirmed(next))throw new Error('Aset memuat Pangeran Empang Kuala. Periksa gambar dan centang konfirmasi busana merah marun sebelum menetapkan status verifikasi.');await put(next);await renderAssets(window.__lppProjectForReferences);if(window.toast)toast('Metadata referensi berhasil diperbarui.');}catch(err){alert('Metadata belum tersimpan: '+err.message);}});
 document.addEventListener('click',async e=>{
+ if(e.target.closest('#refDuplicateAudit')){
+  try{
+   const items=await all(window.__lppProjectForReferences?.id||'');
+   const groups=await findExactDuplicateGroups(items);
+   if(!groups.length){alert('Audit selesai. Tidak ditemukan file gambar yang identik secara byte dengan metadata aset yang sama pada proyek aktif. Gambar yang hanya tampak mirip tetap memerlukan pemeriksaan visual manual.');}
+   else{
+    const lines=groups.map((g,i)=>(i+1)+'. '+g.length+' salinan: '+g.map(x=>x.title||'Tanpa judul').join(' / '));
+    alert('Ditemukan '+groups.length+' kelompok aset identik (total '+groups.reduce((n,g)=>n+g.length,0)+' entri). Tidak ada gambar yang dihapus.\\n\\n'+lines.join('\\n'));
+   }
+  }catch(err){alert('Audit duplikasi gagal: '+(err.message||err));}
+  return;
+ }
  if(e.target.closest('#refImportSeed')){document.getElementById('refSeedFile').click();return;}
  if(e.target.closest('#refChoose,#refPick')){document.getElementById('refFiles').click();return;}
  if(e.target.closest('#refExportAudit')){try{const items=await exportAll();const payload={schema:'lpp-reference-audit-v1',projectId:window.__lppProjectForReferences?.id||'',exportedAt:new Date().toISOString(),assets:items};const blob=new Blob([JSON.stringify(payload)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='lehan-reference-library-visual-audit.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);if(window.toast)toast('Paket audit visual disiapkan: '+items.length+' aset.');}catch(err){alert('Paket audit gagal dibuat: '+err.message);}return;}
