@@ -6,7 +6,7 @@
 ## 1. Authority and approval status
 - The Episode 2 Master Storyline controls every spoken line and narration beat. Do not add plot facts, motives, characters, or actions not supported by it.
 - The dialogue and narration in the episode package are proposed drafts. They are not producer-approved final recordings until reviewed and accepted.
-- Narrator: **Charon**. Narration is recorded separately and added in CapCut. Google Flow renders visual-only silent footage; never generate narrator speech, character dialogue, music, ambience, SFX, Foley, or lip-sync in Flow.
+- Narrator: **Charon**. Narration is recorded separately and added in CapCut. Google Flow renders scene visuals with only assigned character dialogue, scene ambience, SFX, and Foley; never generate Charon narrator speech or voice-over. One continuous master BGM and Charon narration are added in CapCut.
 - Character voice mapping for the three Episode 2 speaking roles: Ratu Cik Sima — **Gacrux**; Pangeran Empang Kuala — **Alnilam**; Utusan Pangeran — **Rasalgethi**.
 - Full cast voice presets recorded in the 29 November 2026 workspace backup (historical snapshot; verify after importing into the live workspace):
   | Character | Stored voice preset |
