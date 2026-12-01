@@ -496,6 +496,7 @@ function buildPrompt(c,p){
  const b=normalizeBible(p),chars=p.characters||[];
  const selected=(c.characterIds||[]).map(id=>chars.find(x=>x.id===id)).filter(Boolean);
  const visualChars=selected.filter(x=>!isNarrator(x));
+ const speakingChars=(c.voiceCharacterIds||[]).map(id=>chars.find(x=>x.id===id)).filter(x=>x&&!isNarrator(x));
  const characterSection=visualChars.length?visualChars.map(x=>{
   const prince=isPrinceEmpang(x),profile=compactCharacterProfile(x),episode=Number(c.episodeNumber)||1,costume=episodeCostumeFor(x,episode),costumeRef=episodeCostumeReferenceFor(x,episode);
   return [
@@ -548,7 +549,7 @@ function buildPrompt(c,p){
  '', ...(episodeTwoAudio ? [
  'G. GOOGLE FLOW SCENE AUDIO — EPISODE 2 AND ALL SUBSEQUENT EPISODES; NARRATOR EXCLUDED',
  'CHARACTER DIALOGUE: '+((c.dialogue||'').trim()||'No dialogue is assigned to this clip. Do not invent speech, vocalizations, laughter, or extra speakers.')+' Use only selected on-screen speaking characters and official voice mapping. Dialogue language: Bahasa Melayu Pesisir. Preserve exact wording; do not paraphrase. Natural mouth movement/lip-sync only for assigned speaking characters.',
- 'CHARACTER VOICE MAPPING: '+(visualChars.map(x=>x.name+' — voice preset '+(x.voice||'not specified')).join('; ')||'No speaking character assigned; do not invent voices.'),
+ 'CHARACTER VOICE MAPPING: '+(speakingChars.map(x=>x.name+' — voice preset '+(x.voice||'not specified')).join('; ')||'No speaking character is linked in the voice-mapping field; do not invent voices.'),
  'BACKGROUND MUSIC / BGM: '+((c.bgm||c.music||'').trim()||'Maintain the approved Episode 2 musical identity and continuity. Do not invent or specify a theme name, motif, tempo, tonal center, instruments, or arrangement until the producer approves a music brief. For exact continuity across separate renders, use one continuous approved master music track in CapCut.'),
  'ENVIRONMENTAL AMBIENCE: '+((c.ambience||'').trim()||deriveSceneAudio(c).ambience),
  'ACTION SFX: '+((c.sfxCues||c.sfx||'').trim()||deriveSceneAudio(c).sfx),
