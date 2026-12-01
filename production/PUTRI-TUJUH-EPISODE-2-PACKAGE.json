@@ -38,7 +38,9 @@
         "Pangeran Empang Kuala"
       ],
       "narrationVoice": "Charon",
-      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus"
+      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
+      "renderMethod": "Ingredient to Video",
+      "frameReference": ""
     },
     {
       "number": 2,
@@ -47,7 +49,7 @@
       "visual": "Tepak sirih kebesaran kerajaan disiapkan dan diperiksa sebelum dibawa sebagai tanda pinangan. Tampilkan wadah tertutup atau bagian luarnya beserta kain pembungkus dan ornamen yang sesuai referensi properti resmi. Jangan membuka tepak atau memperlihatkan tujuh combol pada klip ini; susunan combol baru diungkap setelah tepak diterima Ratu pada klip 12.",
       "shot": "Close-up tiga-perempat pada tepak sirih yang masih tertutup, komposisi menampilkan bentuk wadah dan ornamen tanpa membuka isi.",
       "motion": "Slow controlled push-in pada permukaan dan detail ukiran tepak; tidak ada tangan membuka wadah.",
-      "lighting": "Cahaya lembut terarah menonjolkan tekstur wadah dan isi; warna material alami, tanpa kilau fantasi.",
+      "lighting": "Cahaya lembut terarah menonjolkan tekstur permukaan, material, dan ornamen luar tepak yang masih tertutup; jangan memperlihatkan atau menyinari isi wadah.",
       "dialogue": "",
       "sfx": "Foley halus kain pembungkus dan penempatan tepak tertutup di atas alas; tanpa bunyi combol atau isi wadah.",
       "music": "",
@@ -61,7 +63,9 @@
       "characterNames": [],
       "voiceCharacterNames": [],
       "narrationVoice": "Charon",
-      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus"
+      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
+      "renderMethod": "Ingredient to Video",
+      "frameReference": ""
     },
     {
       "number": 3,
@@ -89,7 +93,9 @@
         "Utusan Pangeran"
       ],
       "narrationVoice": "Charon",
-      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus"
+      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
+      "renderMethod": "Ingredient to Video",
+      "frameReference": ""
     },
     {
       "number": 4,
@@ -114,7 +120,9 @@
       ],
       "voiceCharacterNames": [],
       "narrationVoice": "Charon",
-      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus"
+      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
+      "renderMethod": "Ingredient to Video",
+      "frameReference": ""
     },
     {
       "number": 5,
@@ -139,7 +147,9 @@
       ],
       "voiceCharacterNames": [],
       "narrationVoice": "Charon",
-      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus"
+      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
+      "renderMethod": "Frame to Video",
+      "frameReference": "KLIP 04 — frame akhir keberangkatan Utusan"
     },
     {
       "number": 6,
@@ -162,7 +172,9 @@
       "characterNames": [],
       "voiceCharacterNames": [],
       "narrationVoice": "Charon",
-      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus"
+      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
+      "renderMethod": "Ingredient to Video",
+      "frameReference": ""
     },
     {
       "number": 7,
@@ -187,7 +199,9 @@
       ],
       "voiceCharacterNames": [],
       "narrationVoice": "Charon",
-      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus"
+      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
+      "renderMethod": "Frame to Video",
+      "frameReference": "KLIP 06 — frame akhir establishing Istana Seri Bunga Tanjung"
     },
     {
       "number": 8,
@@ -215,14 +229,16 @@
         "Ratu Cik Sima"
       ],
       "narrationVoice": "Charon",
-      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus"
+      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
+      "renderMethod": "Ingredient to Video",
+      "frameReference": ""
     },
     {
       "number": 9,
       "duration": 10,
       "title": "SAMBUTAN KERAJAAN",
       "visual": "Ratu Cik Sima menerima kedatangan Utusan Pangeran di balairung. Ratu tampil dengan sanggul hitam, mahkota, dan busana kerajaan marun-emas sesuai referensi resmi; Utusan tampil hijau tua bersulam emas. Ekspresi Ratu tenang dan berwibawa.",
-      "shot": "Medium close-up Ratu untuk respons, kemudian over-the-shoulder dari belakang Utusan bila diperlukan; pertahankan orientasi ruang.",
+      "shot": "Medium two-shot yang memperlihatkan Utusan sebagai pembicara; tahan kamera pada wajah Utusan saat dialog Rasalgethi, lalu ambil reaksi Ratu setelah kalimat selesai. Jaga sumbu pandang dan posisi singgasana.",
       "motion": "Gerak kamera halus; Ratu memberi isyarat penerimaan dengan gestur kecil yang anggun, tanpa dialog rekaan.",
       "lighting": "Key light lembut pada wajah Ratu, fill naturalistik; warna kostum tetap sesuai referensi.",
       "dialogue": "Utusan Pangeran (Rasalgethi): “Ampun, Tuanku. Patik datang membawa amanah daripada Pangeran Empang Kuala.”",
@@ -243,15 +259,17 @@
         "Utusan Pangeran"
       ],
       "narrationVoice": "Charon",
-      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus"
+      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
+      "renderMethod": "Frame to Video",
+      "frameReference": "KLIP 08 — frame akhir Utusan menghadap Ratu"
     },
     {
       "number": 10,
       "duration": 10,
       "title": "PENYAMPAIAN PINANGAN",
       "visual": "Utusan menyampaikan maksud pinangan Pangeran Empang Kuala kepada Ratu Cik Sima. Kedua karakter mempertahankan busana resmi Episode 2: Ratu marun-emas, Utusan hijau tua-emas. Tepak sirih kebesaran dibawa sebagai tanda kehormatan dan diletakkan dalam komposisi yang terlihat.",
-      "shot": "Medium two-shot formal; sisipkan insert tepak sirih tanpa menghilangkan hubungan visual kedua tokoh.",
-      "motion": "Utusan menyampaikan maksud melalui gestur sopan; hindari lip-sync atau dialog baru yang tidak ditetapkan.",
+      "shot": "Medium two-shot formal dengan wajah Utusan terbaca saat menyampaikan dialog; sisipkan insert tepak sirih tanpa menghilangkan hubungan visual kedua tokoh.",
+      "motion": "Utusan menyampaikan maksud pinangan dengan gestur sopan. Tampilkan wajah Utusan dengan jelas saat ia berbicara agar dialog Rasalgethi dan gerak bibirnya selaras; Ratu mendengarkan tanpa dialog tambahan.",
       "lighting": "Pencahayaan interior konsisten, fokus lembut pada wajah dan tepak sirih.",
       "dialogue": "Utusan Pangeran (Rasalgethi): “Patik menyampaikan pinangan Tuanku Pangeran untuk Mayang Sari, putri bungsu Tuanku.”",
       "sfx": "Foley penempatan tepak dan gerak kain.",
@@ -271,7 +289,9 @@
         "Utusan Pangeran"
       ],
       "narrationVoice": "Charon",
-      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus"
+      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
+      "renderMethod": "Frame to Video",
+      "frameReference": "KLIP 09 — frame akhir sambutan di balairung"
     },
     {
       "number": 11,
@@ -297,7 +317,9 @@
       ],
       "voiceCharacterNames": [],
       "narrationVoice": "Charon",
-      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus"
+      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
+      "renderMethod": "Frame to Video",
+      "frameReference": "KLIP 10 — frame akhir penyampaian pinangan"
     },
     {
       "number": 12,
@@ -323,7 +345,9 @@
       ],
       "voiceCharacterNames": [],
       "narrationVoice": "Charon",
-      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus"
+      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
+      "renderMethod": "Frame to Video",
+      "frameReference": "KLIP 11 — frame akhir penyerahan tepak"
     },
     {
       "number": 13,
@@ -346,7 +370,9 @@
       "characterNames": [],
       "voiceCharacterNames": [],
       "narrationVoice": "Charon",
-      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus"
+      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
+      "renderMethod": "Frame to Video",
+      "frameReference": "KLIP 12 — frame akhir susunan tepat tujuh combol"
     },
     {
       "number": 14,
@@ -369,7 +395,9 @@
       "characterNames": [],
       "voiceCharacterNames": [],
       "narrationVoice": "Charon",
-      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus"
+      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
+      "renderMethod": "Frame to Video",
+      "frameReference": "KLIP 13 — frame akhir combol terbesar berisi pinang dan gambir"
     },
     {
       "number": 15,
@@ -397,7 +425,9 @@
         "Ratu Cik Sima"
       ],
       "narrationVoice": "Charon",
-      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus"
+      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
+      "renderMethod": "Ingredient to Video",
+      "frameReference": ""
     },
     {
       "number": 16,
@@ -422,15 +452,17 @@
       ],
       "voiceCharacterNames": [],
       "narrationVoice": "Charon",
-      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus"
+      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
+      "renderMethod": "Frame to Video",
+      "frameReference": "KLIP 15 — frame akhir penjelasan adat"
     },
     {
       "number": 17,
       "duration": 10,
       "title": "JAWABAN RATU",
       "visual": "Ratu Cik Sima menegaskan jawaban kerajaan kepada Utusan Pangeran: pinangan untuk Mayang Sari tidak dapat langsung diterima karena adat mendahulukan putri tertua. Ratu tetap mengenakan busana kerajaan marun-emas, mahkota, dan sanggul hitam sesuai Master Character Sheet Revisi 02. Utusan mendengarkan dengan hormat dalam busana hijau tua bersulam emas. Jangan menggambarkan Ratu menerima pinangan Mayang Sari atau mengubah alasan jawaban.",
-      "shot": "Medium close-up Ratu, lalu komposisi over-the-shoulder menuju Utusan; pertahankan sumbu pandang.",
-      "motion": "Ratu memberi jawaban dengan gestur tenang dan tegas; jangan menciptakan dialog verbal atau ekspresi berlebihan.",
+      "shot": "Medium close-up Ratu dengan wajah dan gerak bibir terbaca selama dialog Gacrux; setelah kalimat selesai, pindah ke reaksi Utusan melalui over-the-shoulder. Pertahankan sumbu pandang.",
+      "motion": "Ratu menyampaikan jawaban dengan gestur tenang dan tegas; gerak bibir hanya mengikuti kalimat yang tercantum. Setelah dialog selesai, kamera menangkap reaksi Utusan tanpa dialog baru.",
       "lighting": "Pencahayaan lembut yang menjaga wibawa Ratu dan detail kostum marun-emas.",
       "dialogue": "Ratu Cik Sima (Gacrux): “Maka, pinangan bagi Mayang Sari belum dapat beta terima, selagi kakanda-kakandanya belum menikah.”",
       "sfx": "Foley gestur Ratu dan gerak kain.",
@@ -450,7 +482,9 @@
         "Ratu Cik Sima"
       ],
       "narrationVoice": "Charon",
-      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus"
+      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
+      "renderMethod": "Ingredient to Video",
+      "frameReference": ""
     },
     {
       "number": 18,
@@ -476,7 +510,9 @@
       "voiceCharacterNames": [],
       "narrationVoice": "Charon",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
-      "productionNote": "Tidak ada dialog pada klip keberangkatan; laporan lisan kepada Pangeran ditempatkan pada KLIP 19 sesuai Master Storyline."
+      "productionNote": "Tidak ada dialog pada klip keberangkatan; laporan lisan kepada Pangeran ditempatkan pada KLIP 19 sesuai Master Storyline.",
+      "renderMethod": "Ingredient to Video",
+      "frameReference": ""
     },
     {
       "number": 19,
@@ -504,7 +540,9 @@
         "Utusan Pangeran"
       ],
       "narrationVoice": "Charon",
-      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus"
+      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
+      "renderMethod": "Ingredient to Video",
+      "frameReference": ""
     },
     {
       "number": 20,
@@ -531,7 +569,9 @@
         "Pangeran Empang Kuala"
       ],
       "narrationVoice": "Charon",
-      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus"
+      "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
+      "renderMethod": "Frame to Video",
+      "frameReference": "KLIP 19 — frame akhir laporan Utusan kepada Pangeran"
     }
   ],
   "productionStatus": "development-draft",
