@@ -43,12 +43,19 @@
 - Pangeran Empang Kuala — Alnilam; maroon/burgundy with gold embroidery, using the corrected maroon portrait rather than the old green panel on the composite poster.
 - Utusan Pangeran — Rasalgethi; dark green with gold embroidery from Episode 2 onward. Episode 1's completed maroon renders remain archived and unchanged.
 
-### Critical visual blocker — Utusan green costume image
-The 29 November historical backup contains an approved card titled **Utusan Pangeran — acuan wajah dan busana marun**. It is a valid possible face/identity anchor only; it is not an approved green Episode 2 costume reference. No separately approved green/gold Utusan costume image was found in that backup.
+### Critical visual gate — Utusan green costume reference
 
-A handoff document has been added: `production/PUTRI-TUJUH-EPISODE-2-UTUSAN-COSTUME-REFERENCE-HANDOFF.md`. It specifies a wardrobe-only edit using the approved face anchor, with strict preservation of face, apparent age, hair, moustache, beard, body proportions, and identity. The green image must remain unapproved until the producer compares it with the original face reference. **Do not batch-render clips containing the Utusan until the green costume image is saved and manually attached in Google Flow.**
+The producer requested a wardrobe-only change on Master Character Sheet Revisi 02: Utusan Pangeran wears dark green with gold embroidery from Episode 2 onward; the Episode 1 maroon render remains archived and unchanged.
 
-The revised Master Character Sheet image now depicts the Utusan in dark green with gold embroidery. It still requires a face-identity comparison against the original approved Utusan portrait and must be uploaded to the live Master Reference Library before the app can claim the costume reference is stored. Until then, retain the manual attachment/identity-check gate.
+A revised sheet image has been generated in the current conversation showing the Utusan in dark green and gold. It is a **candidate revision, not yet a verified master asset**. The image is a regenerated sheet, so the Utusan face must be compared directly with the original approved Utusan portrait before it can be marked approved. Do not assume exact facial identity merely because the character looks similar.
+
+Required gate:
+1. Compare the Utusan face in the revised sheet against the original approved face anchor.
+2. If any facial identity difference is visible, do not use the revised panel as the face reference; preserve the original face anchor and make a wardrobe-only correction.
+3. Save the verified revised sheet and a separate face-locked green costume reference into the live Master Reference Library.
+4. Manually attach the face anchor and green costume reference to relevant Google Flow clips.
+
+The application still reports a blocker until the verified green costume reference is stored in the live project library. The newly generated sheet is not proof of live-library storage.
 
 ## 5. Historical Reference Library snapshot (29 November 2026)
 
@@ -70,7 +77,7 @@ This backup is a historical snapshot, not proof of current live Android state. D
 - The Utusan costume override begins at Episode 2; Episode 1 maroon renders remain unchanged.
 - The Episode 2 scene-audio workflow and prompt structure are used for Episode 2 and later episodes; Charon narration remains separate.
 - Prompt voice mapping uses only explicitly assigned speaking characters.
-- The prompt engine and character repair functions now state that the green Episode 2 costume image is missing and required before rendering.
+- The prompt engine marks the green Episode 2 costume image as a blocker until a verified asset is saved in the live Reference Library; prompts also specify manual image attachment.
 - The Episode 2 package importer is additive: it refuses to import if the destination episode already has clips, maps character names to local IDs, and does not replace other episodes.
 
 These changes are on the PR branch only. They are not yet merged into the main branch or verified on the live Android app.
@@ -87,7 +94,7 @@ These changes are on the PR branch only. They are not yet merged into the main b
 | Music direction | DRAFT READY | Master Audio Bible and 20 cue texts exist; no approved master score yet |
 | Ambience / SFX / Foley / mix | STRUCTURE PASS | 20/20 populated; Flow handles scene sound, CapCut handles Charon narration/master BGM/final mix; cue-to-shot review still required |
 | Ratu / Pangeran face references | PARTIAL | Historical backup marks their individual references approved; verify in live library |
-| Utusan green costume reference | BLOCKED | No approved green image found; wardrobe-only edit required with face identity lock |
+| Utusan green costume reference | HOLD | Green outfit candidate generated; face identity comparison and live-library upload remain required |
 | Tepak sirih / seven-combol prop | BLOCKED | Relevant backup assets remain pending verification |
 | Palace / gate / balairung references | PARTIAL | Historical assets pending verification |
 | Google Flow handoff | MANUAL | App does not upload reference images automatically; prompts now include dialogue/scene sound and render method |
@@ -98,7 +105,7 @@ These changes are on the PR branch only. They are not yet merged into the main b
 ## 8. Release gates
 
 Do not mark Episode 2 as ready for batch rendering until:
-1. The Utusan green costume reference is created from the approved face anchor and producer-approved.
+1. The Utusan green costume candidate is compared against the original face anchor, approved, and saved in the live Reference Library.
 2. Tepak sirih and exactly seven combol (one largest with pinang/gambir; six empty) are verified in the Reference Library.
 3. Ratu, Pangeran, Utusan, and location references are attached manually in Google Flow for the relevant clips.
 4. The producer approves the dialogue, narration, Master Audio Bible, and continuous master music direction.
