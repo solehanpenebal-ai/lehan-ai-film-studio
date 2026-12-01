@@ -36,10 +36,10 @@ A lower-level prompt must never silently override a higher-level source. When so
 - Do not substitute Utusan Pangeran's costume or reference image for the Pangeran.
 
 ### Utusan Pangeran (voice mapping: Rasalgethi)
-- Approved production continuity decision: dark green royal attire with gold embroidery for the Utusan in every episode.
-- This is the intended character costume continuity across the entire film, including the established canon for Episode 1 and all future episodes. It does not change the character's face, body, hair, identity, or Rasalgethi voice mapping.
+- Approved production continuity decision: from Episode 2 onward, the Utusan wears dark green royal attire with gold embroidery. Episode 1 is a completed visual archive and must remain unchanged.
+- This is the intended character costume continuity for Episode 2 and all subsequent episodes. It does not change the character's face, body, hair, identity, or Rasalgethi voice mapping. Episode 1's already-rendered maroon appearance is preserved as an archive, not used as a template for future production.
 - Episode 1 is already produced/published and is not to be edited or re-rendered. Its existing visual assets remain untouched, even where earlier production inconsistency is visible.
-- For any new prompt or future production work, use the green-and-gold Utusan costume reference, never the Pangeran's maroon image.
+- For Episode 2 and all later production prompts, use the approved green-and-gold Utusan costume reference, never the Pangeran's maroon image. Do not regenerate Episode 1.
 - The Master Character Sheet Revisi 02 remains unchanged. This costume continuity is a production-level instruction/addendum, not a revision of the sheet.
 
 ### Ratu Cik Sima
@@ -65,14 +65,16 @@ A lower-level prompt must never silently override a higher-level source. When so
 - Mayang Sari / Putri Ketujuh: Zephyr.
 - Use only the assigned voice for a speaking character. Do not infer a voice for an unassigned character.
 
-## 4. Episode 2 production locks
+## 4. Episode 2 production locks and handoff baseline
+
+The approved production workflow, character voice mapping, dialogue language, sound design, music direction, and visual continuity established during Episode 2 become the default baseline for Episode 3 onward, unless a later episode addendum is explicitly approved. Episode 1 remains a historical archive and is not the governing template.
 
 - Title: **Pinangan dari Negeri Seberang**.
 - Structure: 20 clips, numbered 01–20, each 10 seconds; total 200 seconds (3 minutes 20 seconds).
-- Character dialogue: Bahasa Melayu Pesisir, only when an exact approved line is present in the clip's dialogue field.
+- Character dialogue for Episode 2 onward: Bahasa Melayu Pesisir, only when an exact approved line is present in the clip's dialogue field.
 - Do not invent dialogue, vocalizations, laughter, off-screen speakers, or lip-sync.
-- Google Flow scene audio may include approved character dialogue, BGM, ambience, action SFX, Foley, sound design, mixing, and transitions.
-- Charon narration is excluded from Google Flow and added separately in CapCut.
+- Google Flow scene audio for Episode 2 onward may include approved character dialogue, BGM, ambience, action SFX, Foley, sound design, mixing, and transitions.
+- Charon narration is excluded from Google Flow and added separately in CapCut for Episode 2 onward.
 - Keep one approved musical identity across clips 01–20. Until the producer approves a musical brief, do not invent or claim a named theme, motif, tempo, tonal center, instrumentation, or arrangement.
 - Separate 10-second renders cannot guarantee waveform-identical music continuity. For exact musical continuity, use one approved continuous master music track in CapCut and duck it under dialogue as needed.
 - Use 16:9 framing for every clip.
@@ -168,6 +170,7 @@ A failed clip is not approved merely because it is visually attractive. Record t
 - Never edit Master Character Sheet Revisi 02 as a shortcut to fix a prompt.
 - Never change an approved face, costume, prop, or location reference without recording a reason and approval.
 - Episode-specific exceptions must be written as explicit addenda and must state which episode(s) they apply to.
+- In the application, Episode 1 is marked Arsip and Episode 2 is the default active production workspace; this is an archive designation, not deletion of rendered assets or project data.
 - Do not let an episode-specific override leak into another episode unless the producer explicitly adopts it as global continuity.
 - Preserve Episode 1 assets and the user's local workspace. Make a verified backup before any bulk import, schema migration, or destructive change.
 - At the end of Episode 2, freeze the approved character, costume, location, prop, visual, and audio standards as the handoff baseline for Episode 3.
