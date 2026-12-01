@@ -6,7 +6,7 @@ const pkg = JSON.parse(fs.readFileSync(file, 'utf8'));
 const appSource = fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 assert.match(appSource, /expectedVoiceBySpeaker=\{[^}]*'ratu cik sima':'Gacrux'[^}]*'pangeran empang kuala':'Alnilam'[^}]*'utusan pangeran':'Rasalgethi'/, 'Importer must enforce the approved Master Voice presets');
 assert.match(appSource, /voiceMismatches\.length\)throw new Error/, 'Importer must block a Master Voice mismatch');
-assert.ok(appSource.includes('Google Flow menghasilkan dialog persis dari karakter yang ditetapkan beserta ambience, SFX, dan Foley'), 'Episode 2 Master Bible must define the Google Flow scene-audio scope');
+assert.ok(appSource.includes('Google Flow menghasilkan hanya dialog persis dari karakter yang ditetapkan beserta ambience, SFX, dan Foley'), 'Episode 2 Master Bible must define the Google Flow scene-audio scope');
 assert.ok(appSource.includes('BGM terpisah per klip') && appSource.includes('master BGM berkesinambungan ditambahkan di CapCut'), 'Episode 2 Master Bible must route BGM to CapCut');
 assert.ok(appSource.includes('Narration is excluded from Google Flow and recorded separately') || appSource.includes('DO NOT generate BGM or narration in Google Flow'), 'Episode 2 workflow must exclude narration from Google Flow');
 assert.equal((appSource.match(/const episodeTwoPlusAudio=episodeNumber>=2/g)||[]).length, 2, 'Episode 2 audio workflow must remain the default for later PUTRI TUJUH episodes');
