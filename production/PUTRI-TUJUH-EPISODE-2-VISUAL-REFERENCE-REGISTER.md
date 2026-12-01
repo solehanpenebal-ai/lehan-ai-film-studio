@@ -24,7 +24,7 @@ The sheet heading explicitly identifies the Revisi 02 update as the Utusan wardr
 - Keep the previously approved Utusan face anchor as the identity authority. A regenerated composite image cannot by itself prove pixel-identical facial identity.
 - A separate Library image named `Utusan Kesultanan Hijau Emas.png` was also inspected. Its frontal face is not sufficiently verified against the approved face anchor. **Do not use that standalone portrait as the Utusan identity reference or attach it to Google Flow until producer approval.**
 - Do not use the old maroon Utusan costume image as the Episode 2 wardrobe reference.
-- The updated composite sheet exists in ChatGPT Library, but it has not been confirmed imported into the app's own Reference Library. Manual import and manual Google Flow attachment remain required.
+- A non-generative crop of the Utusan panel was prepared as `Utusan_Pangeran_Master_Sheet_Revisi02_Hijau_Episode2.png`. It is an exact crop from the latest composite sheet; no face, costume, or pixels were repainted. The crop is available as a conversation file but has not been confirmed imported into the app's own Reference Library. Manual import and Google Flow attachment remain required.
 
 ## 2. Tepak sirih and seven-combol visual check
 
@@ -57,7 +57,7 @@ Episode 1 Utusan maroon footage remains historical archive and must not be recol
 
 ## 4. Required import and render gates
 
-- Import `Lembar Karakter Utama Putri Tujuh(1).png` into the app's current Master Reference Library.
+- Import `Utusan_Pangeran_Master_Sheet_Revisi02_Hijau_Episode2.png` into the app's current Master Reference Library as the Episode 2 wardrobe reference; retain the original face anchor separately.
 - Preserve the approved Utusan face anchor as the identity reference; use the green panel only for the Episode 2 wardrobe decision.
 - Do not use `Utusan Kesultanan Hijau Emas.png` as a face reference until its identity is confirmed.
 - Import both tepak/combol reference boards into the app's Episode 2 asset library.
