@@ -335,7 +335,7 @@
       "duration": 10,
       "title": "ADAT PUTRI TERTUA",
       "visual": "Di balairung, Ratu Cik Sima menjelaskan kepada Utusan Pangeran bahwa adat kerajaan mendahulukan putri tertua untuk menikah. Karena pinangan yang dibawa ditujukan kepada Mayang Sari, putri bungsu, pinangan itu tidak dapat langsung diterima menurut urutan adat tersebut. Tampilkan Ratu Cik Sima dan Utusan Pangeran saja; wajah, usia tampak, busana, dan aksesori mengikuti Master Character Sheet Revisi 02. Utusan memakai hijau tua bersulam emas. Jangan menampilkan ketujuh putri sebagai pengganti penjelasan adat, jangan menambah tokoh, dan jangan mengubah alasan adat.",
-      "shot": "Wide group composition dengan tujuh putri dapat dihitung dan identitas masing-masing tidak saling tertutup.",
+      "shot": "Medium two-shot Ratu Cik Sima dan Utusan Pangeran di balairung; komposisi seimbang dengan fokus bergantian pada Ratu sebagai pemberi penjelasan dan Utusan sebagai penerima. Jangan tampilkan tujuh putri dalam klip ini.",
       "motion": "Gerak kelompok sangat halus dan tertib; tidak menambahkan gestur atau aksi adat spesifik yang belum ditetapkan.",
       "lighting": "Cahaya istana lembut, warna kostum mengikuti masing-masing referensi resmi; konsistensi wajah menjadi prioritas.",
       "dialogue": "",
@@ -346,7 +346,7 @@
       "sfxCues": "Foley gerak kain dan langkah kecil bila terlihat.",
       "foley": "Foley gerak kain dan langkah kecil bila terlihat.",
       "mix": "Dialog karakter belum ditetapkan dalam materi cerita yang tersedia; jangan membuat dialog, lip-sync, atau voice-over. Jika dialog kemudian disetujui, gunakan Bahasa Melayu Pesisir dan voice mapping Master Character Sheet Revisi 02. Narator Charon tetap terpisah dan ditambahkan di CapCut. Seimbangkan ambience, Foley, SFX, dan musik tanpa menutupi dialog yang kelak disetujui.",
-      "transition": "Cut dari komposisi tujuh putri menuju reaksi Utusan.",
+      "transition": "Cut dari Ratu yang selesai menjelaskan adat menuju close-up reaksi Utusan pada klip 16.",
       "narration": "",
       "characterNames": [
         "Ratu Cik Sima",
