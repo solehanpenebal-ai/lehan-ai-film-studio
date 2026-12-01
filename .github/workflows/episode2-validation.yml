@@ -1,0 +1,31 @@
+name: Episode 2 Production Validation
+
+on:
+  pull_request:
+    paths:
+      - 'app.js'
+      - 'production/PUTRI-TUJUH-EPISODE-2-PACKAGE.json'
+      - 'scripts/validate-episode2.mjs'
+      - '.github/workflows/episode2-validation.yml'
+  push:
+    branches:
+      - main
+      - docs/putri-tujuh-episode2-production-standard
+    paths:
+      - 'app.js'
+      - 'production/PUTRI-TUJUH-EPISODE-2-PACKAGE.json'
+      - 'scripts/validate-episode2.mjs'
+      - '.github/workflows/episode2-validation.yml'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check application JavaScript syntax
+        run: node --check app.js
+      - name: Validate Episode 2 production package
+        run: node scripts/validate-episode2.mjs
