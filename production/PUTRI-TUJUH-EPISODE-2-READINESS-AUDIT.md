@@ -3,7 +3,7 @@
 **Project:** PUTRI TUJUH — Legenda dari Dumai, Riau  
 **Episode:** 2 — Pinangan dari Negeri Seberang  
 **Audit type:** Repository package and prompt-engine static review  
-**Audited branch:** main  
+**Audited branch:** docs/putri-tujuh-episode2-production-standard (PR #38)  
 **Result:** STRUCTURE PASS / CONTENT HOLD — NOT READY FOR FINAL RENDER
 
 ## 1. Package integrity
@@ -93,13 +93,15 @@ The approved local project backup's Episode 2 `masterStoryline` and outline stat
 
 The repository episode package's `synopsis` and `masterStoryline` currently summarize the seven-combol signal but omit this explicit eldest-daughter-first rule. The package outline titles KLIP 15 as **ADAT TUJUH PUTRI**, while the approved local outline names KLIP 15 **ADAT PUTRI TERTUA** and explicitly states the eldest-daughter rule.
 
-**Required correction before script/prompt finalization:** reconcile the Episode 2 package summary and clip 15–20 beats with the approved local Master Storyline. Do not change the plot to a generic seven-combol interpretation. The narrative must preserve this causal chain: one largest combol containing pinang/gambir and six empty combol → Ratu explains eldest-daughter-first custom → Mayang Sari cannot be directly proposed to → Utusan returns → Pangeran hears the answer and becomes angry. This audit records the conflict; it does not authorize overwriting the local workspace or editing approved storyline data without a safe, reviewed change plan.
+**Resolution on PR #38:** the current Episode 2 package synopsis and `masterStoryline` explicitly include the eldest-daughter-first rule and its causal role. Clip 15 is titled **ADAT PUTRI TERTUA** and its shot is limited to Ratu Cik Sima and the Utusan; it no longer asks for the seven princesses to appear in that two-shot.
+
+**Remaining verification:** compare the package against the full local Master Storyline and producer-approved source before rendering. Preserve this causal chain: one largest combol containing pinang/gambir and six empty combol → Ratu explains eldest-daughter-first custom → Mayang Sari cannot be directly proposed to → Utusan returns → Pangeran hears the answer and becomes angry. Repository text validation does not prove the live Android workspace has been updated.
 
 
 ## 2D. Prompt-engine change verification (PR branch only)
 
 The PR branch now contains the following prompt-engine edits in `app.js`:
-- Utusan Pangeran's green/gold costume lock applies to newly generated prompts for every episode, not only Episode 2.
+- Utusan Pangeran's green/gold costume lock applies to newly generated prompts for Episode 2 and all subsequent episodes; Episode 1 remains untouched.
 - The wording explicitly says existing Episode 1 rendered assets are not to be changed or rerendered and that Master Character Sheet Revisi 02 is not modified.
 - Google Flow's Episode 2 BGM fallback no longer assumes an already-approved motif, tempo, tonal center, instruments, or arrangement.
 - The CapCut cue-sheet music fallback uses the same approval guard and recommends a single continuous approved master track for exact continuity.
@@ -109,7 +111,7 @@ A static source-string check on the PR branch confirms the new lock/fallback str
 ## 3. Canon checks visible in the package
 
 - Pangeran Empang Kuala: maroon / burgundy with gold embroidery.
-- Utusan Pangeran: dark green with gold embroidery in Episode 2.
+- Utusan Pangeran: dark green with gold embroidery from Episode 2 onward; Episode 1's rendered look is archived and unchanged.
 - Ratu Cik Sima: maroon and gold; black sanggul and crown per established character continuity.
 - Tepak sirih: exactly seven combol; one contains pinang and gambir; six are empty.
 - Charon narration is separate from Google Flow and added in CapCut.
@@ -118,10 +120,10 @@ A static source-string check on the PR branch confirms the new lock/fallback str
 
 ## 4. Prompt-engine consistency issue
 
-The current app retains a separate audio-workflow decision: Episode 2 uses Google Flow scene audio with narrator Charon excluded, while Episode 1 and other episodes use silent visual renders with audio prepared separately. This audit does not automatically extend the Episode 2 audio workflow to Episode 3; that production choice must be explicitly established for each later episode.
+The app now applies the Episode 2 scene-audio workflow to Episode 2 and all subsequent episodes: approved character dialogue, BGM, ambience, SFX, Foley, mixing, and transitions are included in the scene-audio brief; Charon narration remains separate for CapCut. Episode 1 is an unchanged archive and is not used as the production template.
 
 A code update has now been prepared on the PR branch to:
-1. Apply the approved dark-green/gold Utusan costume text lock across all episode prompt generation, while explicitly preserving already-rendered Episode 1 assets and leaving Master Character Sheet Revisi 02 unchanged.
+1. Apply the approved dark-green/gold Utusan costume text lock to Episode 2 and subsequent prompt generation, while explicitly preserving already-rendered Episode 1 assets and leaving Master Character Sheet Revisi 02 unchanged.
 2. Remove unapproved motif/tempo/tonal-center/instrument assumptions from the Episode 2 prompt fallback. The fallback now requires an approved music brief and recommends one continuous CapCut master track for exact cross-render continuity.
 
 This change affects newly generated prompts only. It does not migrate or overwrite the user's local browser workspace, existing storyboard records, rendered clips, or Reference Library images. The green costume image reference remains a manual Google Flow attachment requirement.
