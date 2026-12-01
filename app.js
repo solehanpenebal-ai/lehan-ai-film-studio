@@ -63,7 +63,7 @@ function dashboard(p){const clips=p?.clips||[],chars=p?.characters||[];return `$
 function projectCard(p){return `<article class="project-card"><div class="meta">${p.workspaceType==='lpp'?'LPP STUDIO':'CREATOR STUDIO'} · ${p.generationMode==='hybrid'?'MANUAL + API-READY':'MANUAL FLOW'}</div><h3>${esc(p.name)}</h3><div class="meta">${esc(p.genre||'FILM PROJECT')}</div><p>${esc(p.description||'Belum ada deskripsi.')}</p><div class="meta">${p.characters.length} KARAKTER · ${p.clips.length} KLIP</div><div class="card-actions"><button class="btn btn-primary btn-small" data-open-project="${p.id}">Buka proyek</button><button class="btn btn-outline btn-small" data-edit-project="${p.id}">Ubah</button></div></article>`}
 function projects(){return `${head('WORKSPACE','Proyek film','Setiap film memiliki Master Bible, karakter, storyboard, dan arsip produksi.',`<button class="btn btn-primary" id="newProject">＋ Proyek baru</button>`)}<div class="project-grid">${state.projects.map(projectCard).join('')||empty('Belum ada proyek','Tekan Proyek baru untuk membuat ruang kerja.')}</div>`}
 function getProjectEpisodes(p){
- if(!Array.isArray(p.episodes)){
+ if(!Array.isArray(p.episodes)||p.episodes.length===0){
   const d=p.storyDevelopment||{},byNumber=new Map();
   (p.clips||[]).forEach(c=>{const n=Math.max(1,Number(c.episodeNumber)||1);if(!byNumber.has(n))byNumber.set(n,{id:'episode-'+n,number:n,title:c.episodeTitle||('Episode '+n),synopsis:'',masterStoryline:'',outline:'',status:'planning',notes:''});});
   
@@ -81,14 +81,15 @@ function getProjectEpisodes(p){
   save();
  }
  const archivedOne=p.episodes.find(x=>Number(x.number)===1);
- if(archivedOne&&archivedOne.status!=='archived'){archivedOne.status='archived';save();}
+ if(/putri tujuh/i.test(p.name||'')&&archivedOne&&archivedOne.status!=='archived'){archivedOne.status='archived';save();}
  return p.episodes;
 }
 function storyStudio(p){
  if(!p)return empty('Pilih proyek','Buat atau pilih proyek terlebih dahulu.');
  const d=p.storyDevelopment||{},episodes=getProjectEpisodes(p);
  const selectedEpisode=episodes.find(x=>x.id===editingEpisodeId);
- if(!selectedEpisode||selectedEpisode.status==='archived')editingEpisodeId=(episodes.find(x=>x.number===2)||episodes.find(x=>x.status!=='archived')||episodes[0])?.id||null;
+ const preferredEpisode=/putri tujuh/i.test(p.name||'')?2:1;
+ if(!selectedEpisode||(selectedEpisode.status==='archived'&&/putri tujuh/i.test(p.name||'')))editingEpisodeId=(episodes.find(x=>x.number===preferredEpisode)||episodes.find(x=>x.status!=='archived')||episodes[0])?.id||null;
  const active=episodes.find(x=>x.id===editingEpisodeId)||episodes[0];
  const cards=episodes.map(ep=>{
   const count=(p.clips||[]).filter(c=>(Number(c.episodeNumber)||1)===ep.number).length;
