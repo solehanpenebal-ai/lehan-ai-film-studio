@@ -233,7 +233,7 @@ function normalizeStructuredCharacterProfiles(p){
   const name=String(c.name||'').trim(),key=name.toLowerCase().replace(/\\s+/g,' ');
   const narrator=/^narator$/i.test(name)||String(c.voice||'').toLowerCase()==='charon';
   if(narrator){
-   const n={identity:'Narator utama PUTRI TUJUH; berfungsi sebagai suara narasi, bukan tokoh visual.',face:'Tidak berlaku — Narator Charon tidak divisualisasikan sebagai karakter.',hair:'Tidak berlaku — Narator Charon tidak divisualisasikan sebagai karakter.',body:'Tidak berlaku — Narator Charon tidak divisualisasikan sebagai karakter.',costume:'Tidak berlaku — Narator Charon adalah karakter suara, bukan tokoh layar.',accessories:'Tidak berlaku — Narator Charon tidak memiliki properti visual.',visual:'Narasi Bahasa Indonesia baku dengan nuansa Melayu Riau. Suara Charon direkam dan ditambahkan terpisah di CapCut; Google Flow hanya menghasilkan visual senyap.',rules:'VOICE LOCK: gunakan Charon secara konsisten. Narator tidak tampil di layar kecuali secara eksplisit ditetapkan storyboard. Jangan memasukkan narasi, dialog, musik, ambience, SFX, Foley, atau lip-sync ke render visual Google Flow.',episodeCostumes:{'1':'Tidak berlaku — narator hanya suara.','2':'Tidak berlaku — narator hanya suara.'}};
+   const n={identity:'Narator utama PUTRI TUJUH; berfungsi sebagai suara narasi, bukan tokoh visual.',face:'Tidak berlaku — Narator Charon tidak divisualisasikan sebagai karakter.',hair:'Tidak berlaku — Narator Charon tidak divisualisasikan sebagai karakter.',body:'Tidak berlaku — Narator Charon tidak divisualisasikan sebagai karakter.',costume:'Tidak berlaku — Narator Charon adalah karakter suara, bukan tokoh layar.',accessories:'Tidak berlaku — Narator Charon tidak memiliki properti visual.',visual:'Narasi Bahasa Indonesia baku dengan nuansa Melayu Riau. Suara Charon direkam terpisah dan ditambahkan di CapCut. Audio dialog karakter dan suara adegan mengikuti standar Episode 2.',rules:'VOICE LOCK: gunakan Charon secara konsisten. Narator tidak tampil di layar kecuali secara eksplisit ditetapkan storyboard. Jangan menghasilkan suara narator atau lip-sync narator di Google Flow. Dialog karakter yang ditetapkan serta ambience, SFX, dan Foley adegan tetap diproses sesuai prompt; master BGM berkesinambungan dan narasi Charon ditambahkan di CapCut.',episodeCostumes:{'1':'Tidak berlaku — narator hanya suara.','2':'Tidak berlaku — narator hanya suara.'}};
    Object.entries(n).forEach(([k,v])=>{if(!same(c[k],v)){c[k]=v;changed++;}});
    return;
   }
@@ -268,7 +268,7 @@ function normalizeStructuredCharacterProfiles(p){
     /utusan pangeran/i.test(name)?(k==='1'?/(hijau|green|teal)/i.test(t):/(marun|burgundy|merah tua)/i.test(t)):
     /jin hulu sungai umai/i.test(name)?/(marun|burgundy|merah tua)/i.test(t):false;
    const duplicated= t.length>500 || /^(perempuan melayu muda|laki-laki melayu dewasa|sosok laki-laki gaib)/i.test(t);
-   if(!t||colorConflict||duplicated){const episodeCostume=/utusan pangeran/i.test(name)&&k==='2'?'Busana kerajaan Melayu hijau tua bersulam emas untuk Episode 2; keputusan produksi telah disetujui secara tekstual, tetapi referensi gambar kostum hijau khusus belum tersedia dan wajib dibuat sebelum render.':profile.costume;ep[k]=episodeCostume+' Pertahankan desain dan detail sesuai referensi resmi untuk episode ini; jangan menukar warna antar-episode.';changed++;}
+   if(!t||colorConflict||duplicated){const episodeCostume=/utusan pangeran/i.test(name)&&k==='2'?'Busana kerajaan Melayu hijau tua bersulam emas untuk Episode 2 dan seterusnya; crop panel Utusan dari Master Character Sheet Revisi 02 tersedia di Library sebagai Utusan_Pangeran_Master_Sheet_Revisi02_Hijau_Episode2.png, tetapi belum dikonfirmasi di Reference Library lokal aplikasi. Impor manual sebagai referensi busana; pertahankan face anchor resmi asli.':profile.costume;ep[k]=episodeCostume+' Pertahankan desain dan detail sesuai referensi resmi untuk episode ini; jangan menukar warna antar-episode.';changed++;}
   });
   c.episodeCostumes=ep;
   if(!c.referenceFront&&c.referenceImage){c.referenceFront=c.referenceImage;changed++;}
@@ -324,8 +324,8 @@ function repairAllPutriTujuhCharacters(options={}){
     body:'Tidak berlaku — Narator Charon bukan tokoh layar.',
     costume:'Tidak berlaku — Narator Charon adalah karakter suara.',
     accessories:'Tidak berlaku — Narator Charon tidak memiliki properti visual.',
-    visual:'Narasi Bahasa Indonesia baku dengan nuansa Melayu Riau. Suara Charon direkam terpisah dan ditambahkan di CapCut; Google Flow hanya menghasilkan visual senyap.',
-    rules:'VOICE LOCK: gunakan Charon secara konsisten. Narator tidak ditampilkan kecuali ditentukan storyboard. Google Flow menghasilkan visual senyap tanpa narasi, dialog, musik, ambience, SFX, Foley, atau lip-sync.',
+    visual:'Narasi Bahasa Indonesia baku dengan nuansa Melayu Riau. Suara Charon direkam terpisah dan ditambahkan di CapCut. Audio dialog karakter dan suara adegan mengikuti standar Episode 2.',
+    rules:'VOICE LOCK: gunakan Charon secara konsisten. Narator tidak ditampilkan kecuali ditentukan storyboard. Jangan menghasilkan suara narator atau lip-sync narator di Google Flow. Dialog karakter yang ditetapkan serta ambience, SFX, dan Foley adegan tetap diproses sesuai prompt; master BGM berkesinambungan dan narasi Charon ditambahkan di CapCut.',
     episodeCostumes:{'1':'Tidak berlaku — narator hanya suara.','2':'Tidak berlaku — narator hanya suara.'}
    };
    Object.entries(fields).forEach(([k,v])=>set(c,k,v));
@@ -362,7 +362,7 @@ function repairAllPutriTujuhCharacters(options={}){
    const currentText=String(ep[k]||'').trim();
    const hasExpectedColor=expectedForEpisode(k).test(currentText);
    if(duplicateText(currentText)||!hasExpectedColor||(/pangeran empang kuala/i.test(key)&&/(permata biru|ikat kepala songket merah marun)/i.test(currentText))){
-    const episodeCostume=/utusan pangeran/i.test(key)&&k==='2'?'Busana kerajaan Melayu hijau tua bersulam emas untuk Episode 2; keputusan produksi telah disetujui secara tekstual, tetapi referensi gambar kostum hijau khusus belum tersedia dan wajib dibuat sebelum render.':profile.costume;ep[k]=episodeCostume+' Pertahankan warna, potongan, motif, dan aksesori sesuai referensi resmi Episode '+k+'. Jangan menukar warna antar-episode.';
+    const episodeCostume=/utusan pangeran/i.test(key)&&k==='2'?'Busana kerajaan Melayu hijau tua bersulam emas untuk Episode 2 dan seterusnya; crop panel Utusan dari Master Character Sheet Revisi 02 tersedia di Library sebagai Utusan_Pangeran_Master_Sheet_Revisi02_Hijau_Episode2.png, tetapi belum dikonfirmasi di Reference Library lokal aplikasi. Impor manual sebagai referensi busana; pertahankan face anchor resmi asli.':profile.costume;ep[k]=episodeCostume+' Pertahankan warna, potongan, motif, dan aksesori sesuai referensi resmi Episode '+k+'. Jangan menukar warna antar-episode.';
     changed++;
    }
   });
