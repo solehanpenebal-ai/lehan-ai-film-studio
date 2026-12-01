@@ -1,0 +1,79 @@
+# PUTRI TUJUH — Episode 2 Master Audio Bible
+**Episode:** 02 — *Pinangan dari Negeri Seberang*  
+**Status:** Production proposal / draft for producer approval  
+**Purpose:** Establish the repeatable audio, dialogue, narration, music, and sound-design baseline for Episode 2 and later episodes. Episode 1 remains an archive and is not the audio or visual production template.
+
+## 1. Authority and approval status
+- The Episode 2 Master Storyline controls every spoken line and narration beat. Do not add plot facts, motives, characters, or actions not supported by it.
+- The dialogue and narration in the episode package are proposed drafts. They are not producer-approved final recordings until reviewed and accepted.
+- Narrator: **Charon**. Narration is recorded/rendered separately and added in CapCut; never generate narrator speech or narrator lip-sync in Google Flow.
+- Character voice mapping: Ratu Cik Sima — **Gacrux**; Pangeran Empang Kuala — **Alnilam**; Utusan Pangeran — **Rasalgethi**.
+- Dialogue language: Bahasa Melayu Pesisir with classical Malay honorifics (Tuanku, patik, beta, ampun, daulat). Avoid contemporary slang.
+- For Episode 3 onward, reuse the approved Episode 2 voice identity, dialogue diction, sound palette, mix hierarchy, and music identity unless a specific episode addendum is approved.
+
+## 2. Original musical identity — proposed
+**Working identity:** *Balairung Seri Bunga Tanjung* — an original cinematic Melayu Pesisir royal-drama score. This is a new score direction, not a claim that the arrangement reconstructs a specific historical court ensemble.
+
+### Core palette
+- **Gambus:** principal plucked-string identity; measured arpeggios and short melodic responses, never a busy pop strum.
+- **Rebab:** sustained, expressive melodic counterline for dignity, uncertainty, and emotional weight.
+- **Gendang Melayu / bebano and gedombak:** restrained pulse and low rhythmic punctuation; avoid dance-like party grooves.
+- **Gong / tetawak:** sparse low ceremonial accents at scene transitions and moments of royal authority.
+- **Nafiri or serunai:** brief ceremonial or melodic colour only when the scene warrants it; do not use continuously or as a fantasy sound effect.
+- **Cinematic support layer:** subtle low strings, soft sustained drone, and restrained low-frequency impact. These are modern scoring layers, not diegetic traditional instruments.
+
+### Musical rules
+- Compose an original short four-note identity motif for the episode. Recur it in altered orchestration across the 20 clips so the score is recognisably one work.
+- Keep the character dignified, restrained, and Malay-coastal in colour. Avoid generic “Arabian,” “Chinese,” “Japanese,” or pan-Asian fantasy clichés; avoid belly-dance rhythms and oversized Hollywood trailer impacts.
+- Use flexible rubato for the royal command and adat explanation. A restrained pulse may emerge during the journey and intensify only at the final anger beat.
+- Do not lock a precise scale, BPM, or historical tuning claim before a composer creates and the producer approves the actual master cue.
+- **Continuity rule:** create one continuous master BGM for clips 01–20 and place it on a single music track in CapCut. Google Flow's per-clip generated music is a guide/temporary bed only; replace or align it to the approved master track for final continuity.
+- No lyrics, singing, choir, or vocalise unless separately approved.
+
+## 3. Cue map across the episode
+| Clips | Dramatic function | Arrangement direction |
+|---|---|---|
+| 01–03 | Royal command and entrusted mission | Low gambus ostinato, restrained gendang/bebano pulse, occasional low gong; preserve space for Pangeran and Utusan dialogue. |
+| 04–07 | Departure, journey, arrival | Continue the same motif with lighter gambus picking, soft travel pulse, airy environmental bed; one short ceremonial accent at the palace gate if justified by the shot. |
+| 08–11 | Audience and presentation of the pinangan | Broaden the motif with rebab line and warm gambus; sparse gong punctuation; keep dialogue clearly foregrounded. |
+| 12–14 | Seven-combol reveal | Reduce percussion; delicate gambus notes and restrained sustained texture; no magical chimes or “sparkle” effects. |
+| 15–18 | Adat explanation and formal answer | Rebab carries a restrained, reflective phrase; lower percussion; allow short musical pauses after important lines. No melodramatic sting under the Ratu's explanation. |
+| 19–20 | Return and anger cliffhanger | Gradually reintroduce low gendang pulse and darker low strings; build tension without changing the theme identity; end with a controlled unresolved cadence or brief stop. |
+
+## 4. Dialogue and voice performance
+- Use only the exact proposed or later approved line in each clip's `dialogue` field.
+- One speaker at a time wherever possible. Do not overlap dialogue with narration.
+- **Pangeran Empang Kuala / Alnilam:** authoritative, controlled, royal; anger in clip 20 rises through restraint breaking, not shouting from the first word.
+- **Utusan Pangeran / Rasalgethi:** respectful, composed, clear articulation; use patik and Tuanku naturally.
+- **Ratu Cik Sima / Gacrux:** dignified, calm, measured; the adat explanation is firm but not hostile.
+- Dialogue duration target: leave a short breath before and after each line within the 10-second clip. If a line cannot be delivered clearly, shorten it without changing its meaning and record the approved revision.
+- No invented off-screen speaker, guard dialogue, laughter, grunts, or vocal reaction.
+
+## 5. Narration / Charon
+- One concise narration passage per clip, approximately 12–20 Indonesian words, paced for a 10-second slot.
+- Bahasa Indonesia baku with light Malay Riau nuance; do not imitate an exaggerated dialect.
+- Narration explains the visual/story beat; it must not repeat dialogue word-for-word.
+- Record all narration separately with Charon and add in CapCut. Never include it in Google Flow generation prompts or character lip-sync.
+- Maintain consistent loudness, microphone perspective, EQ, compression, and room tone across all clips.
+
+## 6. Sound design, ambience, SFX, and Foley
+- **Ambience:** scene-specific natural beds only — palace room tone, courtyard wind, coastal air, travel environment, and quiet balairung. Avoid generic jungle/bird loops when the shot does not show that environment.
+- **Foley:** only sounds caused by visible actions — footsteps on the shown surface, cloth movement, placement or opening of the tepak sirih, and handling of combol.
+- **SFX:** realistic and restrained. Do not add magical sounds, whooshes, synthetic risers, or impacts unless a visible action justifies them.
+- **Tepak sirih:** use subtle lid and compartment handling sounds. The prop contains exactly seven combol: one largest combol with pinang and gambir; six empty combol. Never add sounds suggesting extra objects or contents.
+- **Mix hierarchy:** dialogue first; narration on a separate CapCut track; BGM ducked approximately 6–10 dB under dialogue; ambience low and continuous; Foley/SFX transient but never masking words. Preserve headroom and avoid clipping.
+- **Clip joins:** keep room tone and ambience beds consistent across adjacent clips. The continuous CapCut master BGM is the final authority for musical continuity.
+
+## 7. Clip-by-clip audio handoff
+The package's `narration`, `narrationVoice`, `dialogue`, `voiceCharacterNames`, and `bgm` fields contain proposed Episode 2 content. The producer must review and approve dialogue/narration before final recording or rendering.
+
+## 8. Cultural-source discipline
+The selected instrument palette is a creative score proposal informed by documented Riau/Malay instruments; it is not a claim that all listed instruments formed one historical ensemble at the same time or in the same locality. Confirm any specific performance practice with a local practitioner before describing it as historical fact.
+
+References consulted:
+- Kementerian Pendidikan dan Kebudayaan, *Nama Rumah Tradisional Provinsi di Indonesia* (Riau instrument listing includes gambus, bebano, gedombak, nafiri): https://static.buku.kemdikbud.go.id/content/media/pdf/PP_5_Keragaman_Budaya_Indonesia.pdf
+- Kementerian Pendidikan dan Kebudayaan repository, *Kesenian Tradisional Masyarakat Kepulauan Riau* (broader Malay regional context; instruments include rebab, serunai, gendang, rebana, gong): https://repositori.kemendikdasmen.go.id/27362/2/Kesenian%20Tradisional%20Masyarakat%20Kepulauan%20Riau.pdf
+- Kementerian Pariwisata / Cerita Ken, *Alat Musik Tradisional Khas Riau* (gambus, gedombak, gendang silat, kompang and other regional instruments): https://dev-eventdaerah.kemenpar.go.id/cerita-ken/cerita/alat-musik-tradisional-khas-riau
+
+## 9. Approval gate
+This document is **DRAFT — NOT YET PRODUCER-APPROVED**. The Episode 2 package may be used for script review and test preparation, but final audio recording and batch rendering remain on HOLD until Bang Lehan approves the dialogue, narration, and proposed musical identity.
