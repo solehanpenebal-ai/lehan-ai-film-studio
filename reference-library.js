@@ -48,9 +48,10 @@ async function getClipReferenceAssets(projectId,episodeNumber,clipNumber,charact
   if(itemEpisode!=='all'&&itemEpisode!==ep)return false;
   const tagged=String(x.clips||'').trim();
   const clipMatch=!tagged||/^(all|semua klip)$/i.test(tagged)||new RegExp('(?:^|[^0-9])0*'+Number(clip)+'(?:$|[^0-9])').test(tagged);
+  if(!clipMatch)return false;
   const category=String(x.category||'');
-  const charMatch=(category==='Karakter'||category==='Kostum dan tekstil')&&names.some(n=>[x.title,x.characters].some(v=>normalize(v).includes(n)||n.includes(normalize(v))));
-  const sceneMatch=clipMatch&&category!=='Storyboard';
+  const charMatch=(category==='Karakter'||category==='Kostum dan tekstil')&&names.some(n=>n&&[x.title,x.characters].some(v=>{const value=normalize(v);return value&&value.includes(n);}));
+  const sceneMatch=category!=='Karakter'&&category!=='Kostum dan tekstil'&&category!=='Storyboard';
   return charMatch||sceneMatch;
  });
  return matches.map(x=>{
