@@ -11,8 +11,8 @@ assert.ok(appSource.includes('BGM terpisah per klip') && appSource.includes('mas
 assert.ok(appSource.includes('Jangan menghasilkan narasi Charon') && appSource.includes('Narasi Charon'), 'Episode 2 Master Bible must route Charon narration to CapCut');
 const flowPromptBuilder = appSource.slice(appSource.indexOf('function buildPrompt(c,p){'), appSource.indexOf('function buildAudioPrompt(c,p){'));
 assert.ok(flowPromptBuilder.includes('BACKGROUND MUSIC / BGM: DO NOT GENERATE IN GOOGLE FLOW'), 'Google Flow prompt must exclude per-clip BGM');
-assert.match(appSource, /Google Flow generates scene visuals with only the exact assigned character dialogue, scene ambience, action SFX and Foley\\. DO NOT generate BGM or narrator Charon narration in Google Flow/i, 'Episode 2 Flow audio must exclude BGM and Charon narration');
-assert.match(appSource, /One continuous master BGM and narrator Charon narration are added separately in CapCut/i, 'Episode 2 BGM and Charon narration must be CapCut-only');
+assert.ok(flowPromptBuilder.includes('DO NOT generate BGM or narrator Charon narration in Google Flow'), 'Google Flow prompt must exclude BGM and Charon narration');
+assert.ok(appSource.includes('One continuous master BGM and narrator Charon narration are added separately in CapCut'), 'Episode 2 BGM and Charon narration must be CapCut-only');
 
 assert.equal(pkg.type, 'lehan-ai-film-studio-episode-package');
 assert.equal(pkg.schemaVersion, 1);
