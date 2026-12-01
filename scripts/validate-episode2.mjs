@@ -95,7 +95,8 @@ pkg.clips.forEach((clip, index) => {
 assert.equal(totalSeconds, 200, 'Episode 2 total runtime must be 200 seconds');
 assert.equal(methods['Frame-to-Frame'], 8, 'Expected eight Frame-to-Frame clips');
 assert.equal(methods['Ingredient to Video'], 12, 'Expected twelve Ingredient clips');
-assert.equal(dialogueCount, 9, 'Expected nine dialogue clips');\nassert.equal(pkg.clips.reduce((sum, clip) => sum + clip.referenceRequirements.length, 0), 55, 'Expected structured reference mapping for all scene assets');
+assert.equal(dialogueCount, 9, 'Expected nine dialogue clips');
+assert.equal(pkg.clips.reduce((sum, clip) => sum + clip.referenceRequirements.length, 0), 55, 'Expected structured reference mapping for all scene assets');
 
 const visual = pkg.clips.map(c => c.visual).join('\n');
 assert.match(pkg.clips[0].visual, /TERTUTUP/i, 'Clip 01 must show the closed tepak as the entrusted prop');\nassert.match(pkg.clips[9].visual, /tetap tertutup/i, 'Clip 10 must keep tepak closed');\nassert.match(pkg.clips[10].visual, /tepak tetap tertutup/i, 'Clip 11 must keep tepak closed');
