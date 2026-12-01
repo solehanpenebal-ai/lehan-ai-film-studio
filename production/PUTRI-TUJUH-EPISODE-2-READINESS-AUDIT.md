@@ -119,7 +119,12 @@ These changes are on the PR branch only. They are not yet merged into the main b
 
 - The Episode Package import preflight now rejects incomplete clip prompts/audio fields, non-Charon narration mapping, unknown render methods, Frame-to-Frame clips without a source frame, dialogue without exactly one assigned visible speaker, and voice mappings on silent clips. The current Episode 2 JSON passes these source-level checks (20/20 clips).
 
-## 10. Release gates
+## 10. Automated validation and voice-preflight protection
+
+- A GitHub Actions workflow `.github/workflows/episode2-validation.yml` and dependency-free Node validator `scripts/validate-episode2.mjs` have been added. They run `node --check app.js` and validate the Episode 2 JSON, clip timing, speaker assignments, wardrobe continuity, tepak/combol rules, and import voice-preflight guards. The workflow file is committed, but no completed workflow run has yet been returned by GitHub; do not mark CI as passed until a run result is visible.
+- The app's import preflight now checks the active project's exact Master Voice presets before adding clips: Ratu Cik Sima—Gacrux; Pangeran Empang Kuala—Alnilam; Utusan Pangeran—Rasalgethi. Mismatch blocks import before workspace mutation.
+
+## 11. Release gates
 
 Do not mark Episode 2 as ready for batch rendering until:
 1. The Utusan green costume candidate is compared against the original face anchor, approved, and saved in the live Reference Library.
