@@ -38,6 +38,26 @@ async function findApprovedCharacterReference(projectId,characterName){
  const key=matches[0].id;if(!approvedObjectUrls.has(key))approvedObjectUrls.set(key,URL.createObjectURL(matches[0].blob));
  return approvedObjectUrls.get(key);
 }
+async function getClipReferenceAssets(projectId,episodeNumber,clipNumber,characterNames=[]){
+ const normalize=v=>String(v||'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ const names=(characterNames||[]).map(normalize).filter(Boolean);
+ const ep=String(episodeNumber||'all'),clip=String(clipNumber||'').padStart(2,'0');
+ const items=await all(projectId);
+ const matches=items.filter(x=>{
+  const itemEpisode=String(x.episode||'all');
+  if(itemEpisode!=='all'&&itemEpisode!==ep)return false;
+  const tagged=String(x.clips||'').trim();
+  const clipMatch=!tagged||/^(all|semua klip)$/i.test(tagged)||new RegExp('(?:^|[^0-9])0*'+Number(clip)+'(?:$|[^0-9])').test(tagged);
+  const category=String(x.category||'');
+  const charMatch=(category==='Karakter'||category==='Kostum dan tekstil')&&names.some(n=>[x.title,x.characters].some(v=>normalize(v).includes(n)||n.includes(normalize(v))));
+  const sceneMatch=clipMatch&&category!=='Storyboard';
+  return charMatch||sceneMatch;
+ });
+ return matches.map(x=>{
+  if(!approvedObjectUrls.has(x.id))approvedObjectUrls.set(x.id,URL.createObjectURL(x.blob));
+  return {id:x.id,title:x.title,category:x.category,episode:x.episode,clips:x.clips||'',characters:x.characters||'',status:displayedStatus(x),approved:x.status==='Disetujui sebagai acuan'&&(!isPrinceAsset(x)||princeMaroonConfirmed(x)),note:x.note||'',url:approvedObjectUrls.get(x.id)};
+ });
+}
 async function importAll(items){if(!Array.isArray(items))throw new Error('Daftar aset referensi tidak valid.');const prepared=[];for(const x of items){if(!x||typeof x.id!=='string'||typeof x.projectId!=='string'||typeof x.dataUrl!=='string'||!/^data:image\/(png|jpeg|webp);base64,/i.test(x.dataUrl))throw new Error('Format salah satu gambar referensi pada backup tidak valid.');const response=await fetch(x.dataUrl);if(!response.ok)throw new Error('Gagal membaca salah satu gambar referensi dari backup.');const blob=await response.blob();if(!/^image\/(png|jpeg|webp)$/i.test(blob.type))throw new Error('Tipe file gambar referensi tidak didukung.');const activeProjectId=window.__lppProjectForReferences?.id||'';prepared.push({id:x.id,projectId:x.projectId==='__ACTIVE_PROJECT__'&&activeProjectId?activeProjectId:x.projectId,title:x.title||'Referensi',category:x.category||'Lainnya',episode:x.episode||'all',clips:x.clips||'',characters:x.characters||'',princeMaroonConfirmed:x.princeMaroonConfirmed===true,status:x.status||'Konsep',note:x.note||'',sourceType:x.sourceType||'Belum dicatat',sourceName:x.sourceName||'',sourceUrl:x.sourceUrl||'',verifiedBy:x.verifiedBy||'',createdAt:x.createdAt||new Date().toISOString(),blob});}if(!prepared.length)return 0;const d=await db();await new Promise((resolve,reject)=>{const tx=d.transaction(STORE,'readwrite'),store=tx.objectStore(STORE);prepared.forEach(item=>store.put(item));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error('Transaksi pemulihan gambar gagal.'));tx.onabort=()=>reject(tx.error||new Error('Pemulihan gambar dibatalkan.'));});return prepared.length;}
 /* Staged restore: never overwrite existing reference IDs. All incoming blobs are
    decoded before writes; promotion is one IndexedDB transaction. Workspace
@@ -139,5 +159,5 @@ document.addEventListener('change',async e=>{if(['refFilterCategory','refFilterE
  document.getElementById('refTitle').value='';document.getElementById('refNote').value='';document.getElementById('refCharacters').value='';document.getElementById('refPrinceMaroonConfirmed').checked=false;await renderAssets(window.__lppProjectForReferences);if(window.toast)toast(files.length+' gambar tersimpan di Master Reference Library.');
  }catch(err){alert('Gagal menyimpan gambar: '+err.message);}
 });
-window.LPPReferenceLibrary={page:function(p){window.__lppProjectForReferences=p;return page(p);},render:function(p){window.__lppProjectForReferences=p;renderAssets(p);},exportAll:exportAll,importAll:importAll,restoreAllSafely:restoreAllSafely,findApprovedCharacterReference:findApprovedCharacterReference};
+window.LPPReferenceLibrary={page:function(p){window.__lppProjectForReferences=p;return page(p);},render:function(p){window.__lppProjectForReferences=p;renderAssets(p);},exportAll:exportAll,importAll:importAll,restoreAllSafely:restoreAllSafely,findApprovedCharacterReference:findApprovedCharacterReference,getClipReferenceAssets:getClipReferenceAssets};
 })();
