@@ -1,101 +1,83 @@
-# Episode 2 — Production Readiness Audit
+# PUTRI TUJUH — Episode 2 Production Readiness Audit
 
 **Project:** PUTRI TUJUH — Legenda dari Dumai, Riau  
-**Episode:** 2 — Pinangan dari Negeri Seberang  
-**Audit type:** Repository package and prompt-engine static review  
-**Audited branch:** main  
-**Result:** STRUCTURE PASS / CONTENT HOLD — NOT READY FOR FINAL RENDER
+**Episode:** 02 — Pinangan dari Negeri Seberang  
+**Working branch:** `production/putri-tujuh-episode2-ready`  
+**Audit scope:** repository package, application import path, prompt routing, and production-control documents  
+**Status:** CONTENT DRAFT / CI PENDING / VISUAL-ASSET HOLD / PRODUCER-APPROVAL HOLD
 
-## 1. Package integrity
+## 1. Package structure — source checks
 
-Audited file: `production/PUTRI-TUJUH-EPISODE-2-PACKAGE.json`
+- JSON package parses as UTF-8 JSON.
+- Schema: `lehan-ai-film-studio-episode-package`, version 1.
+- Exactly 20 clips, numbered 01–20, 10 seconds each; total runtime 200 seconds.
+- Exact approved clip-title order is checked by `scripts/validate-episode2.mjs`.
+- Each clip contains visual, shot, motion, lighting, transition, Charon narration, narration language, render method, BGM cue, ambience, SFX, Foley, and mix fields.
+- 9 dialogue clips have one assigned on-screen speaker each.
+- 20 narration passages are drafts for Charon, to be recorded separately in CapCut.
+- 12 clips use Ingredient to Video; 8 use Frame-to-Frame with an explicit source-frame handoff.
+- Tepak sirih remains closed through Clip 11; seven-combol reveal begins at Clip 12. One largest combol contains pinang and gambir; six smaller combol remain empty.
+- Clip 18 is the Utusan's departure; Clip 19 is the return/report at Empang Kuala; Clip 20 is the Pangeran's anger cliffhanger.
 
-- JSON parses successfully.
-- Episode number: 2.
-- Episode title: Pinangan dari Negeri Seberang.
-- Clip count: 20.
-- Clip numbers: sequential 1–20.
-- Duration: 10 seconds each.
-- Total runtime: 200 seconds / 3 minutes 20 seconds.
-- Clip titles match the approved 20-clip sequence in the package.
-- Package production status is `planning`.
+## 2. Character, wardrobe, and voice locks
 
-**Finding:** the imported project screenshots show 20 Episode 1 clips and 20 Episode 2 clips. That verifies the visible list structure only; it does not prove all local image references, character links, prompt text, or mobile persistence are correct.
+- Pangeran Empang Kuala: deep maroon/burgundy with gold embroidery; Alnilam.
+- Utusan Pangeran: dark green with gold embroidery from Episode 2 onward; Rasalgethi. Episode 1 remains an untouched archive.
+- Ratu Cik Sima: maroon/gold; Gacrux.
+- Seven princesses retain their official identities, appearances, and voices; they are not added to Episode 2 scenes unless the storyboard explicitly requires them.
+- Charon is voice-only and must not be rendered or lip-synced in Google Flow.
+- The importer now checks the three Episode 2 speaking-character voice presets against the active project's Master Character records before it writes any clip data.
 
-## 2. Required content findings
+## 3. Audio routing — corrected in the working branch
 
-### HOLD — dialogue and narrator scripts are empty
-- All 20 package `dialogue` fields are empty.
-- All 20 package `narration` fields are empty.
-- All 20 package `voiceCharacterNames` arrays are empty.
-- Do not invent dialogue or narration to fill these fields. They must be authored from the complete approved Master Storyline and reviewed before rendering.
+**Google Flow:** scene visuals, exact assigned character dialogue, scene ambience, action SFX, and Foley.
 
-### HOLD — music brief is not approved
-- The package explicitly says the musical details are awaiting approved direction.
-- The current prompt-engine fallback also instructs continuity of motif, tempo, tonal center, and instrumentation from a preceding clip.
-- This is contradictory because no approved motif, tempo, tonal center, or instrumentation is recorded yet.
-- Until a music brief is approved, prompts must say: continue the same approved Episode 2 musical identity once established; do not specify or invent musical details. For exact continuity across separate renders, use one approved continuous master track in CapCut.
+**CapCut:** one continuous master BGM, Charon narration, final mix, and replacement/correction of any failed generated dialogue or scene-audio takes.
 
-### HOLD — visual references cannot be verified from repository
-- Reference Library images are stored in the user's browser IndexedDB, not in this repository.
-- Repository source confirms that the app does not transmit image files to Google Flow.
-- The operator must manually attach the correct reference images before each render.
-- The screenshots and repository cannot establish whether the 22 local images are the correct approved assets, nor verify face identity from those images.
+- BGM is not generated separately per clip in Google Flow.
+- The per-clip BGM text in the package is a draft cue map for the continuous CapCut master score, not approval to render music.
+- The Master Audio Bible and all dialogue/narration lines remain draft material pending producer review.
+- Do not invent motif, tempo, tonal center, instrumentation, historical ensemble claims, dialogue, or narration.
 
-### HOLD — exact Master Character Sheet details need direct comparison
-- The repository package names the official character and voice mapping constraints.
-- It does not include the complete Master Character Sheet Revisi 02 image/text contents.
-- Do not invent exact facial features, costume ornaments, princess-specific details, or accessories beyond what is explicitly approved.
+## 4. Importer safety
 
-## 3. Canon checks visible in the package
+The Episode Package importer remains additive and checks:
+- exact package type and schema version;
+- exactly 20 sequential clips and 10-second duration;
+- required visual/audio metadata and Charon narration fields;
+- valid render method and source frame for Frame-to-Frame clips;
+- one voice-mapped speaker for every non-empty dialogue line;
+- active project name includes PUTRI TUJUH;
+- all character names resolve to active Master Character records;
+- Ratu / Pangeran / Utusan voice presets match Gacrux / Alnilam / Rasalgethi;
+- target episode has no existing clips, preventing duplicate or overwrite.
 
-- Pangeran Empang Kuala: maroon / burgundy with gold embroidery.
-- Utusan Pangeran: dark green with gold embroidery in Episode 2.
-- Ratu Cik Sima: maroon and gold; black sanggul and crown per established character continuity.
-- Tepak sirih: exactly seven combol; one contains pinang and gambir; six are empty.
-- Charon narration is separate from Google Flow and added in CapCut.
-- Episode 2 character dialogue, if approved, uses Bahasa Melayu Pesisir and official character voice mapping.
-- 16:9 Photorealistic Cinematic 3D.
+Episode 1 and other episode clips are not replaced by this import path.
 
-## 4. Prompt-engine consistency issue
+## 5. Visual reference limitations — HOLD
 
-The current `app.js` prompt engine contains two instructions that need a later code-level reconciliation:
-1. Episode 2 audio workflow is explicitly enabled only for episode number 2.
-2. Other episodes are described as silent visual-only footage.
+- The application stores Reference Library images in browser IndexedDB; this repository does not contain the user's live local image blobs.
+- The latest Master Character Sheet composite, the Utusan green wardrobe crop, the approved Utusan face anchor, and the tepak-sirih/seven-combol boards must be present in the active app's Reference Library and manually attached in Google Flow.
+- Keep the original approved Utusan face anchor as identity authority. Do not use the separate green solo portrait as a face anchor until identity match is approved.
+- Repository inspection cannot verify the actual image pixels or confirm they are imported on the user's Android device.
 
-This is an existing product workflow distinction. Do not silently assume the Episode 2 audio workflow will apply to Episode 3. The producer must decide the workflow for each later episode before its prompts are generated.
+## 6. Runtime and deployment — NOT VERIFIED
 
-The current prompt builder also contains a fallback that references motif, tempo, tonal center, and instrumentation before the Episode 2 music brief is approved. Correct this fallback before treating generated prompts as final.
+- This branch is a proposed code/content update; it is not yet merged into `main` or confirmed deployed to GitHub Pages.
+- Android PWA import and persistence on the Oppo Reno 14 5G have not been tested in this turn.
+- Google Flow test rendering and post-render face/costume/prop/audio QC have not been performed.
+- Do not batch-render or mark any clip READY TO RENDER until visual references are attached and the relevant producer approvals are recorded.
 
-The Utusan costume logic in the current code is an Episode 2-specific override. The approved production continuity decision now states that dark green with gold embroidery is the intended Utusan costume continuity for Episode 2 and future episodes. A future code update must reconcile the character costume resolver and startup repair rules with this decision without rewriting Episode 1 assets or Master Character Sheet Revisi 02. Do not run an unreviewed migration against the user's local workspace.
+## 7. Release decision
 
-## 5. Readiness status
+**Episode 2 is structurally complete as a production draft, but is not final-render-ready.**
 
-| Workstream | Status | Evidence / next action |
-|---|---|---|
-| 20-clip structure | PASS | JSON package validates |
-| Clip titles/order/duration | PASS | Sequential 1–20, 10s each |
-| Costume text locks | PARTIAL | Text is present; verify approved images manually |
-| Character face references | HOLD | Inspect local Reference Library against Master Character Sheet |
-| Character links / voice mapping | HOLD | Confirm local character IDs and speaking assignments |
-| Dialogue | HOLD | 20 fields empty; approve exact Malay Pesisir lines |
-| Narration | HOLD | 20 fields empty; write/approve Charon scripts separately |
-| Music direction | HOLD | Approve music brief; remove contradictory fallback |
-| Ambience / SFX / Foley | PARTIAL | Cues exist; check each against visible action |
-| Google Flow image handoff | MANUAL | Attach correct images per clip |
-| Android runtime | NOT VERIFIED | Needs live test on Oppo Reno 14 5G |
-| Render quality | NOT STARTED | No final render QC evidence supplied |
+Next gates:
+1. pass current-branch CI;
+2. confirm local Master Character names and voice presets match the package;
+3. import and verify the required local visual references;
+4. obtain producer approval for dialogue, Charon narration, and Master Audio Bible;
+5. test import on Android and render one test clip;
+6. complete post-render QC before batch production.
 
-## 6. Release rule
-
-Do not mark Episode 2 as final-render-ready until every HOLD item affecting the relevant clip is resolved. A clip with no dialogue can pass dialogue QA only when the approved storyline confirms that no one speaks in that scene. A missing narration script is not a reason to invent one.
-
-## 7. Safe next actions
-
-1. Compare the complete Master Character Sheet Revisi 02 against local character records and approved reference images.
-2. Audit the local Reference Library assets by character, prop, location, episode, source, and approval status.
-3. Reconcile the Episode 2 music fallback in the prompt engine.
-4. Prepare dialogue and narration from the complete approved Episode 2 Master Storyline, then submit for producer approval.
-5. Run the pre-render gate on each of the 20 clips.
-6. Manually attach correct reference images in Google Flow and inspect the first test render before batch rendering.
-7. Preserve the existing backup files and do not test restore against the only live workspace copy.
+**Episode 1 must remain unchanged.**
