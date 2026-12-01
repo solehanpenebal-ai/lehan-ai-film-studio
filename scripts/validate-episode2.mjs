@@ -7,7 +7,9 @@ const appSource = fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8')
 assert.match(appSource, /expectedVoiceBySpeaker=\{[^}]*'ratu cik sima':'Gacrux'[^}]*'pangeran empang kuala':'Alnilam'[^}]*'utusan pangeran':'Rasalgethi'/, 'Importer must enforce the approved Master Voice presets');
 assert.match(appSource, /voiceMismatches\.length\)throw new Error/, 'Importer must block a Master Voice mismatch');
 assert.ok(appSource.includes("const byNames=(c.characterNames||[])"), 'Prompt builder must recover selected characters by canonical names when clip IDs are missing');
-assert.ok(appSource.includes("const pool=kind==='costume'?charAssets.filter(a=>a.category==='Kostum dan tekstil')"), 'Episode costume requirements must match only costume-library assets');
+assert.ok(appSource.includes("const costumeAssets=assets.filter(x=>x.category==='Kostum dan tekstil')"), 'Costume references must use a separate costume-library collection');
+assert.ok(appSource.includes("(!isUtusan||/wajah|portrait|face|headshot|referensi depan/i.test(x.title||''))"), 'Utusan identity cards must match portrait/face assets only, never wardrobe images');
+assert.ok(appSource.includes("const pool=kind==='costume'?costumeAssets:(kind==='character'?charAssets:sceneAssets)"), 'Costume requirements must match only costume-library assets');
 assert.ok(appSource.includes("const isUtusan=/utusan pangeran/i.test(ch.name)"), 'Legacy Utusan images must not be displayed as Episode 2 wardrobe references');
 assert.ok(appSource.includes('Acuan wajah terpisah — kostum Episode 2 wajib diverifikasi'), 'Utusan face and Episode 2 costume references must be separated');
 assert.ok(appSource.includes('Kebutuhan properti dikenali dari judul/deskripsi klip lokal'), 'Legacy local clips with explicit prop needs must still show a reference card');
