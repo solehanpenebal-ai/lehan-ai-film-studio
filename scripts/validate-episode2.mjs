@@ -3,6 +3,10 @@ import assert from 'node:assert/strict';
 
 const file = new URL('../production/PUTRI-TUJUH-EPISODE-2-PACKAGE.json', import.meta.url);
 const pkg = JSON.parse(fs.readFileSync(file, 'utf8'));
+const appSource = fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+assert.match(appSource, /expectedVoiceBySpeaker=\\{[^}]*'ratu cik sima':'Gacrux'[^}]*'pangeran empang kuala':'Alnilam'[^}]*'utusan pangeran':'Rasalgethi'/, 'Importer must enforce the approved Master Voice presets');
+assert.match(appSource, /voiceMismatches\.length\)throw new Error/, 'Importer must block a Master Voice mismatch');
+assert.doesNotMatch(appSource, /visual senyap tanpa narasi, dialog, musik, ambience, SFX, Foley/i, 'Obsolete all-silent audio rule must not return');
 assert.equal(pkg.type, 'lehan-ai-film-studio-episode-package');
 assert.equal(pkg.schemaVersion, 1);
 assert.equal(Number(pkg.episode?.number), 2);
