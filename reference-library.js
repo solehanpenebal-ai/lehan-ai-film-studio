@@ -52,7 +52,8 @@ async function getClipReferenceAssets(projectId,episodeNumber,clipNumber,charact
   const category=String(x.category||'');
   const charMatch=(category==='Karakter'||category==='Kostum dan tekstil')&&names.some(n=>n&&[x.title,x.characters].some(v=>{const value=normalize(v);return value&&value.includes(n);}));
   const sceneMatch=category!=='Karakter'&&category!=='Kostum dan tekstil'&&category!=='Storyboard';
-  return charMatch||sceneMatch;
+  const storyboardMatch=category==='Storyboard'&&itemEpisode===ep&&tagged!==''&&!/^(all|semua klip)$/i.test(tagged)&&new RegExp('(?:^|[^0-9])0*'+Number(clip)+'(?:$|[^0-9])').test(tagged);
+  return charMatch||sceneMatch||storyboardMatch;
  });
  return matches.map(x=>{
   if(!approvedObjectUrls.has(x.id))approvedObjectUrls.set(x.id,URL.createObjectURL(x.blob));
