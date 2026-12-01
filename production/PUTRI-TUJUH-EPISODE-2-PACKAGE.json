@@ -27,7 +27,7 @@
       "ambience": "Interior balairung kerajaan; ruang luas dan tenang, bunyi udara lembut dan gema ruangan alami.",
       "sfxCues": "Foley gestur tangan dan kain kerajaan; tanpa efek magis.",
       "foley": "Foley gestur tangan dan kain kerajaan; tanpa efek magis.",
-      "mix": "Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
+      "mix": "WORKFLOW AUDIO: Google Flow hanya menghasilkan visual senyap tanpa dialog, narasi, musik, ambience, SFX, Foley, subtitle, atau lip-sync. Seluruh audio—dialog karakter, narasi Charon, BGM, ambience, SFX, Foley, dan mixing final—diproduksi terpisah di CapCut menggunakan cue sheet ini. Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
       "transition": "Cut berkesinambungan menuju persiapan tepak sirih.",
       "narration": "Titah Pangeran telah disampaikan: pinangan untuk Mayang Sari akan dibawa ke Negeri Seri Bunga Tanjung.",
       "characterNames": [
@@ -55,7 +55,7 @@
       "ambience": "Ruang persiapan kerajaan yang tenang; bunyi udara lembut dan gerak kain sangat halus.",
       "sfxCues": "Foley halus kain pembungkus dan penempatan tepak tertutup di atas alas; tanpa bunyi combol atau isi wadah.",
       "foley": "Foley halus kain pembungkus dan penempatan tepak tertutup di atas alas; tanpa bunyi combol atau isi wadah.",
-      "mix": "Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
+      "mix": "WORKFLOW AUDIO: Google Flow hanya menghasilkan visual senyap tanpa dialog, narasi, musik, ambience, SFX, Foley, subtitle, atau lip-sync. Seluruh audio—dialog karakter, narasi Charon, BGM, ambience, SFX, Foley, dan mixing final—diproduksi terpisah di CapCut menggunakan cue sheet ini. Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
       "transition": "Cut dari tepak tertutup menuju Pangeran yang menyerahkan amanah kepada Utusan.",
       "narration": "Tepak sirih kebesaran disiapkan dengan cermat sebagai tanda kehormatan dalam penyampaian pinangan.",
       "characterNames": [],
@@ -78,7 +78,7 @@
       "ambience": "Ambience balairung, gesekan kain dan gerak properti yang halus.",
       "sfxCues": "Foley penyerahan properti, gesekan kain, dan langkah ringan.",
       "foley": "Foley penyerahan properti, gesekan kain, dan langkah ringan.",
-      "mix": "Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
+      "mix": "WORKFLOW AUDIO: Google Flow hanya menghasilkan visual senyap tanpa dialog, narasi, musik, ambience, SFX, Foley, subtitle, atau lip-sync. Seluruh audio—dialog karakter, narasi Charon, BGM, ambience, SFX, Foley, dan mixing final—diproduksi terpisah di CapCut menggunakan cue sheet ini. Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
       "transition": "Cut pada Utusan yang menerima amanah menuju keberangkatan.",
       "narration": "Dengan penuh hormat, Utusan menerima amanah untuk membawa pinangan itu ke hadapan Ratu Cik Sima.",
       "characterNames": [
@@ -106,7 +106,7 @@
       "ambience": "Ambience halaman istana dan gerbang; langkah kaki di permukaan halaman.",
       "sfxCues": "Langkah kaki di halaman dan bunyi gerbang bila tampak bergerak.",
       "foley": "Langkah kaki di halaman dan bunyi gerbang bila tampak bergerak.",
-      "mix": "Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
+      "mix": "WORKFLOW AUDIO: Google Flow hanya menghasilkan visual senyap tanpa dialog, narasi, musik, ambience, SFX, Foley, subtitle, atau lip-sync. Seluruh audio—dialog karakter, narasi Charon, BGM, ambience, SFX, Foley, dan mixing final—diproduksi terpisah di CapCut menggunakan cue sheet ini. Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
       "transition": "Cut perjalanan mengikuti arah gerak Utusan.",
       "narration": "Dengan membawa tepak sirih, utusan meninggalkan Empang Kuala menuju Kerajaan Seri Bunga Tanjung.",
       "characterNames": [
@@ -131,7 +131,7 @@
       "ambience": "Ambience alam pesisir dan jalur perjalanan; angin dan lingkungan alami tanpa elemen modern.",
       "sfxCues": "Foley langkah/perjalanan sesuai media transportasi yang benar-benar terlihat; jangan menambah tunggangan.",
       "foley": "Foley langkah/perjalanan sesuai media transportasi yang benar-benar terlihat; jangan menambah tunggangan.",
-      "mix": "Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
+      "mix": "WORKFLOW AUDIO: Google Flow hanya menghasilkan visual senyap tanpa dialog, narasi, musik, ambience, SFX, Foley, subtitle, atau lip-sync. Seluruh audio—dialog karakter, narasi Charon, BGM, ambience, SFX, Foley, dan mixing final—diproduksi terpisah di CapCut menggunakan cue sheet ini. Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
       "transition": "Cut geografis menuju establishing istana tujuan.",
       "narration": "Perjalanan membawanya melintasi lanskap pesisir Melayu, menuju negeri tempat Ratu Cik Sima bersemayam.",
       "characterNames": [
@@ -156,7 +156,7 @@
       "ambience": "Ambience halaman istana; angin lembut dan suasana lingkungan kerajaan.",
       "sfxCues": "Angin lembut dan suara lingkungan halaman.",
       "foley": "Angin lembut dan suara lingkungan halaman.",
-      "mix": "Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
+      "mix": "WORKFLOW AUDIO: Google Flow hanya menghasilkan visual senyap tanpa dialog, narasi, musik, ambience, SFX, Foley, subtitle, atau lip-sync. Seluruh audio—dialog karakter, narasi Charon, BGM, ambience, SFX, Foley, dan mixing final—diproduksi terpisah di CapCut menggunakan cue sheet ini. Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
       "transition": "Cut ke gerbang saat Utusan tiba.",
       "narration": "Di hadapannya berdiri Istana Seri Bunga Tanjung, pusat pemerintahan kerajaan di pesisir Dumai.",
       "characterNames": [],
@@ -179,7 +179,7 @@
       "ambience": "Ambience gerbang istana; langkah kaki berhenti dan suasana halaman.",
       "sfxCues": "Langkah kaki berhenti di depan gerbang; bunyi gerbang hanya jika terlihat dibuka.",
       "foley": "Langkah kaki berhenti di depan gerbang; bunyi gerbang hanya jika terlihat dibuka.",
-      "mix": "Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
+      "mix": "WORKFLOW AUDIO: Google Flow hanya menghasilkan visual senyap tanpa dialog, narasi, musik, ambience, SFX, Foley, subtitle, atau lip-sync. Seluruh audio—dialog karakter, narasi Charon, BGM, ambience, SFX, Foley, dan mixing final—diproduksi terpisah di CapCut menggunakan cue sheet ini. Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
       "transition": "Cut berkesinambungan dari gerbang menuju ruang menghadap.",
       "narration": "Setibanya di gerbang, utusan membawa amanahnya memasuki lingkungan istana dengan tertib.",
       "characterNames": [
@@ -204,7 +204,7 @@
       "ambience": "Ambience balairung dengan gema ruangan lembut.",
       "sfxCues": "Foley langkah dan gerak kain saat memberi hormat.",
       "foley": "Foley langkah dan gerak kain saat memberi hormat.",
-      "mix": "Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
+      "mix": "WORKFLOW AUDIO: Google Flow hanya menghasilkan visual senyap tanpa dialog, narasi, musik, ambience, SFX, Foley, subtitle, atau lip-sync. Seluruh audio—dialog karakter, narasi Charon, BGM, ambience, SFX, Foley, dan mixing final—diproduksi terpisah di CapCut menggunakan cue sheet ini. Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
       "transition": "Cut pada posisi Utusan menuju sambutan Ratu.",
       "narration": "Di balairung, utusan akhirnya menghadap Ratu Cik Sima untuk menyampaikan maksud kedatangannya.",
       "characterNames": [
@@ -232,7 +232,7 @@
       "ambience": "Ambience balairung tenang, kain bergerak halus.",
       "sfxCues": "Foley gerak kain dan gestur tangan kecil.",
       "foley": "Foley gerak kain dan gestur tangan kecil.",
-      "mix": "Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
+      "mix": "WORKFLOW AUDIO: Google Flow hanya menghasilkan visual senyap tanpa dialog, narasi, musik, ambience, SFX, Foley, subtitle, atau lip-sync. Seluruh audio—dialog karakter, narasi Charon, BGM, ambience, SFX, Foley, dan mixing final—diproduksi terpisah di CapCut menggunakan cue sheet ini. Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
       "transition": "Cut pada gestur Ratu menuju penyampaian pinangan.",
       "narration": "Sang Ratu menyambut utusan dengan wibawa, sebagaimana adat menerima tamu kerajaan.",
       "characterNames": [
@@ -260,7 +260,7 @@
       "ambience": "Ambience balairung; ruang tetap hening dan berwibawa.",
       "sfxCues": "Foley penempatan tepak dan gerak kain.",
       "foley": "Foley penempatan tepak dan gerak kain.",
-      "mix": "Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
+      "mix": "WORKFLOW AUDIO: Google Flow hanya menghasilkan visual senyap tanpa dialog, narasi, musik, ambience, SFX, Foley, subtitle, atau lip-sync. Seluruh audio—dialog karakter, narasi Charon, BGM, ambience, SFX, Foley, dan mixing final—diproduksi terpisah di CapCut menggunakan cue sheet ini. Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
       "transition": "Cut pada tepak sirih menuju proses penerimaan.",
       "narration": "Utusan menyampaikan pinangan Pangeran Empang Kuala yang ditujukan kepada putri bungsu, Mayang Sari.",
       "characterNames": [
@@ -288,7 +288,7 @@
       "ambience": "Ambience balairung; bunyi halus penempatan tepak.",
       "sfxCues": "Foley penyerahan tepak dan sentuhan wadah.",
       "foley": "Foley penyerahan tepak dan sentuhan wadah.",
-      "mix": "Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
+      "mix": "WORKFLOW AUDIO: Google Flow hanya menghasilkan visual senyap tanpa dialog, narasi, musik, ambience, SFX, Foley, subtitle, atau lip-sync. Seluruh audio—dialog karakter, narasi Charon, BGM, ambience, SFX, Foley, dan mixing final—diproduksi terpisah di CapCut menggunakan cue sheet ini. Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
       "transition": "Cut pada tepak yang diterima menuju pembukaan.",
       "narration": "Tepak sirih kebesaran diterima, menjadi tanda bahwa maksud pinangan telah disampaikan.",
       "characterNames": [
@@ -314,7 +314,7 @@
       "ambience": "Ambience ruangan tenang; bunyi properti sangat halus.",
       "sfxCues": "Foley pembukaan tepak dan sentuhan combol.",
       "foley": "Foley pembukaan tepak dan sentuhan combol.",
-      "mix": "Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
+      "mix": "WORKFLOW AUDIO: Google Flow hanya menghasilkan visual senyap tanpa dialog, narasi, musik, ambience, SFX, Foley, subtitle, atau lip-sync. Seluruh audio—dialog karakter, narasi Charon, BGM, ambience, SFX, Foley, dan mixing final—diproduksi terpisah di CapCut menggunakan cue sheet ini. Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
       "transition": "Match cut dari keseluruhan tujuh combol menuju combol terbesar yang berisi pinang dan gambir.",
       "narration": "Di dalamnya terdapat tujuh combol, perlambang tujuh putri dalam keluarga sang Ratu.",
       "characterNames": [
@@ -340,7 +340,7 @@
       "ambience": "Ambience ruangan tenang, fokus pada detail properti.",
       "sfxCues": "Foley sangat halus saat kamera menyorot properti; tidak ada bunyi benda bergerak tanpa aksi.",
       "foley": "Foley sangat halus saat kamera menyorot properti; tidak ada bunyi benda bergerak tanpa aksi.",
-      "mix": "Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
+      "mix": "WORKFLOW AUDIO: Google Flow hanya menghasilkan visual senyap tanpa dialog, narasi, musik, ambience, SFX, Foley, subtitle, atau lip-sync. Seluruh audio—dialog karakter, narasi Charon, BGM, ambience, SFX, Foley, dan mixing final—diproduksi terpisah di CapCut menggunakan cue sheet ini. Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
       "transition": "Match cut detail isi menuju enam combol kosong.",
       "narration": "Satu combol terbesar berisi pinang dan gambir, sebagai isi utama dalam hantaran pinangan.",
       "characterNames": [],
@@ -363,7 +363,7 @@
       "ambience": "Ambience ruangan tenang, tanpa bunyi tambahan yang mengganggu.",
       "sfxCues": "Foley minimal; tidak ada bunyi tambahan yang tidak terlihat.",
       "foley": "Foley minimal; tidak ada bunyi tambahan yang tidak terlihat.",
-      "mix": "Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
+      "mix": "WORKFLOW AUDIO: Google Flow hanya menghasilkan visual senyap tanpa dialog, narasi, musik, ambience, SFX, Foley, subtitle, atau lip-sync. Seluruh audio—dialog karakter, narasi Charon, BGM, ambience, SFX, Foley, dan mixing final—diproduksi terpisah di CapCut menggunakan cue sheet ini. Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
       "transition": "Cut dari enam combol kosong menuju adat tujuh putri.",
       "narration": "Enam combol lainnya dibiarkan kosong, melengkapi susunan tujuh combol dalam tepak sirih.",
       "characterNames": [],
@@ -386,7 +386,7 @@
       "ambience": "Ambience istana yang tenang; gerak kain dan langkah ringan bila sesuai blocking.",
       "sfxCues": "Foley gerak kain dan langkah kecil bila terlihat.",
       "foley": "Foley gerak kain dan langkah kecil bila terlihat.",
-      "mix": "Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
+      "mix": "WORKFLOW AUDIO: Google Flow hanya menghasilkan visual senyap tanpa dialog, narasi, musik, ambience, SFX, Foley, subtitle, atau lip-sync. Seluruh audio—dialog karakter, narasi Charon, BGM, ambience, SFX, Foley, dan mixing final—diproduksi terpisah di CapCut menggunakan cue sheet ini. Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
       "transition": "Cut dari Ratu yang selesai menjelaskan adat menuju close-up reaksi Utusan pada klip 16.",
       "narration": "Ratu menjelaskan adat kerajaan: putri tertua harus didahulukan sebelum adik-adiknya menikah.",
       "characterNames": [
@@ -414,7 +414,7 @@
       "ambience": "Ambience balairung; ruang hening memberi ruang pada reaksi Utusan.",
       "sfxCues": "Foley gerak kain dan napas alami; tanpa efek dramatis.",
       "foley": "Foley gerak kain dan napas alami; tanpa efek dramatis.",
-      "mix": "Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
+      "mix": "WORKFLOW AUDIO: Google Flow hanya menghasilkan visual senyap tanpa dialog, narasi, musik, ambience, SFX, Foley, subtitle, atau lip-sync. Seluruh audio—dialog karakter, narasi Charon, BGM, ambience, SFX, Foley, dan mixing final—diproduksi terpisah di CapCut menggunakan cue sheet ini. Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
       "transition": "Cut pada tatapan Utusan menuju jawaban Ratu.",
       "narration": "Utusan memahami bahwa Mayang Sari, sebagai putri bungsu, tidak dapat didahulukan dalam pinangan.",
       "characterNames": [
@@ -439,7 +439,7 @@
       "ambience": "Ambience balairung; gema lembut dan suasana resmi.",
       "sfxCues": "Foley gestur Ratu dan gerak kain.",
       "foley": "Foley gestur Ratu dan gerak kain.",
-      "mix": "Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
+      "mix": "WORKFLOW AUDIO: Google Flow hanya menghasilkan visual senyap tanpa dialog, narasi, musik, ambience, SFX, Foley, subtitle, atau lip-sync. Seluruh audio—dialog karakter, narasi Charon, BGM, ambience, SFX, Foley, dan mixing final—diproduksi terpisah di CapCut menggunakan cue sheet ini. Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
       "transition": "Cut pada gestur Ratu menuju penerimaan Utusan.",
       "narration": "Berpegang pada adat, Ratu menyampaikan bahwa pinangan untuk Mayang Sari belum dapat diterima.",
       "characterNames": [
@@ -467,7 +467,7 @@
       "ambience": "Ambience halaman dan gerbang istana; langkah Utusan menjauh secara natural.",
       "sfxCues": "Langkah kaki Utusan menjauh; bunyi gerbang hanya jika gerak gerbang terlihat.",
       "foley": "Langkah kaki Utusan menjauh; bunyi gerbang hanya jika gerak gerbang terlihat.",
-      "mix": "Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
+      "mix": "WORKFLOW AUDIO: Google Flow hanya menghasilkan visual senyap tanpa dialog, narasi, musik, ambience, SFX, Foley, subtitle, atau lip-sync. Seluruh audio—dialog karakter, narasi Charon, BGM, ambience, SFX, Foley, dan mixing final—diproduksi terpisah di CapCut menggunakan cue sheet ini. Dialog karakter (jika ada) menjadi foreground dan tidak boleh tertutup musik. BGM diturunkan sekitar 6–10 dB di bawah dialog; ambience dijaga rendah dan konsisten; Foley/SFX hanya mengikuti aksi yang terlihat. Narasi Charon direkam terpisah dan ditambahkan di CapCut, tidak dibuat oleh Google Flow. Jaga headroom dan hindari clipping.",
       "transition": "Cut perjalanan pulang menuju kedatangan Utusan di balairung Empang Kuala.",
       "narration": "Dengan membawa jawaban Ratu, Utusan meninggalkan Seri Bunga Tanjung dan kembali ke Empang Kuala.",
       "characterNames": [
@@ -493,7 +493,7 @@
       "ambience": "Ambience balairung Empang Kuala; ruang luas, tenang, dengan gema alami yang lembut.",
       "sfxCues": "Foley langkah kedatangan dan gerak kain saat Utusan memberi hormat.",
       "foley": "Foley langkah kedatangan dan gerak kain saat Utusan memberi hormat.",
-      "mix": "Dialog Utusan menjadi foreground dan jelas. BGM diturunkan 6–10 dB di bawah dialog; ambience tetap rendah; Foley hanya mengikuti gerak yang terlihat. Narasi Charon terpisah untuk CapCut. Hindari clipping.",
+      "mix": "WORKFLOW AUDIO: Google Flow hanya menghasilkan visual senyap tanpa dialog, narasi, musik, ambience, SFX, Foley, subtitle, atau lip-sync. Seluruh audio—dialog karakter, narasi Charon, BGM, ambience, SFX, Foley, dan mixing final—diproduksi terpisah di CapCut menggunakan cue sheet ini. Dialog Utusan menjadi foreground dan jelas. BGM diturunkan 6–10 dB di bawah dialog; ambience tetap rendah; Foley hanya mengikuti gerak yang terlihat. Narasi Charon terpisah untuk CapCut. Hindari clipping.",
       "transition": "Cut ke close-up Pangeran setelah mendengar jawaban Ratu.",
       "narration": "Setibanya di Empang Kuala, Utusan menyampaikan jawaban Ratu kepada Pangeran.",
       "characterNames": [
@@ -521,7 +521,7 @@
       "ambience": "Ambience balairung Empang Kuala; suasana hening menahan ketegangan.",
       "sfxCues": "Sound design ketegangan sangat halus melalui penurunan ambience; tanpa hentakan atau efek fantasi.",
       "foley": "Gerak kain kecil saat Pangeran menegang, hanya jika tampak pada gambar.",
-      "mix": "Dialog Pangeran menjadi foreground; BGM diturunkan 6–10 dB selama dialog lalu naik perlahan pada jeda akhir. Ambience rendah, Foley sangat halus, headroom aman. Narasi Charon terpisah untuk CapCut.",
+      "mix": "WORKFLOW AUDIO: Google Flow hanya menghasilkan visual senyap tanpa dialog, narasi, musik, ambience, SFX, Foley, subtitle, atau lip-sync. Seluruh audio—dialog karakter, narasi Charon, BGM, ambience, SFX, Foley, dan mixing final—diproduksi terpisah di CapCut menggunakan cue sheet ini. Dialog Pangeran menjadi foreground; BGM diturunkan 6–10 dB selama dialog lalu naik perlahan pada jeda akhir. Ambience rendah, Foley sangat halus, headroom aman. Narasi Charon terpisah untuk CapCut.",
       "transition": "Akhiri pada ekspresi Pangeran dan kadensa musik menggantung sebagai jembatan ke konflik Episode 3.",
       "narration": "Jawaban itu membangkitkan amarah Pangeran Empang Kuala dan membuka jalan bagi konflik berikutnya.",
       "characterNames": [
@@ -554,6 +554,7 @@
     "KLIP 02 hanya memperlihatkan tepak sirih tertutup; pengungkapan tujuh combol ditahan sampai KLIP 12 agar tidak terjadi pengulangan/reveal terlalu awal.",
     "KLIP 18 menjadi keberangkatan Utusan, KLIP 19 kedatangan dan penyampaian kabar kepada Pangeran, KLIP 20 reaksi amarah Pangeran. Pembagian ini mengikuti urutan Master Storyline.",
     "Voice mapping tiap klip tetap berbasis nama karakter; aplikasi akan mengubah nama menjadi characterIds dan voiceCharacterIds saat impor.",
-    "Status episode: STORY_APPROVED berdasarkan Master Storyline pada backup workspace 29 November 2026. Status produksi keseluruhan tetap DEVELOPMENT-DRAFT sampai draf dialog/narasi/musik disetujui dan referensi visual diverifikasi."
+    "Status episode: STORY_APPROVED berdasarkan Master Storyline pada backup workspace 29 November 2026. Status produksi keseluruhan tetap DEVELOPMENT-DRAFT sampai draf dialog/narasi/musik disetujui dan referensi visual diverifikasi.",
+    "WORKFLOW AUDIO FINAL: Google Flow visual-only silent; seluruh dialog karakter, narasi Charon, BGM, ambience, SFX, Foley, dan mixing final dikerjakan terpisah di CapCut. Kolom audio pada paket adalah cue sheet pascaproduksi, bukan instruksi agar Flow menghasilkan suara."
   ]
 }
