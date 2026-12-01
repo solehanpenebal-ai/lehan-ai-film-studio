@@ -72,8 +72,8 @@ The approved production workflow, character voice mapping, dialogue language, so
 - Title: **Pinangan dari Negeri Seberang**.
 - Structure: 20 clips, numbered 01–20, each 10 seconds; total 200 seconds (3 minutes 20 seconds).
 - Character dialogue for Episode 2 onward: Bahasa Melayu Pesisir, only when an exact approved line is present in the clip's dialogue field.
-- Do not invent dialogue, vocalizations, laughter, off-screen speakers, or lip-sync.
-- Google Flow renders visual-only silent footage for Episode 2 onward. All character dialogue, Charon narration, BGM, ambience, SFX, Foley, sound design, mixing, and audio transitions are produced separately in CapCut using the episode audio cue sheet.
+- Do not invent dialogue, vocalizations, laughter, off-screen speakers, or lip-sync beyond the exact assigned on-screen speaker line.
+- For Episode 2 onward, Google Flow renders the visuals with only the exact assigned character dialogue, mapped character voice, scene ambience, SFX, and Foley. Charon narration and one continuous master BGM are added in CapCut; CapCut also performs final mix and replaces any failed generated dialogue or scene-audio take.
 - Charon narration is excluded from Google Flow and added separately in CapCut for Episode 2 onward.
 - Keep one approved musical identity across clips 01–20. Until the producer approves a musical brief, do not invent or claim a named theme, motif, tempo, tonal center, instrumentation, or arrangement.
 - Separate 10-second renders cannot guarantee waveform-identical music continuity. For exact musical continuity, use one approved continuous master music track in CapCut and duck it under dialogue as needed.
@@ -106,7 +106,7 @@ Every final clip prompt must contain:
 3. Character face/identity lock and correct costume lock.
 4. Camera composition, camera movement, visible action, lighting, and end-frame/transition.
 5. Manual image-reference handoff list: official face image first; separate costume image only where required.
-6. Do not place dialogue text, voice presets, music, ambience, SFX, or Foley instructions inside the Google Flow visual prompt. Keep exact dialogue, speaker/voice mapping, music, ambience, SFX, Foley, and mix in the separate CapCut audio cue sheet.
+6. Include exact dialogue and mapped voice preset only for assigned on-screen speakers; include scene ambience, SFX, and Foley cues. Exclude Charon narration, narrator voice-over, and subtitles from Google Flow. Keep the continuous master BGM and Charon narration for CapCut.
 7. Approved BGM continuity instruction.
 8. Scene ambience, action SFX, Foley, sound design, mixing, and transition.
 9. Narrator exclusion.
@@ -143,7 +143,7 @@ A clip is **READY TO RENDER** only when all applicable checks pass:
 - Dialogue is approved and in Bahasa Melayu Pesisir, or explicitly absent.
 - Voice mapping matches the approved character.
 - Audio cues do not invent unsupported sounds or musical details.
-- All audio is excluded from Google Flow. Charon narration and all character dialogue are recorded separately and added in CapCut.
+- Charon narration and the continuous master BGM are excluded from Google Flow and added in CapCut. Assigned character dialogue and scene ambience/SFX/Foley are generated in Google Flow only when explicitly cued.
 - Correct images are manually attached in Google Flow.
 - Prompt has been checked for contradictions and unsupported additions.
 
@@ -159,7 +159,7 @@ Review each generated clip for:
 - Exact seven-combol arrangement and contents where visible.
 - Geography, architecture, and environment continuity.
 - Camera movement and scene action.
-- Dialogue wording, speaker identity, lip-sync, and audio clarity.
+- Exact dialogue wording, mapped speaker identity, lip-sync, scene ambience/SFX/Foley, and audio clarity.
 - Music continuity, ambience, Foley, SFX, and transitions.
 - No text artifacts, subtitles, watermarks, modern objects, or unsupported content.
 
@@ -182,7 +182,7 @@ The following cannot be certified from the repository's text package alone:
 - Which uploaded Reference Library images are the approved, correctly labeled face and costume masters.
 - Historical accuracy of specific architecture, textile, ritual gestures, or palace layouts.
 - Final approved Episode 2 dialogue and Charon narration scripts.
-- Final approved musical direction and master audio track.
+- Final approved musical direction and continuous master BGM track in CapCut.
 - Actual Google Flow attachment and render results.
 
 These items must be checked against the original source documents/images and producer approval. Do not fill them with guesses.
