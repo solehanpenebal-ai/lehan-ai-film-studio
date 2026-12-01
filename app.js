@@ -547,7 +547,10 @@ async function renderClipReferenceGuide(c,p){
     else if(characters===term||characters.includes(term))score=Math.max(score,75+term.length);
    }
    const assetEpisode=String(x.episode||'all'),assetClips=String(x.clips||'').trim();
-   if(assetEpisode===String(c.episodeNumber||1))score+=20;
+   const currentEpisode=String(c.episodeNumber||1),currentClip=String(c.number).padStart(2,'0');
+   if(assetEpisode!=='all'&&assetEpisode!==currentEpisode)return 0;
+   if(assetClips&&!/^(all|semua klip)$/i.test(assetClips)&&!new RegExp('(?:^|[^0-9])0*'+Number(currentClip)+'(?:$|[^0-9])').test(assetClips))return 0;
+   if(assetEpisode===currentEpisode)score+=20;
    if(assetClips&&!/^(all|semua klip)$/i.test(assetClips))score+=25;
    return score;
   };
