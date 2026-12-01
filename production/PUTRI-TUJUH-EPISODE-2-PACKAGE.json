@@ -595,7 +595,6 @@
     "KLIP 18 menjadi keberangkatan Utusan, KLIP 19 kedatangan dan penyampaian kabar kepada Pangeran, KLIP 20 reaksi amarah Pangeran. Pembagian ini mengikuti urutan Master Storyline.",
     "Voice mapping tiap klip tetap berbasis nama karakter; aplikasi akan mengubah nama menjadi characterIds dan voiceCharacterIds saat impor.",
     "Status episode: STORY_APPROVED berdasarkan Master Storyline pada backup workspace 29 November 2026. Status produksi keseluruhan tetap DEVELOPMENT-DRAFT sampai draf dialog/narasi/musik disetujui dan referensi visual diverifikasi.",
-    "WORKFLOW AUDIO FINAL: Google Flow visual-only silent; seluruh dialog karakter, narasi Charon, BGM, ambience, SFX, Foley, dan mixing final dikerjakan terpisah di CapCut. Kolom audio pada paket adalah cue sheet pascaproduksi, bukan instruksi agar Flow menghasilkan suara.",
     "Koreksi workflow audio: Google Flow menghasilkan dialog karakter yang ditetapkan, ambience, SFX, dan Foley untuk klip; tidak menghasilkan narasi Charon atau BGM terpisah per klip. Master BGM berkesinambungan dan narasi Charon ditambahkan di CapCut.",
     "Setiap klip kini memiliki renderMethod eksplisit: Ingredient to Video untuk pengenalan lokasi/adegan baru dan Frame-to-Frame hanya untuk kesinambungan adegan yang sama. Lampirkan frame akhir klip sumber yang disebutkan; jangan gunakan frame sebelumnya bila lokasi atau komposisi tidak berkesinambungan."
   ]
