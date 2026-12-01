@@ -114,8 +114,12 @@ Only Ratu Cik Sima, Pangeran Empang Kuala, and Utusan Pangeran have dialogue in 
 ## D. Audio division of labour
 
 - **Google Flow:** scene visuals, exact assigned character dialogue, scene ambience, SFX, and Foley as cued.
-- **CapCut:** Charon narration, one continuous master BGM across clips 01–20, replacement dialogue/SFX takes when a Flow result fails QC, and final mix.
-- **Never in Google Flow:** Charon narration, narrator voice-over, subtitles, unassigned speech, or per-clip independent BGM.
+- **CapCut:** separate narration (voice to be selected), one continuous master BGM across clips 01–20, replacement dialogue/SFX takes when a Flow result fails QC, and final mix.
+- **Never in Google Flow:** separate narration (voice to be selected), narrator voice-over, subtitles, unassigned speech, or per-clip independent BGM.
 - Dialogue foreground; continuous BGM ducked approximately 6–10 dB under dialogue; ambience low; SFX/Foley synchronized and never masking words.
 
 **Approval gate:** No dialogue or narration is considered final until Bang Lehan approves the wording and voice audition.
+
+
+## Producer update — 1 December 2026
+Narration remains separate from Google Flow and is recorded/added in CapCut. The narrator voice is **not selected or locked at this stage**; choose from available voices when the separate narration recording is produced. This current producer instruction supersedes any earlier Charon-only narration label. Character dialogue voice mapping remains unchanged: Ratu Cik Sima — Gacrux; Pangeran Empang Kuala — Alnilam; Utusan Pangeran — Rasalgethi.
