@@ -6,7 +6,7 @@
 ## 1. Authority and approval status
 - The Episode 2 Master Storyline controls every spoken line and narration beat. Do not add plot facts, motives, characters, or actions not supported by it.
 - The dialogue and narration in the episode package are proposed drafts. They are not producer-approved final recordings until reviewed and accepted.
-- Narrator: **Charon**. Narration is recorded separately and added in CapCut. Google Flow renders scene visuals with only assigned character dialogue, scene ambience, SFX, and Foley; never generate Charon narrator speech or voice-over. One continuous master BGM and Charon narration are added in CapCut.
+- Narrator: **Charon**. Narration is recorded separately and added in CapCut. Google Flow renders scene visuals with only assigned character dialogue, scene ambience, SFX, and Foley; never generate Charon narrator speech or voice-over. One continuous master BGM and separate narration (voice to be selected) are added in CapCut.
 - Character voice mapping for the three Episode 2 speaking roles: Ratu Cik Sima — **Gacrux**; Pangeran Empang Kuala — **Alnilam**; Utusan Pangeran — **Rasalgethi**.
 - Full cast voice presets recorded in the 29 November 2026 workspace backup (historical snapshot; verify after importing into the live workspace):
   | Character | Stored voice preset |
@@ -70,7 +70,7 @@
 - One concise narration passage per clip, approximately 10–16 Indonesian words, paced for a 10-second slot.
 - Bahasa Indonesia baku with light Malay Riau nuance; do not imitate an exaggerated dialect.
 - Narration explains the visual/story beat; it must not repeat dialogue word-for-word.
-- Record all narration separately with Charon and add in CapCut. Never include Charon narration or narrator voice-over in Google Flow prompts. Character dialogue remains separate from narration and may be generated in Google Flow only when assigned to an on-screen speaker.
+- Record all narration separately with Charon and add in CapCut. Never include separate narration (voice to be selected) or narrator voice-over in Google Flow prompts. Character dialogue remains separate from narration and may be generated in Google Flow only when assigned to an on-screen speaker.
 - Maintain consistent loudness, microphone perspective, EQ, compression, and room tone across all clips.
 
 ## 6. Sound design, ambience, SFX, and Foley
@@ -78,7 +78,7 @@
 - **Foley:** only sounds caused by visible actions — footsteps on the shown surface, cloth movement, placement or opening of the tepak sirih, and handling of combol.
 - **SFX:** realistic and restrained. Do not add magical sounds, whooshes, synthetic risers, or impacts unless a visible action justifies them.
 - **Tepak sirih:** use subtle lid and compartment handling sounds. The prop contains exactly seven combol: one largest combol with pinang and gambir; six empty combol. Never add sounds suggesting extra objects or contents.
-- **Mix hierarchy:** dialogue first; Charon narration on a separate CapCut track; continuous BGM ducked approximately 6–10 dB under dialogue; ambience low and continuous; Foley/SFX transient but never masking words. Preserve headroom and avoid clipping. Google Flow generates scene dialogue, ambience, SFX, and Foley; CapCut carries the continuous master BGM, Charon narration, replacement takes when needed, and final mix.
+- **Mix hierarchy:** dialogue first; separate narration (voice to be selected) on a separate CapCut track; continuous BGM ducked approximately 6–10 dB under dialogue; ambience low and continuous; Foley/SFX transient but never masking words. Preserve headroom and avoid clipping. Google Flow generates scene dialogue, ambience, SFX, and Foley; CapCut carries the continuous master BGM, separate narration (voice to be selected), replacement takes when needed, and final mix.
 - **Clip joins:** keep room tone and ambience beds consistent across adjacent clips. The continuous CapCut master BGM is the final authority for musical continuity.
 
 ## 7. Clip-by-clip audio handoff
@@ -95,3 +95,7 @@ References consulted:
 
 ## 9. Approval gate
 This document is **DRAFT — NOT YET PRODUCER-APPROVED**. The Episode 2 package may be used for script review and test preparation, but final audio recording and batch rendering remain on HOLD until Bang Lehan approves the dialogue, narration, and proposed musical identity.
+
+
+## Producer update — 1 December 2026
+Narration remains separate from Google Flow and is recorded/added in CapCut. The narrator voice is **not selected or locked at this stage**; choose from available voices when the separate narration recording is produced. This current producer instruction supersedes any earlier Charon-only narration label. Character dialogue voice mapping remains unchanged: Ratu Cik Sima — Gacrux; Pangeran Empang Kuala — Alnilam; Utusan Pangeran — Rasalgethi.
