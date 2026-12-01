@@ -523,27 +523,46 @@ async function renderClipReferenceGuide(c,p){
  const sceneAssets=assets.filter(x=>x.category!=='Karakter'&&x.category!=='Kostum dan tekstil');
  const card=(title,subtitle,image,status,extra='')=>'<article style="display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--border,#333);border-radius:10px;margin:8px 0">'+(image?'<img src="'+esc(image)+'" alt="'+esc(title)+'" style="width:88px;height:96px;object-fit:cover;border-radius:7px">':'<div style="width:88px;height:96px;display:grid;place-items:center;border:1px dashed var(--border,#555);border-radius:7px;font-size:11px;text-align:center">Gambar belum ditemukan</div>')+'<div style="min-width:0;flex:1"><b>'+esc(title)+'</b><p class="small-note" style="margin:4px 0">'+esc(subtitle)+'</p><p class="small-note" style="margin:4px 0">'+esc(status)+'</p>'+extra+'</div></article>';
  const charResults=selected.map(ch=>{
-  const matches=charAssets.filter(x=>[x.title,x.characters].some(v=>normalize(v).includes(normalize(ch.name))||normalize(ch.name).includes(normalize(v))));
-  const approved=matches.find(x=>x.approved);
+  const charName=normalize(ch.name);
+  const matches=charAssets.filter(x=>[x.title,x.characters].some(v=>{const value=normalize(v);return value&&charName&&value.includes(charName);}));
+  const approvedMatches=matches.filter(x=>x.approved);
+  const approved=approvedMatches.length===1?approvedMatches[0]:null;
   const profileImage=ch.referenceFront||ch.referenceImage||'';
-  const image=approved?.url||profileImage||matches[0]?.url||'';
-  const status=approved?'Disetujui sebagai acuan':profileImage?'Gambar profil tersedia, tetapi belum terbukti disetujui di Library':matches.length?(matches[0].status||'Status belum diketahui'):'BELUM ADA GAMBAR KARAKTER DI LIBRARY';
+  const image=approved?.url||(approvedMatches.length===0&&matches.length===1?matches[0].url:profileImage)||'';
+  const status=approved?'Disetujui sebagai acuan':approvedMatches.length>1?'AMBIGU — beberapa acuan karakter disetujui':matches.length>1?'AMBIGU — beberapa gambar karakter cocok':profileImage?'Gambar profil tersedia, tetapi belum terbukti disetujui di Library':matches.length?(matches[0].status||'Status belum diketahui'):'BELUM ADA GAMBAR KARAKTER DI LIBRARY';
   const costume=/utusan pangeran/i.test(ch.name)?'Episode 2: hijau tua bersulam emas.':/pangeran empang kuala/i.test(ch.name)?'Episode 2: marun tua/burgundy bersulam emas.':'Ikuti Master Character Sheet Revisi 02.';
   const extra='<p class="small-note">'+esc(costume)+'</p><p class="small-note">'+(approved?'Lampirkan acuan wajah ini dan referensi kostum episode yang relevan ke Google Flow.':'HOLD: verifikasi dan setujui acuan wajah serta kostum yang benar sebelum render.')+'</p>';
   return {card:card(ch.name,'Acuan identitas wajah dan karakter',image,status,extra),approved:!!approved,name:ch.name};
  });
  const reqResults=requirements.map(r=>{
-  const terms=(r.matchTerms||[r.title]).map(normalize).filter(Boolean);
-  const pool=String(r.kind||'').toLowerCase()==='character'?charAssets:sceneAssets;
-  const matches=pool.filter(x=>{
-   const hay=normalize([x.title,x.characters,x.note].join(' '));
-   return terms.some(t=>t&&(hay.includes(t)||t.includes(hay)));
-  });
-  const approved=matches.find(x=>x.approved);
-  const chosen=approved||matches[0];
-  const status=approved?'Disetujui sebagai acuan':chosen?(chosen.status||'Belum diverifikasi'):'BELUM DITEMUKAN DI MASTER REFERENCE LIBRARY';
-  const extra='<p class="small-note">'+esc(r.reason||'Lampirkan aset ini bila terlihat dalam klip.')+'</p><p class="small-note">'+(approved?'Lampirkan gambar yang disetujui ini ke Google Flow.':chosen?'HOLD: kandidat ditemukan, tetapi belum berstatus Disetujui sebagai acuan. Periksa isi gambar, episode, klip, dan identitasnya.':'HOLD: unggah gambar yang tepat ke Library, tag Episode '+esc(c.episodeNumber||1)+' dan Klip '+String(c.number).padStart(2,'0')+', lalu verifikasi dan setujui.')+'</p>';
-  return {card:card(r.title,r.kind+' · Klip '+String(c.number).padStart(2,'0'),chosen?.url||'',status,extra),approved:!!approved,title:r.title,kind:r.kind,found:!!chosen};
+  const terms=(r.matchTerms||[r.title]).map(normalize).filter(t=>t.length>=4);
+  const kind=String(r.kind||'').toLowerCase();
+  const pool=kind==='character'?charAssets:sceneAssets;
+  const scoreAsset=x=>{
+   const title=normalize(x.title),characters=normalize(x.characters);
+   let score=0;
+   for(const term of terms){
+    if(title===term)score=Math.max(score,120+term.length);
+    else if(title.includes(term))score=Math.max(score,90+term.length);
+    else if(characters===term||characters.includes(term))score=Math.max(score,75+term.length);
+   }
+   const assetEpisode=String(x.episode||'all'),assetClips=String(x.clips||'').trim();
+   if(assetEpisode===String(c.episodeNumber||1))score+=20;
+   if(assetClips&&!/^(all|semua klip)$/i.test(assetClips))score+=25;
+   return score;
+  };
+  const ranked=pool.map(x=>({asset:x,score:scoreAsset(x)})).filter(x=>x.score>=75).sort((a,b)=>b.score-a.score);
+  const bestScore=ranked[0]?.score||0;
+  const best=ranked.filter(x=>x.score===bestScore);
+  const uniqueBest=best.length===1?best[0].asset:null;
+  const approvedMatches=ranked.filter(x=>x.asset.approved);
+  const approvedTop=approvedMatches.filter(x=>x.score===bestScore);
+  const approved=approvedTop.length===1?approvedTop[0].asset:null;
+  const chosen=approved||uniqueBest;
+  const ambiguous=best.length>1;
+  const status=approved?'Disetujui sebagai acuan':ambiguous?'AMBIGU — lebih dari satu gambar cocok':chosen?(chosen.status||'Belum diverifikasi'):'TIDAK ADA KECocokan yang cukup spesifik';
+  const extra='<p class="small-note">'+esc(r.reason||'Lampirkan aset ini bila terlihat dalam klip.')+'</p><p class="small-note">'+(approved?'Lampirkan gambar yang disetujui ini ke Google Flow.':ambiguous?'HOLD: ditemukan beberapa kandidat dengan tingkat kecocokan sama. Periksa tag episode/klip dan metadata; jangan pilih otomatis.':chosen?'HOLD: kandidat paling cocok belum disetujui. Periksa isi gambar, episode, klip, dan identitasnya.':'HOLD: tidak ada gambar dengan nama/metadata yang cukup spesifik. Unggah gambar yang tepat, beri tag episode dan klip, lalu verifikasi.')+'</p>';
+  return {card:card(r.title,r.kind+' · Episode '+String(c.episodeNumber||1)+' · Klip '+String(c.number).padStart(2,'0'),chosen?.url||'',status,extra),approved:!!approved,title:r.title,kind:r.kind,found:!!chosen,ambiguous};
  });
  const blockedCharacters=charResults.filter(x=>!x.approved).map(x=>x.name);
  const blockedRequirements=reqResults.filter(x=>!x.approved).map(x=>x.title);

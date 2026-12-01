@@ -7,7 +7,7 @@ const appSource = fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8')
 assert.match(appSource, /expectedVoiceBySpeaker=\{[^}]*'ratu cik sima':'Gacrux'[^}]*'pangeran empang kuala':'Alnilam'[^}]*'utusan pangeran':'Rasalgethi'/, 'Importer must enforce the approved Master Voice presets');
 assert.match(appSource, /voiceMismatches\.length\)throw new Error/, 'Importer must block a Master Voice mismatch');
 assert.ok(appSource.includes("const byNames=(c.characterNames||[])"), 'Prompt builder must recover selected characters by canonical names when clip IDs are missing');
-assert.ok(appSource.includes("const pool=String(r.kind||'').toLowerCase()==='character'?charAssets:sceneAssets"), 'Reference guide must match character requirements against character assets, not scene assets');
+assert.ok(appSource.includes("const pool=kind==='character'?charAssets:sceneAssets"), 'Reference guide must match character requirements against character assets, not scene assets');
 assert.ok(appSource.includes('HOLD — JANGAN RENDER'), 'Reference guide must visibly hold clips with unapproved references');
 assert.ok(appSource.includes('Google Flow menghasilkan hanya dialog persis dari karakter yang ditetapkan beserta ambience, SFX, dan Foley'), 'Episode 2 Master Bible must define the Google Flow scene-audio scope');
 assert.ok(appSource.includes('BGM terpisah per klip') && appSource.includes('master BGM berkesinambungan ditambahkan di CapCut'), 'Episode 2 Master Bible must route BGM to CapCut');
@@ -119,3 +119,7 @@ assert.doesNotMatch(pkg.clips[17].shot, /Ratu tetap terbaca/i, 'Clip 18 must not
 
 console.log('Episode 2 package validation PASSED');
 console.log(JSON.stringify({ clips: pkg.clips.length, seconds: totalSeconds, dialogueCount, methods }, null, 2));
+
+assert.ok(appSource.includes('AMBIGU — lebih dari satu gambar cocok'), 'Reference guide must not auto-select ambiguous scene assets');
+assert.ok(appSource.includes('TIDAK ADA Kecocokan yang cukup spesifik') || appSource.includes('TIDAK ADA KECocokan yang cukup spesifik'), 'Reference guide must hold when no sufficiently specific asset match exists');
+assert.ok(appSource.includes('approvedMatches.length===1'), 'Reference guide must require a unique approved character image');
