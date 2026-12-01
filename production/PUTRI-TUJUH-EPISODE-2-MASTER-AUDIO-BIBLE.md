@@ -15,12 +15,13 @@
 **Working identity:** *Balairung Seri Bunga Tanjung* — an original cinematic Melayu Pesisir royal-drama score. This is a new score direction, not a claim that the arrangement reconstructs a specific historical court ensemble.
 
 ### Core palette
-- **Gambus:** principal plucked-string identity; measured arpeggios and short melodic responses, never a busy pop strum.
-- **Rebab:** sustained, expressive melodic counterline for dignity, uncertainty, and emotional weight.
-- **Gendang Melayu / bebano and gedombak:** restrained pulse and low rhythmic punctuation; avoid dance-like party grooves.
-- **Gong / tetawak:** sparse low ceremonial accents at scene transitions and moments of royal authority.
-- **Nafiri or serunai:** brief ceremonial or melodic colour only when the scene warrants it; do not use continuously or as a fantasy sound effect.
+- **Gambus:** documented as a Riau traditional instrument; use measured plucked phrases and restrained arpeggios, never a busy pop strum.
+- **Bebano:** documented Riau percussion; use a soft, controlled pulse only where the scene needs movement.
+- **Gedombak:** documented in the Riau instrument list; use restrained low rhythmic punctuation, not a dance-party groove.
+- **Nafiri:** documented Riau instrument and appropriate as a brief ceremonial colour for royal transitions; do not use continuously or as a fantasy sound effect.
+- **Rebab and gong:** appear in wider Malay/Riau regional music references, including the Bengkalis cultural-history source; use as optional scoring colours, not as proof of a single fixed royal ensemble.
 - **Cinematic support layer:** subtle low strings, soft sustained drone, and restrained low-frequency impact. These are modern scoring layers, not diegetic traditional instruments.
+- **Serunai:** not part of the core Riau palette in the cited provincial list. Keep it out of the default score; consider only in a separately researched and approved episode-specific cue.
 
 ### Musical rules
 - Compose an original short four-note identity motif for the episode. Recur it in altered orchestration across the 20 clips so the score is recognisably one work.
@@ -71,9 +72,10 @@ The package's `narration`, `narrationVoice`, `dialogue`, `voiceCharacterNames`, 
 The selected instrument palette is a creative score proposal informed by documented Riau/Malay instruments; it is not a claim that all listed instruments formed one historical ensemble at the same time or in the same locality. Confirm any specific performance practice with a local practitioner before describing it as historical fact.
 
 References consulted:
-- Kementerian Pendidikan dan Kebudayaan, *Nama Rumah Tradisional Provinsi di Indonesia* (Riau instrument listing includes gambus, bebano, gedombak, nafiri): https://static.buku.kemdikbud.go.id/content/media/pdf/PP_5_Keragaman_Budaya_Indonesia.pdf
-- Kementerian Pendidikan dan Kebudayaan repository, *Kesenian Tradisional Masyarakat Kepulauan Riau* (broader Malay regional context; instruments include rebab, serunai, gendang, rebana, gong): https://repositori.kemendikdasmen.go.id/27362/2/Kesenian%20Tradisional%20Masyarakat%20Kepulauan%20Riau.pdf
-- Kementerian Pariwisata / Cerita Ken, *Alat Musik Tradisional Khas Riau* (gambus, gedombak, gendang silat, kompang and other regional instruments): https://dev-eventdaerah.kemenpar.go.id/cerita-ken/cerita/alat-musik-tradisional-khas-riau
+- Kementerian Pendidikan dan Kebudayaan, *Nama Alat Musik Tradisional Provinsi di Indonesia*: the Riau row lists gambus, bebano, gedombak, and nafiri. https://static.buku.kemdikbud.go.id/content/media/pdf/PP_5_Keragaman_Budaya_Indonesia.pdf
+- Repositori Kemendikdasmen, *Sejarah Kabupaten Bengkalis dan Perkembangannya*: the discussion of Malay music in Bengkalis lists gendang, gong, rebab, gambus, bebano, nafiri, and other instruments; this supports their regional presence, not a single historical ensemble arrangement. https://repositori.kemendikdasmen.go.id/27462/1/SEJARAH%20KABUPATEN%20BENGKALIS%20DAN%20PERKEMBANGANNYA.pdf
+- Repositori Kemendikdasmen, *Kesenian Tradisional Masyarakat Kepulauan Riau*: consulted only for wider Malay regional context; Kepulauan Riau is a distinct province and must not be conflated with Riau. https://repositori.kemendikdasmen.go.id/27362/2/Kesenian%20Tradisional%20Masyarakat%20Kepulauan%20Riau.pdf
+- Kementerian Pariwisata / Cerita Ken, *Alat Musik Tradisional Khas Riau*: additional overview of gambus and other Riau instruments. https://dev-eventdaerah.kemenpar.go.id/cerita-ken/cerita/alat-musik-tradisional-khas-riau
 
 ## 9. Approval gate
 This document is **DRAFT — NOT YET PRODUCER-APPROVED**. The Episode 2 package may be used for script review and test preparation, but final audio recording and batch rendering remain on HOLD until Bang Lehan approves the dialogue, narration, and proposed musical identity.
