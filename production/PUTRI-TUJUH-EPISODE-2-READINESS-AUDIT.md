@@ -47,6 +47,22 @@ Audited file: `production/PUTRI-TUJUH-EPISODE-2-PACKAGE.json`
 - It does not include the complete Master Character Sheet Revisi 02 image/text contents.
 - Do not invent exact facial features, costume ornaments, princess-specific details, or accessories beyond what is explicitly approved.
 
+
+## 2A. Historical backup snapshot review (29 November 2026)
+
+A personal Library backup named `PUTRI_TUJUH_BACKUP_REPAIRED_2026-11-29.json` was inspected as a historical snapshot. It is not assumed to be the current live Android workspace.
+
+The snapshot reports:
+- 2 projects, 24 character records, 21 clips, 34 Reference Library assets.
+- 12 character assets, 11 marked **Disetujui sebagai acuan**, 22 assets marked **Menunggu verifikasi**, and 1 marked **Konsep**.
+- Its embedded backup audit warns that in-memory project/character/clip counts differ from persisted counts; it reports 33 image references in one count and 24 persisted image references.
+- The asset titled **Utusan Pangeran — acuan wajah dan busana marun** is marked approved in that snapshot. That image can serve as an identity/face anchor only if it is still the official face reference; it is not evidence of the approved green Episode 2 costume.
+- The snapshot does not contain a separately approved dark-green-and-gold Utusan costume asset by title/status. The Episode 2 green costume reference must therefore be located in the current workspace and explicitly checked/approved, or created/attached from the producer's approved reference. Do not relabel the maroon image as a green costume reference.
+- The tepak sirih reference and seven-combol layout reference are marked **Menunggu verifikasi** in that snapshot.
+- The Master Character Sheet — Revisi 02 (salinan kerja), Master Environment Bible V3.0, Episode 2 storyboard, and several palace/environment assets are also marked **Menunggu verifikasi** in that snapshot.
+
+**Interpretation:** this historical snapshot identifies a verification backlog, not proof that the same statuses remain in the current app. The live dashboard screenshot reports 22 reference images, which differs from the snapshot's 34 assets. Re-audit the current device library before changing any status or importing assets. Never overwrite the current local library with this historical backup.
+
 ## 3. Canon checks visible in the package
 
 - Pangeran Empang Kuala: maroon / burgundy with gold embroidery.
