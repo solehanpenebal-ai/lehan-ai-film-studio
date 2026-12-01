@@ -49,15 +49,17 @@
 
 The producer requested a wardrobe-only change on Master Character Sheet Revisi 02: Utusan Pangeran wears dark green with gold embroidery from Episode 2 onward; the Episode 1 maroon render remains archived and unchanged.
 
-A revised sheet image has been generated in the current conversation showing the Utusan in dark green and gold. It is a **candidate revision, not yet a verified master asset**. The image is a regenerated sheet, so the Utusan face must be compared directly with the original approved Utusan portrait before it can be marked approved. Do not assume exact facial identity merely because the character looks similar.
+The latest Library file `Lembar Karakter Utama Putri Tujuh(1).png` (uploaded 1 December 2026, 08:05 WIB) has now been inspected. It visibly shows Ratu and Pangeran in maroon/gold, Utusan in dark green/gold, Jin in green/gold, the seven princesses and the established voice mapping. This supersedes the older 29 November embedded sheet in which the Utusan is maroon and Pangeran panel is green/black-green.
+
+The composite Utusan panel appears broadly consistent with the previous Utusan face anchor on visual inspection, but a regenerated image cannot certify 100% identical facial identity. Keep the original approved face anchor as the identity authority; use the new composite panel only as the Episode 2 wardrobe reference. A separate Library image `Utusan Kesultanan Hijau Emas.png` was inspected but its face is not verified against the anchor; do not use it as a face reference or attach it to Google Flow without producer approval.
+
+The updated sheet is in ChatGPT Library, but it has **not** been confirmed imported into the app's local Reference Library. The prompt engine therefore correctly keeps a manual-import/attachment blocker.
 
 Required gate:
-1. Compare the Utusan face in the revised sheet against the original approved face anchor.
-2. If any facial identity difference is visible, do not use the revised panel as the face reference; preserve the original face anchor and make a wardrobe-only correction.
-3. Save the verified revised sheet and a separate face-locked green costume reference into the live Master Reference Library.
-4. Manually attach the face anchor and green costume reference to relevant Google Flow clips.
-
-The application still reports a blocker until the verified green costume reference is stored in the live project library. The newly generated sheet is not proof of live-library storage.
+1. Import `Lembar Karakter Utama Putri Tujuh(1).png` into the app's current Master Reference Library.
+2. Retain the original approved Utusan face anchor; use the new composite sheet's Utusan panel for wardrobe only.
+3. Do not use the separate `Utusan Kesultanan Hijau Emas.png` portrait as identity reference until producer confirms face match.
+4. Manually attach the relevant character and prop references to Google Flow.
 
 ## 5. Historical Reference Library snapshot (29 November 2026)
 
@@ -67,7 +69,7 @@ The inspected backup reports:
 - The backup audit reports 33 image references in memory but 24 persisted image references, and warns that counts differ.
 - The main PUTRI TUJUH project has 12 character records (11 visual characters plus narrator), 20 Episode 1 clip records, and an Episode 2 record with status `story_approved`; it does not contain the new Episode 2 production clips in that historical snapshot.
 - The historical backup reports the composite Master Character Sheet Revisi 02 as **Menunggu verifikasi** in the Reference Library. The image supplied in this conversation shows Pangeran Empang Kuala in maroon; the earlier audit's claim that the Pangeran panel was green was incorrect and is withdrawn. Verify the live Library status and use the approved maroon Pangeran portrait as the controlling face/costume reference.
-- Tepak sirih and seven-combol reference assets are marked **Menunggu verifikasi**. They must be checked against the locked prop rule before rendering.
+- Tepak sirih and seven-combol boards were visually inspected: the closed/opened vessel, exactly seven combol, one largest with pinang and gambir, and six smaller empty combol are clearly depicted. The historical workspace metadata still marks both assets **Menunggu verifikasi**; visual content passes, while producer approval, cultural authenticity review, and import into the current app library remain open.
 - Several palace, gate, balairung, and environment references are also marked **Menunggu verifikasi** or **Konsep**.
 
 This backup is a historical snapshot, not proof of current live Android state. Do not overwrite the current local library with it. Re-audit the live Reference Library after the user imports the package.
@@ -96,8 +98,8 @@ These changes are on the PR branch only. They are not yet merged into the main b
 | Music direction | DRAFT READY | Master Audio Bible and 20 cue texts exist; no approved master score yet |
 | Ambience / SFX / Foley / mix | STRUCTURE PASS | 20/20 populated; Flow handles scene sound, CapCut handles Charon narration/master BGM/final mix; cue-to-shot review still required |
 | Ratu / Pangeran face references | PARTIAL | Historical backup marks their individual references approved; verify in live library |
-| Utusan green costume reference | HOLD | Green outfit candidate generated; face identity comparison and live-library upload remain required |
-| Tepak sirih / seven-combol prop | BLOCKED | Relevant backup assets remain pending verification |
+| Utusan green costume reference | HOLD / LIBRARY FOUND | Latest composite Master Character Sheet is in ChatGPT Library; preserve original face anchor, import into app, and attach manually. Separate solo portrait is not approved as face reference |
+| Tepak sirih / seven-combol prop | VISUAL CHECK PASS / IMPORT HOLD | Both reference boards visually show the correct vessel, seven combol, one filled with pinang/gambir and six empty; producer approval and app-library import remain |
 | Palace / gate / balairung references | PARTIAL | Historical assets pending verification |
 | Google Flow handoff | MANUAL | App does not upload reference images automatically; prompts now include dialogue/scene sound and render method. Twelve clips use Ingredient to Video and eight use Frame-to-Frame with a named source frame. |
 | Android runtime / import | NOT VERIFIED | Must test on Oppo Reno 14 5G after importing |
