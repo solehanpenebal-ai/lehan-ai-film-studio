@@ -40,7 +40,7 @@ A lower-level prompt must never silently override a higher-level source. When so
 - This is the intended character costume continuity for Episode 2 and all subsequent episodes. It does not change the character's face, body, hair, identity, or Rasalgethi voice mapping. Episode 1's already-rendered maroon appearance is preserved as an archive, not used as a template for future production.
 - Episode 1 is already produced/published and is not to be edited or re-rendered. Its existing visual assets remain untouched, even where earlier production inconsistency is visible.
 - For Episode 2 and all later production prompts, apply the approved textual green-and-gold Utusan costume decision, never the Pangeran's maroon image. The historical backup contains only the maroon Utusan face/costume card; a separate green Episode 2 costume image has not yet been verified or approved. Create it as a wardrobe-only edit from the approved face anchor, preserve identity, and do not batch-render Utusan scenes until the image is approved and manually attached. Do not regenerate Episode 1.
-- The Master Character Sheet Revisi 02 remains unchanged. This costume continuity is a production-level instruction/addendum, not a revision of the sheet.
+- Master Character Sheet Revisi 02 is updated for the Utusan's Episode 2 onward costume: dark green with gold embroidery. This wardrobe update must not alter the approved face, apparent age, hair, facial hair, body proportions, or Rasalgethi voice mapping.
 
 ### Ratu Cik Sima
 - Retain the approved face, black sanggul, crown, royal maroon-and-gold costume, and accessories from Master Character Sheet Revisi 02.
