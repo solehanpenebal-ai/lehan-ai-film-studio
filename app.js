@@ -761,6 +761,15 @@ $('#importEpisodePackageFile').onchange=async e=>{
   const existingClips=(target.clips||[]).filter(c=>Number(c.episodeNumber||1)===Number(ep.number));
   if(existingClips.length)throw new Error('Episode '+ep.number+' sudah memiliki '+existingClips.length+' klip. Impor dibatalkan agar tidak menggandakan atau menimpa storyboard.');
   const characterByName=new Map((target.characters||[]).map(c=>[String(c.name||'').trim().toLocaleLowerCase('id'),c.id]));
+  const characterRecordByName=new Map((target.characters||[]).map(c=>[String(c.name||'').trim().toLocaleLowerCase('id'),c]));
+  const expectedVoiceBySpeaker={'ratu cik sima':'Gacrux','pangeran empang kuala':'Alnilam','utusan pangeran':'Rasalgethi'};
+  const voiceMismatches=[];
+  sorted.forEach((clip,index)=>(clip.voiceCharacterNames||[]).forEach(name=>{
+   const key=String(name||'').trim().toLocaleLowerCase('id'),record=characterRecordByName.get(key),expected=expectedVoiceBySpeaker[key];
+   if(!record) return;
+   if(!expected||String(record.voice||'').trim().toLocaleLowerCase('id')!==expected.toLocaleLowerCase('id'))voiceMismatches.push('Klip '+String(index+1).padStart(2,'0')+': '+name+' harus memakai '+(expected||'voice preset resmi')+', data karakter saat ini '+(record.voice||'belum diatur'));
+  }));
+  if(voiceMismatches.length)throw new Error('Voice mapping Master Character belum sesuai; impor dibatalkan. '+voiceMismatches.join('; ')+'. Perbaiki Master Character dahulu, jangan mengganti preset suara paket.');
   const missingNames=new Set();
   const imported=sorted.map(c=>{
    const mapNames=(names,label)=>{
