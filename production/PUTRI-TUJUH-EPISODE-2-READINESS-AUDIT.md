@@ -107,15 +107,13 @@ The repository episode package's `synopsis` and `masterStoryline` currently summ
 
 ## 4. Prompt-engine consistency issue
 
-The current `app.js` prompt engine contains two instructions that need a later code-level reconciliation:
-1. Episode 2 audio workflow is explicitly enabled only for episode number 2.
-2. Other episodes are described as silent visual-only footage.
+The current app retains a separate audio-workflow decision: Episode 2 uses Google Flow scene audio with narrator Charon excluded, while Episode 1 and other episodes use silent visual renders with audio prepared separately. This audit does not automatically extend the Episode 2 audio workflow to Episode 3; that production choice must be explicitly established for each later episode.
 
-This is an existing product workflow distinction. Do not silently assume the Episode 2 audio workflow will apply to Episode 3. The producer must decide the workflow for each later episode before its prompts are generated.
+A code update has now been prepared on the PR branch to:
+1. Apply the approved dark-green/gold Utusan costume text lock across all episode prompt generation, while explicitly preserving already-rendered Episode 1 assets and leaving Master Character Sheet Revisi 02 unchanged.
+2. Remove unapproved motif/tempo/tonal-center/instrument assumptions from the Episode 2 prompt fallback. The fallback now requires an approved music brief and recommends one continuous CapCut master track for exact cross-render continuity.
 
-The current prompt builder also contains a fallback that references motif, tempo, tonal center, and instrumentation before the Episode 2 music brief is approved. Correct this fallback before treating generated prompts as final.
-
-The Utusan costume logic in the current code is an Episode 2-specific override. The approved production continuity decision now states that dark green with gold embroidery is the intended Utusan costume continuity for Episode 2 and future episodes. A future code update must reconcile the character costume resolver and startup repair rules with this decision without rewriting Episode 1 assets or Master Character Sheet Revisi 02. Do not run an unreviewed migration against the user's local workspace.
+This change affects newly generated prompts only. It does not migrate or overwrite the user's local browser workspace, existing storyboard records, rendered clips, or Reference Library images. The green costume image reference remains a manual Google Flow attachment requirement.
 
 ## 5. Readiness status
 
