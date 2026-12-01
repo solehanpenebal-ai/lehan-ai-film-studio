@@ -73,7 +73,7 @@ The approved production workflow, character voice mapping, dialogue language, so
 - Structure: 20 clips, numbered 01–20, each 10 seconds; total 200 seconds (3 minutes 20 seconds).
 - Character dialogue for Episode 2 onward: Bahasa Melayu Pesisir, only when an exact approved line is present in the clip's dialogue field.
 - Do not invent dialogue, vocalizations, laughter, off-screen speakers, or lip-sync.
-- Google Flow scene audio for Episode 2 onward may include approved character dialogue, BGM, ambience, action SFX, Foley, sound design, mixing, and transitions.
+- Google Flow renders visual-only silent footage for Episode 2 onward. All character dialogue, Charon narration, BGM, ambience, SFX, Foley, sound design, mixing, and audio transitions are produced separately in CapCut using the episode audio cue sheet.
 - Charon narration is excluded from Google Flow and added separately in CapCut for Episode 2 onward.
 - Keep one approved musical identity across clips 01–20. Until the producer approves a musical brief, do not invent or claim a named theme, motif, tempo, tonal center, instrumentation, or arrangement.
 - Separate 10-second renders cannot guarantee waveform-identical music continuity. For exact musical continuity, use one approved continuous master music track in CapCut and duck it under dialogue as needed.
@@ -106,7 +106,7 @@ Every final clip prompt must contain:
 3. Character face/identity lock and correct costume lock.
 4. Camera composition, camera movement, visible action, lighting, and end-frame/transition.
 5. Manual image-reference handoff list: official face image first; separate costume image only where required.
-6. Exact approved dialogue and speaker/voice mapping, or an explicit no-dialogue instruction.
+6. Do not place dialogue text, voice presets, music, ambience, SFX, or Foley instructions inside the Google Flow visual prompt. Keep exact dialogue, speaker/voice mapping, music, ambience, SFX, Foley, and mix in the separate CapCut audio cue sheet.
 7. Approved BGM continuity instruction.
 8. Scene ambience, action SFX, Foley, sound design, mixing, and transition.
 9. Narrator exclusion.
@@ -143,7 +143,7 @@ A clip is **READY TO RENDER** only when all applicable checks pass:
 - Dialogue is approved and in Bahasa Melayu Pesisir, or explicitly absent.
 - Voice mapping matches the approved character.
 - Audio cues do not invent unsupported sounds or musical details.
-- Narrator Charon is excluded from Google Flow.
+- All audio is excluded from Google Flow. Charon narration and all character dialogue are recorded separately and added in CapCut.
 - Correct images are manually attached in Google Flow.
 - Prompt has been checked for contradictions and unsupported additions.
 
