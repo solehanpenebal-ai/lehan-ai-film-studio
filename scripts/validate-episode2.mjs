@@ -119,3 +119,7 @@ assert.doesNotMatch(pkg.clips[17].shot, /Ratu tetap terbaca/i, 'Clip 18 must not
 
 console.log('Episode 2 package validation PASSED');
 console.log(JSON.stringify({ clips: pkg.clips.length, seconds: totalSeconds, dialogueCount, methods }, null, 2));
+
+assert.ok(appSource.includes('AMBIGU — lebih dari satu gambar cocok'), 'Reference guide must not auto-select ambiguous scene assets');
+assert.ok(appSource.includes('TIDAK ADA Kecocokan yang cukup spesifik') || appSource.includes('TIDAK ADA KECocokan yang cukup spesifik'), 'Reference guide must hold when no sufficiently specific asset match exists');
+assert.ok(appSource.includes('approvedMatches.length===1'), 'Reference guide must require a unique approved character image');
