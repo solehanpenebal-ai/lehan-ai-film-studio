@@ -81,6 +81,7 @@ async function getClipReferenceAssets(projectId,episodeNumber,clipNumber,charact
  const ep=String(episodeNumber||'all'),clip=String(clipNumber||'').padStart(2,'0');
  const items=await all(projectId);
  const matches=items.filter(x=>{
+  if(x.status==='Arsip')return false;
   const itemEpisode=String(x.episode||'all');
   if(itemEpisode!=='all'&&itemEpisode!==ep)return false;
   const tagged=String(x.clips||'').trim();
