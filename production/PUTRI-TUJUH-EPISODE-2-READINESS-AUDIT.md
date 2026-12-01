@@ -115,7 +115,11 @@ These changes are on the PR branch only. They are not yet merged into the main b
 - Narration length is 10–15 words in all 20 clips, within the proposed 10–16-word pacing target.
 - The revised Master Character Sheet image candidate has been generated with the Utusan in dark green/gold. It is not yet an approved identity reference: compare the face with the original Utusan anchor before using it, and do not treat image generation as proof of exact facial preservation.
 
-## 9. Release gates
+## 9. Latest import-safety validation
+
+- The Episode Package import preflight now rejects incomplete clip prompts/audio fields, non-Charon narration mapping, unknown render methods, Frame-to-Frame clips without a source frame, dialogue without exactly one assigned visible speaker, and voice mappings on silent clips. The current Episode 2 JSON passes these source-level checks (20/20 clips).
+
+## 10. Release gates
 
 Do not mark Episode 2 as ready for batch rendering until:
 1. The Utusan green costume candidate is compared against the original face anchor, approved, and saved in the live Reference Library.
