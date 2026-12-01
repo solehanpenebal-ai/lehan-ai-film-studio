@@ -36,10 +36,10 @@ A lower-level prompt must never silently override a higher-level source. When so
 - Do not substitute Utusan Pangeran's costume or reference image for the Pangeran.
 
 ### Utusan Pangeran (voice mapping: Rasalgethi)
-- Approved production continuity decision: dark green royal attire with gold embroidery.
-- This is the intended character costume continuity for Episode 2 and future episodes; it does not change the character's face, body, hair, identity, or Rasalgethi voice mapping.
+- Approved production continuity decision: dark green royal attire with gold embroidery for the Utusan in every episode.
+- This is the intended character costume continuity across the entire film, including the established canon for Episode 1 and all future episodes. It does not change the character's face, body, hair, identity, or Rasalgethi voice mapping.
 - Episode 1 is already produced/published and is not to be edited or re-rendered. Its existing visual assets remain untouched, even where earlier production inconsistency is visible.
-- For Episode 2 and future production, use the green-and-gold Utusan reference, never the Pangeran's maroon image.
+- For any new prompt or future production work, use the green-and-gold Utusan costume reference, never the Pangeran's maroon image.
 - The Master Character Sheet Revisi 02 remains unchanged. This costume continuity is a production-level instruction/addendum, not a revision of the sheet.
 
 ### Ratu Cik Sima
