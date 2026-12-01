@@ -485,7 +485,7 @@ function cleanSceneTextForPrompt(value){
 }
 function buildPrompt(c,p){
  const episodeNumber=Number(c.episodeNumber)||1;
- const episodeTwoAudio=episodeNumber===2&&/putri tujuh/i.test(p.name||'');
+ const episodeTwoPlusAudio=episodeNumber>=2&&/putri tujuh/i.test(p.name||'');
  const b=normalizeBible(p),chars=p.characters||[];
  const selected=(c.characterIds||[]).map(id=>chars.find(x=>x.id===id)).filter(Boolean);
  const visualChars=selected.filter(x=>!isNarrator(x));
@@ -515,13 +515,13 @@ function buildPrompt(c,p){
  'PROMPT ENGINE 2.4 — GOOGLE FLOW VISUAL + SCENE AUDIO BRIEF',
  'PROJECT: '+p.name,
  'WORKSPACE: '+(p.workspaceType==='lpp'?'LPP STUDIO — obey this project’s approved LPP Master Bible and character canon only.':'CREATOR STUDIO — obey only this project’s own approved creative bible; do not import LPP story, characters, dialect, or visual canon.'),
- episodeTwoAudio
- ? 'WORKFLOW LOCK — EPISODE 2 ONLY: Google Flow generates scene visuals with only the exact assigned character dialogue, scene ambience, action SFX and Foley. DO NOT generate BGM or narrator Charon narration in Google Flow. Add one continuous master BGM and Charon narration separately in CapCut. Never generate narrator voice-over or narrator lip-sync.'
- : 'WORKFLOW LOCK — EPISODE 1 / OTHER EPISODES: render visual-only silent footage. Do not generate speech, dialogue, narration, voice-over, music, ambience, SFX, Foley or any audio. Do not animate lip-sync for spoken content. Keep all audio in the separately approved workflow.',
+ episodeTwoPlusAudio
+ ? 'WORKFLOW LOCK — EPISODE 2 ONWARD: Google Flow generates scene visuals with only the exact assigned character dialogue, scene ambience, action SFX and Foley. DO NOT generate BGM or narrator Charon narration in Google Flow. Add one continuous master BGM and Charon narration separately in CapCut. Never generate narrator voice-over or narrator lip-sync.'
+ : 'WORKFLOW LOCK — EPISODE 1 ONLY: render visual-only silent footage. Do not generate speech, dialogue, narration, voice-over, music, ambience, SFX, Foley or any audio. Do not animate lip-sync for spoken content. Keep all audio in the separately approved workflow.',
  '', 'A. APPROVED PROJECT CANON',
  'Setting: '+(b.setting||'Not specified.'),
  'Visual style / format: '+(b.visualStyle||'Not specified.'),
- 'Language and dialogue canon: '+(episodeTwoAudio ? 'EPISODE 2 OVERRIDE: assigned character dialogue, when explicitly supplied in this clip, must use Bahasa Melayu Pesisir and the official Master Character Sheet Revisi 02 voice mapping. Narrator Charon is excluded from Google Flow and added separately in CapCut. This Episode 2 rule overrides any legacy silent-visual wording in the default Master Bible; it does not change Episode 1.' : 'For this episode, use the approved episode-specific workflow. Do not infer or import Episode 2 dialogue/audio rules.'),
+ 'Language and dialogue canon: '+(episodeTwoPlusAudio ? 'EPISODE 2 OVERRIDE: assigned character dialogue, when explicitly supplied in this clip, must use Bahasa Melayu Pesisir and the official Master Character Sheet Revisi 02 voice mapping. Narrator Charon is excluded from Google Flow and added separately in CapCut. This Episode 2 rule overrides any legacy silent-visual wording in the default Master Bible; it does not change Episode 1.' : 'For this episode, use the approved episode-specific workflow. Do not infer or import Episode 2 dialogue/audio rules.'),
  'Global continuity rules: '+(b.continuity||'Not specified.'),
  '', 'B. SCENE IDENTIFICATION',
  'Episode '+(c.episodeNumber||1)+': '+(c.episodeTitle||'Episode '+(c.episodeNumber||1)),
@@ -538,8 +538,8 @@ function buildPrompt(c,p){
  '', 'E. ON-SCREEN CHARACTER LOCK',characterSection,
  '', 'F. REFERENCE IMAGE HANDOFF — MANUAL',referenceHandoff,
  'This workspace does not transmit images to Google Flow. Attach the approved reference files yourself before rendering. Never claim a reference is attached when it is not.',
- '', ...(episodeTwoAudio ? [
- 'G. GOOGLE FLOW SCENE AUDIO — EPISODE 2 ONLY; NARRATOR EXCLUDED',
+ '', ...(episodeTwoPlusAudio ? [
+ 'G. GOOGLE FLOW SCENE AUDIO — EPISODE 2 ONWARD; NARRATOR EXCLUDED',
  'CHARACTER DIALOGUE: '+((c.dialogue||'').trim()||'No dialogue is assigned to this clip. Do not invent speech, vocalizations, laughter, or extra speakers.')+' Use only selected on-screen speaking characters and official voice mapping. Dialogue language: Bahasa Melayu Pesisir. Preserve exact wording; do not paraphrase. Natural mouth movement/lip-sync only for assigned speaking characters.',
  'CHARACTER VOICE MAPPING: '+(visualChars.map(x=>x.name+' — voice preset '+(x.voice||'not specified')).join('; ')||'No speaking character assigned; do not invent voices.'),
  'BACKGROUND MUSIC / BGM: DO NOT GENERATE IN GOOGLE FLOW. The clip-level BGM field is a draft CapCut cue only and requires producer approval: '+((c.bgm||c.music||'').trim()||'No approved cue yet; do not invent musical details.'),
@@ -550,7 +550,7 @@ function buildPrompt(c,p){
  'AUDIO TRANSITION: Preserve only the natural ambience, SFX and Foley decay at the clip boundary. Do not generate BGM. The continuous music bridge is handled by the single master track in CapCut.',
  'NARRATOR EXCLUSION: Do NOT generate, speak, subtitle, visualize, or lip-sync narrator Charon. Narration is authored in the separate Narration column and added later in Narrator Studio/CapCut.'
  ] : [
- 'G. SILENT VISUAL RENDER LOCK — EPISODE 1 / OTHER EPISODES',
+ 'G. SILENT VISUAL RENDER LOCK — EPISODE 1 ONLY',
  'Render a completely silent visual clip. No spoken words, character dialogue, narration, voice-over, singing, humming, music, ambience, SFX, Foley, or generated audio of any kind. Do not animate mouth movement or lip-sync. All audio belongs to the separately approved audio workflow.'
  ]),
  '', 'H. NON-NEGOTIABLE VISUAL CONTINUITY / NEGATIVE CONSTRAINTS',
@@ -587,7 +587,7 @@ function deriveSceneAudio(c){
 function buildAudioPrompt(c,p){
  const chars=p.characters||[],b=normalizeBible(p);
  const episodeNumber=Number(c.episodeNumber)||1;
- const episodeTwoAudio=episodeNumber===2&&/putri tujuh/i.test(p.name||'');
+ const episodeTwoPlusAudio=episodeNumber>=2&&/putri tujuh/i.test(p.name||'');
  const selectedVoice=(c.voiceCharacterIds||[]).map(id=>chars.find(x=>x.id===id)).filter(Boolean);
  const selectedVisual=(c.characterIds||[]).map(id=>chars.find(x=>x.id===id)).filter(Boolean);
  const voiceChars=[...new Map([...selectedVoice,...selectedVisual].filter(x=>!isNarrator(x)).map(x=>[x.id,x])).values()];
@@ -597,19 +597,19 @@ function buildAudioPrompt(c,p){
  const ambience=(c.ambience||'').trim()||inferred.ambience;
  const sfx=(c.sfxCues||c.sfx||'').trim()||inferred.sfx;
  const isLpp=p.workspaceType==='lpp'||/putri tujuh/i.test(p.name||'');
- const music=(c.bgm||c.music||'').trim()||(episodeTwoAudio?'Belum ada cue BGM yang disetujui produser. Jangan menciptakan motif, tempo, pusat tonal, instrumen, atau aransemen. Tunggu persetujuan Master Audio Bible sebelum membuat satu trek master berkesinambungan di CapCut.':isLpp?'Ikuti musik dan audio CapCut yang telah disetujui untuk episode ini. Jangan mengimpor tema kontinuitas khusus Episode 2 ke Episode 1.':'Gunakan tema musik proyek ini hanya jika sudah disetujui dalam Master Bible; jika belum, jangan menciptakan identitas musik permanen tanpa persetujuan.');
+ const music=(c.bgm||c.music||'').trim()||(episodeTwoPlusAudio?'Belum ada cue BGM yang disetujui produser. Jangan menciptakan motif, tempo, pusat tonal, instrumen, atau aransemen. Tunggu persetujuan Master Audio Bible sebelum membuat satu trek master berkesinambungan di CapCut.':isLpp?'Ikuti musik dan audio CapCut yang telah disetujui untuk episode ini. Jangan mengimpor tema kontinuitas khusus Episode 2 ke Episode 1.':'Gunakan tema musik proyek ini hanya jika sudah disetujui dalam Master Bible; jika belum, jangan menciptakan identitas musik permanen tanpa persetujuan.');
  const foley=(c.foley||'').trim()||inferred.foley;
  const mix=(c.mix||'').trim()||'Jaga dialog tetap jelas; ambience berada di belakang aksi; sinkronkan SFX dengan gambar; pertahankan perspektif jarak, dinamika, dan headroom.';
  const transition=(c.transition||'').trim()||'Akhiri secara alami. Gunakan audio bridge ke klip berikutnya hanya jika kesinambungan membutuhkannya.';
- const workflow=episodeTwoAudio
+ const workflow=episodeTwoPlusAudio
   ? 'EPISODE 2 WORKFLOW: Google Flow renders scene visuals with exact assigned character dialogue, scene ambience, SFX and Foley. One continuous master BGM and narrator Charon narration are added separately in CapCut.'
-  : 'EPISODE 1 / OTHER EPISODES WORKFLOW: Google Flow renders silent visual-only footage. Prepare dialogue, narration, BGM, ambience, SFX and Foley separately in CapCut according to that episode’s approved production rules.';
- const musicContinuity=episodeTwoAudio
-  ? 'Use one continuous Episode 2 main musical identity across clips 01–20, as required by the production brief. The final theme title, motif, tempo, tonal center and instrumentation must follow the approved music direction when established; do not invent or claim an unapproved named theme. Separate renders cannot guarantee waveform-identical continuity; use one continuous master track in CapCut when exact continuity is required.'
+  : 'EPISODE 1 WORKFLOW: Google Flow renders silent visual-only footage. Prepare dialogue, narration, BGM, ambience, SFX and Foley separately in CapCut according to that episode’s approved production rules.';
+ const musicContinuity=episodeTwoPlusAudio
+  ? 'Use the approved PUTRI TUJUH master musical identity established in Episode 2 as the default for Episode 2 onward, unless a producer-approved episode addendum changes it. Keep one continuous master BGM track per episode in CapCut; never generate independent per-clip BGM in Google Flow. Do not invent or claim unapproved motif, tempo, tonal center, instrumentation, or a named theme. Separate renders cannot guarantee waveform-identical continuity; use one continuous master track in CapCut.'
   : isLpp
    ? 'Follow only the approved music and audio continuity for this episode. Do not apply Episode 2 music identity or its Google Flow audio workflow to Episode 1.'
    : 'Follow this project’s approved music identity, if defined. Do not import another project’s music identity.';
- const postProduction=episodeTwoAudio
+ const postProduction=episodeTwoPlusAudio
   ? 'Import the Google Flow clip with its assigned dialogue, ambience, SFX and Foley. Add the single continuous master BGM and the separately generated Charon narration in CapCut; synchronize and mix without masking dialogue. If Flow audio needs correction, repair only that cue in CapCut.'
   : 'Import the silent Google Flow visual clip. Add this episode’s approved character dialogue, narration, BGM, ambience, SFX and Foley in CapCut. Keep Charon narration on its separate track and do not use Episode 2 scene-audio assumptions.';
  return [
