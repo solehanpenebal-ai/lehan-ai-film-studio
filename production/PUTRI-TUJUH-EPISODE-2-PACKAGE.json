@@ -148,7 +148,7 @@
       "voiceCharacterNames": [],
       "narrationVoice": "Charon",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
-      "renderMethod": "Frame to Video",
+      "renderMethod": "Frame-to-Frame",
       "frameReference": "KLIP 04 — frame akhir keberangkatan Utusan"
     },
     {
@@ -200,7 +200,7 @@
       "voiceCharacterNames": [],
       "narrationVoice": "Charon",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
-      "renderMethod": "Frame to Video",
+      "renderMethod": "Frame-to-Frame",
       "frameReference": "KLIP 06 — frame akhir establishing Istana Seri Bunga Tanjung"
     },
     {
@@ -260,7 +260,7 @@
       ],
       "narrationVoice": "Charon",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
-      "renderMethod": "Frame to Video",
+      "renderMethod": "Frame-to-Frame",
       "frameReference": "KLIP 08 — frame akhir Utusan menghadap Ratu"
     },
     {
@@ -269,7 +269,7 @@
       "title": "PENYAMPAIAN PINANGAN",
       "visual": "Utusan menyampaikan maksud pinangan Pangeran Empang Kuala kepada Ratu Cik Sima. Kedua karakter mempertahankan busana resmi Episode 2: Ratu marun-emas, Utusan hijau tua-emas. Tepak sirih kebesaran dibawa sebagai tanda kehormatan dan diletakkan dalam komposisi yang terlihat.",
       "shot": "Medium two-shot formal dengan wajah Utusan terbaca saat menyampaikan dialog; sisipkan insert tepak sirih tanpa menghilangkan hubungan visual kedua tokoh.",
-      "motion": "Utusan menyampaikan maksud pinangan dengan gestur sopan. Tampilkan wajah Utusan dengan jelas saat ia berbicara agar dialog Rasalgethi dan gerak bibirnya selaras; Ratu mendengarkan tanpa dialog tambahan.",
+      "motion": "Utusan menyampaikan maksud pinangan dengan gestur sopan; tampilkan wajahnya jelas selama dialog Rasalgethi yang sudah ditetapkan, tanpa menambah kata.",
       "lighting": "Pencahayaan interior konsisten, fokus lembut pada wajah dan tepak sirih.",
       "dialogue": "Utusan Pangeran (Rasalgethi): “Patik menyampaikan pinangan Tuanku Pangeran untuk Mayang Sari, putri bungsu Tuanku.”",
       "sfx": "Foley penempatan tepak dan gerak kain.",
@@ -290,7 +290,7 @@
       ],
       "narrationVoice": "Charon",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
-      "renderMethod": "Frame to Video",
+      "renderMethod": "Frame-to-Frame",
       "frameReference": "KLIP 09 — frame akhir sambutan di balairung"
     },
     {
@@ -318,7 +318,7 @@
       "voiceCharacterNames": [],
       "narrationVoice": "Charon",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
-      "renderMethod": "Frame to Video",
+      "renderMethod": "Frame-to-Frame",
       "frameReference": "KLIP 10 — frame akhir penyampaian pinangan"
     },
     {
@@ -346,7 +346,7 @@
       "voiceCharacterNames": [],
       "narrationVoice": "Charon",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
-      "renderMethod": "Frame to Video",
+      "renderMethod": "Frame-to-Frame",
       "frameReference": "KLIP 11 — frame akhir penyerahan tepak"
     },
     {
@@ -371,7 +371,7 @@
       "voiceCharacterNames": [],
       "narrationVoice": "Charon",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
-      "renderMethod": "Frame to Video",
+      "renderMethod": "Frame-to-Frame",
       "frameReference": "KLIP 12 — frame akhir susunan tepat tujuh combol"
     },
     {
@@ -396,8 +396,8 @@
       "voiceCharacterNames": [],
       "narrationVoice": "Charon",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
-      "renderMethod": "Frame to Video",
-      "frameReference": "KLIP 13 — frame akhir combol terbesar berisi pinang dan gambir"
+      "renderMethod": "Ingredient to Video",
+      "frameReference": ""
     },
     {
       "number": 15,
@@ -453,7 +453,7 @@
       "voiceCharacterNames": [],
       "narrationVoice": "Charon",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
-      "renderMethod": "Frame to Video",
+      "renderMethod": "Frame-to-Frame",
       "frameReference": "KLIP 15 — frame akhir penjelasan adat"
     },
     {
@@ -570,7 +570,7 @@
       ],
       "narrationVoice": "Charon",
       "narrationLanguage": "Bahasa Indonesia baku dengan nuansa Melayu Riau yang halus",
-      "renderMethod": "Frame to Video",
+      "renderMethod": "Frame-to-Frame",
       "frameReference": "KLIP 19 — frame akhir laporan Utusan kepada Pangeran"
     }
   ],
@@ -596,6 +596,7 @@
     "Voice mapping tiap klip tetap berbasis nama karakter; aplikasi akan mengubah nama menjadi characterIds dan voiceCharacterIds saat impor.",
     "Status episode: STORY_APPROVED berdasarkan Master Storyline pada backup workspace 29 November 2026. Status produksi keseluruhan tetap DEVELOPMENT-DRAFT sampai draf dialog/narasi/musik disetujui dan referensi visual diverifikasi.",
     "WORKFLOW AUDIO FINAL: Google Flow visual-only silent; seluruh dialog karakter, narasi Charon, BGM, ambience, SFX, Foley, dan mixing final dikerjakan terpisah di CapCut. Kolom audio pada paket adalah cue sheet pascaproduksi, bukan instruksi agar Flow menghasilkan suara.",
-    "Koreksi workflow audio: Google Flow menghasilkan dialog karakter yang ditetapkan, ambience, SFX, dan Foley untuk klip; tidak menghasilkan narasi Charon atau BGM terpisah per klip. Master BGM berkesinambungan dan narasi Charon ditambahkan di CapCut."
+    "Koreksi workflow audio: Google Flow menghasilkan dialog karakter yang ditetapkan, ambience, SFX, dan Foley untuk klip; tidak menghasilkan narasi Charon atau BGM terpisah per klip. Master BGM berkesinambungan dan narasi Charon ditambahkan di CapCut.",
+    "Setiap klip kini memiliki renderMethod eksplisit: Ingredient to Video untuk pengenalan lokasi/adegan baru dan Frame-to-Frame hanya untuk kesinambungan adegan yang sama. Lampirkan frame akhir klip sumber yang disebutkan; jangan gunakan frame sebelumnya bila lokasi atau komposisi tidak berkesinambungan."
   ]
 }
