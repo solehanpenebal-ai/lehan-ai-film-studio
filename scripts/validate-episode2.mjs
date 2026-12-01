@@ -7,6 +7,9 @@ const appSource = fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8')
 assert.match(appSource, /expectedVoiceBySpeaker=\{[^}]*'ratu cik sima':'Gacrux'[^}]*'pangeran empang kuala':'Alnilam'[^}]*'utusan pangeran':'Rasalgethi'/, 'Importer must enforce the approved Master Voice presets');
 assert.match(appSource, /voiceMismatches\.length\)throw new Error/, 'Importer must block a Master Voice mismatch');
 assert.doesNotMatch(appSource, /visual senyap tanpa narasi, dialog, musik, ambience, SFX, Foley/i, 'Obsolete all-silent audio rule must not return');
+assert.match(appSource, /Google Flow generates scene visuals with only the exact assigned character dialogue, scene ambience, action SFX and Foley\\. DO NOT generate BGM or narrator Charon narration in Google Flow/i, 'Episode 2 Flow audio must exclude BGM and Charon narration');
+assert.match(appSource, /One continuous master BGM and narrator Charon narration are added separately in CapCut/i, 'Episode 2 BGM and Charon narration must be CapCut-only');
+
 assert.equal(pkg.type, 'lehan-ai-film-studio-episode-package');
 assert.equal(pkg.schemaVersion, 1);
 assert.equal(Number(pkg.episode?.number), 2);
