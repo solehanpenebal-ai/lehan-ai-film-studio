@@ -100,7 +100,8 @@ assert.equal(pkg.clips.reduce((sum, clip) => sum + clip.referenceRequirements.le
 
 const visual = pkg.clips.map(c => c.visual).join('\n');
 assert.match(pkg.clips[0].visual, /TERTUTUP/i, 'Clip 01 must show the closed tepak as the entrusted prop');
-assert.match(pkg.clips[9].visual, /tetap tertutup/i, 'Clip 10 must keep tepak closed');\nassert.match(pkg.clips[10].visual, /tepak tetap tertutup/i, 'Clip 11 must keep tepak closed');
+assert.match(pkg.clips[9].visual, /tetap tertutup/i, 'Clip 10 must keep tepak closed');
+assert.match(pkg.clips[10].visual, /tepak tetap tertutup/i, 'Clip 11 must keep tepak closed');
 assert.match(pkg.clips[11].visual, /tepat tujuh combol/i, 'Clip 12 must reveal exactly seven combol');
 assert.match(pkg.clips[11].visual, /pinang dan gambir/i, 'Largest combol must contain pinang and gambir');
 assert.match(pkg.clips[11].visual, /enam combol kecil kosong/i, 'Six smaller combol must remain empty');
