@@ -52,7 +52,7 @@ A lower-level prompt must never silently override a higher-level source. When so
 - Do not infer individual costume colors or facial details from a generic group description.
 
 ### Voice identity
-- Narrator: Charon. Narration is separate and added in CapCut; never send separate narration (voice to be selected) or narrator lip-sync to Google Flow.
+- Narrator voice: **not yet selected**. Narration is separate and added in CapCut; never send narration or narrator lip-sync to Google Flow.
 - Ratu Cik Sima: Gacrux.
 - Pangeran Empang Kuala: Alnilam.
 - Utusan Pangeran: Rasalgethi.
@@ -190,3 +190,7 @@ These items must be checked against the original source documents/images and pro
 
 ## Producer update — 1 December 2026
 Narration remains separate from Google Flow and is recorded/added in CapCut. The narrator voice is **not selected or locked at this stage**; choose from available voices when the separate narration recording is produced. This current producer instruction supersedes any earlier Charon-only narration label. Character dialogue voice mapping remains unchanged: Ratu Cik Sima — Gacrux; Pangeran Empang Kuala — Alnilam; Utusan Pangeran — Rasalgethi.
+
+
+## Producer update — 1 December 2026
+Narrator voice is not selected or locked. The producer chooses from available voices during separate narration recording. This instruction supersedes earlier Charon-only narrator labels. Character dialogue mappings remain unchanged.
