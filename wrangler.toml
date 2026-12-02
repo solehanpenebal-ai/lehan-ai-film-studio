@@ -4,8 +4,7 @@ compatibility_date = "2026-11-15"
 workers_dev = true
 
 [vars]
-ACCESS_TEAM_DOMAIN = "REPLACE_WITH_YOUR_TEAM.cloudflareaccess.com"
-ACCESS_AUD = "REPLACE_WITH_ACCESS_APPLICATION_AUD_TAG"
+FIREBASE_PROJECT_ID = "REPLACE_WITH_FIREBASE_PROJECT_ID"
 
 [assets]
 directory = "./dist"
