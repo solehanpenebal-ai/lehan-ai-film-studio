@@ -11,8 +11,7 @@ interface D1Database {
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
   DB: D1Database;
-  ACCESS_TEAM_DOMAIN: string;
-  ACCESS_AUD: string;
+  FIREBASE_PROJECT_ID: string;
 }
 
 type WorkspacePayload = {
@@ -30,15 +29,17 @@ let jwks: ReturnType<typeof createRemoteJWKSet> | undefined;
 let jwksIssuer = "";
 
 async function getOwner(request: Request, env: Env): Promise<string | null> {
-  const token = request.headers.get("cf-access-jwt-assertion");
-  if (!token || !env.ACCESS_TEAM_DOMAIN || !env.ACCESS_AUD) return null;
-  const issuer = `https://${env.ACCESS_TEAM_DOMAIN.replace(/^https?:\\/\\//, "").replace(/\\/$/, "")}`;
+  const authorization = request.headers.get("authorization") || "";
+  const token = authorization.startsWith("Bearer ") ? authorization.slice(7) : "";
+  const projectId = env.FIREBASE_PROJECT_ID?.trim();
+  if (!token || !projectId) return null;
+  const issuer = `https://securetoken.google.com/${projectId}`;
   try {
     if (!jwks || jwksIssuer !== issuer) {
-      jwks = createRemoteJWKSet(new URL(`${issuer}/cdn-cgi/access/certs`));
+      jwks = createRemoteJWKSet(new URL("https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com"));
       jwksIssuer = issuer;
     }
-    const verified = await jwtVerify(token, jwks, { issuer, audience: env.ACCESS_AUD });
+    const verified = await jwtVerify(token, jwks, { issuer, audience: projectId });
     const email = verified.payload.email;
     return typeof email === "string" ? email.toLowerCase() : null;
   } catch {
@@ -52,7 +53,7 @@ export default {
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
 
     const owner = await getOwner(request, env);
-    if (!owner) return json({ error: "unauthorized", message: "Cloudflare Access session required." }, 401);
+    if (!owner) return json({ error: "unauthorized", message: "Firebase sign-in required. Send a Firebase ID token in the Authorization: Bearer header." }, 401);
 
     if (url.pathname === "/api/health" && request.method === "GET") {
       try {
