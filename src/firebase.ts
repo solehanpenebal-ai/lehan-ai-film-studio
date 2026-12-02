@@ -1,8 +1,9 @@
 import { initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
+import { getFirestore } from "firebase/firestore";
 
 // Firebase Web SDK configuration. These identifiers are public client settings;
-// access control is enforced by Firebase Authentication and the Cloudflare Worker.
+// access control is enforced by Firebase Authentication and Firestore Security Rules.
 const firebaseConfig = {
   apiKey: "AIzaSyDY_dEr5PRUSk40aQRcnCAQRlW9333dd54",
   authDomain: "lehan-studio-v2.firebaseapp.com",
@@ -14,5 +15,6 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
+export const db = getFirestore(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: "select_account" });
