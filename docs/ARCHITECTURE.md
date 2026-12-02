@@ -50,4 +50,4 @@ Lehan Studio is a film-production workspace, not a general-purpose video editor.
 - Keep audit records for master revisions and destructive actions.
 
 ## Current status
-This repository contains the initial UI shell and PWA foundation. Persistent database, authentication, asset uploads, and provider integrations are not implemented yet.
+The V2 branch now contains a responsive production workspace UI with local browser persistence for the initial project and master character metadata, project creation, library search, Episode 2 continuity rules, and JSON export. The new PUTRI TUJUH continuity baseline is documented in `docs/PUTRI_TUJUH_CONTINUITY.md`. Cloudflare D1/R2 persistence, authentication, image/audio uploads, full Episode 2 storyline import, prompt generation, render jobs, and provider integrations remain to be implemented and tested.
