@@ -1,6 +1,6 @@
 # Lehan Studio V2
 
-Mobile-first AI film production workspace built with React, TypeScript, Vite, and Cloudflare Workers.
+Mobile-first AI film production workspace built with React, TypeScript, Vite, and Firebase.
 
 ## Current application scope
 
@@ -8,7 +8,8 @@ Mobile-first AI film production workspace built with React, TypeScript, Vite, an
 - PUTRI TUJUH project baseline starts at **Episode 2 — Pinangan dari Negeri Seberang**. Episode 1 is excluded from the rebuilt production workspace.
 - Master Library starter records with locked character identity and Episode 2 costume decisions.
 - Storyboard and prompt-production rule panels.
-- Local browser cache plus a Cloudflare Worker API that reads/writes workspace snapshots to D1 when deployed and protected by Cloudflare Access.
+- Firebase Authentication with Google sign-in.
+- Cloud Firestore as the primary persistent workspace database, with browser localStorage as an offline fallback cache.
 - JSON workspace export.
 
 ## Local development
@@ -19,12 +20,14 @@ Mobile-first AI film production workspace built with React, TypeScript, Vite, an
 - `npm run typecheck`
 - `npm run build`
 
-## Cloud persistence and deployment
+## Firebase setup and deployment
 
-The D1 persistence code is present, but it is **not live until Cloudflare resources are configured and the Worker is deployed**. Follow [Cloudflare setup](docs/CLOUDFLARE_SETUP.md). The app shows local-cache status when the cloud API is unavailable; it must show **CLOUD SYNC · CLOUDFLARE D1** after successful cloud read/write.
+The application now reads and writes workspace data directly to Firebase Firestore. Cloudflare D1 is no longer used for workspace persistence. Follow [Firebase setup](docs/FIREBASE_SETUP.md), create the Firestore database in Jakarta, enable Google Authentication, and publish `firestore.rules`.
+
+The current Cloudflare Worker configuration is only for static app hosting. Alternatively, `firebase.json` is configured for Firebase Hosting.
 
 ## Remaining implementation
 
-R2 binary asset uploads, complete Episode 2 20-clip storyline entry, editable clip/shot CRUD, prompt versioning and validation UI, render-job management, and verified generation-provider integrations remain future milestones.
+Complete Episode 2 20-clip storyline entry, editable clip/shot CRUD, prompt versioning and validation UI, render-job management, image/audio/video asset uploads, and verified generation-provider integrations remain future milestones.
 
 See [architecture](docs/ARCHITECTURE.md) and [PUTRI TUJUH continuity rules](docs/PUTRI_TUJUH_CONTINUITY.md).
