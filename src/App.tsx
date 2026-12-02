@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
+import { auth, googleProvider } from "./firebase";
+import { onAuthStateChanged, signInWithRedirect, getRedirectResult, signOut, type User } from "firebase/auth";
 import { AudioLines, BookOpen, Boxes, Check, ChevronRight, Clapperboard, Film, FolderKanban, Gauge, Library, Menu, Plus, Search, Settings2, ShieldCheck, Sparkles, WandSparkles, X, Lock, FileJson, CircleAlert } from "lucide-react";
 
 type Page = "overview" | "projects" | "library" | "story" | "prompts" | "production" | "audio" | "settings";
@@ -38,6 +40,16 @@ function readWorkspace(): {projects:Project[];assets:Asset[]} {
  return { projects:[initialProject], assets:initialAssets };
 }
 export default function App() {
+ const [user,setUser] = useState<User|null>(null);
+ const [authLoading,setAuthLoading] = useState(true);
+ const [authError,setAuthError] = useState("");
+ useEffect(() => {
+  const unsubscribe = onAuthStateChanged(auth, nextUser => { setUser(nextUser); setAuthLoading(false); });
+  getRedirectResult(auth).catch(() => setAuthError("Login Google belum berhasil. Silakan coba lagi."));
+  return unsubscribe;
+ }, []);
+ const loginWithGoogle = async () => { setAuthError(""); try { await signInWithRedirect(auth, googleProvider); } catch { setAuthError("Tidak dapat membuka login Google. Periksa koneksi dan domain aplikasi."); } };
+ const logout = async () => { await signOut(auth); };
  const [workspace,setWorkspace] = useState(readWorkspace);
  const [page,setPage] = useState<Page>("overview");
  const [menu,setMenu] = useState(false);
@@ -49,10 +61,12 @@ export default function App() {
  const [storageStatus,setStorageStatus] = useState("Memeriksa penyimpanan…");
  const [cloudConnected,setCloudConnected] = useState(false);
  useEffect(() => {
+  if (!user) { setCloudConnected(false); setStorageStatus("LOGIN DIPERLUKAN"); return; }
   let active = true;
   (async () => {
    try {
-    const response = await fetch("/api/workspace", { credentials: "include" });
+    const token = await user.getIdToken();
+    const response = await fetch("/api/workspace", { headers: { Authorization: `Bearer ${token}` } });
     if (!response.ok) throw new Error("Cloud storage belum tersedia");
     const data = await response.json() as { workspace: typeof workspace | null };
     if (!active) return;
@@ -61,11 +75,11 @@ export default function App() {
      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data.workspace)); } catch {}
     } else {
      const cached = readWorkspace();
-     const saved = await fetch("/api/workspace", { method:"PUT", credentials:"include", headers:{"content-type":"application/json"}, body:JSON.stringify({workspace:cached}) });
+     const saved = await fetch("/api/workspace", { method:"PUT", headers:{"content-type":"application/json", Authorization:`Bearer ${token}`}, body:JSON.stringify({workspace:cached}) });
      if (!saved.ok) throw new Error("Gagal membuat workspace cloud");
      if (active) setWorkspace(cached);
     }
-    if (active) { setCloudConnected(true); setStorageStatus("CLOUD SYNC · CLOUDFLARE D1"); }
+    if (active) { setCloudConnected(true); setStorageStatus("CLOUD SYNC · FIREBASE + D1"); }
    } catch {
     if (!active) return;
     setCloudConnected(false);
@@ -73,12 +87,14 @@ export default function App() {
    }
   })();
   return () => { active = false; };
- }, []);
+ }, [user]);
  const save = async (next: typeof workspace) => {
   setWorkspace(next);
   try { localStorage.setItem(STORAGE_KEY,JSON.stringify(next)); } catch {}
   try {
-   const response = await fetch("/api/workspace", { method:"PUT", credentials:"include", headers:{"content-type":"application/json"}, body:JSON.stringify({workspace:next}) });
+   const token = await auth.currentUser?.getIdToken();
+   if (!token) throw new Error("Login Google diperlukan");
+   const response = await fetch("/api/workspace", { method:"PUT", headers:{"content-type":"application/json", Authorization:`Bearer ${token}`}, body:JSON.stringify({workspace:next}) });
    if (!response.ok) throw new Error("Cloud save failed");
    setCloudConnected(true);
    setStorageStatus("CLOUD SYNC · CLOUDFLARE D1");
@@ -100,6 +116,8 @@ export default function App() {
   const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="lehan-studio-workspace.json";a.click();URL.revokeObjectURL(url);
  };
  const filteredAssets=workspace.assets.filter(a=>(a.name+" "+a.role+" "+a.costume).toLowerCase().includes(query.toLowerCase()));
+ if (authLoading) return <div style={{minHeight:"100vh",display:"grid",placeItems:"center",background:"#0b0d12",color:"#e8eaf0"}}>Memeriksa sesi Google…</div>;
+ if (!user) return <div style={{minHeight:"100vh",display:"grid",placeItems:"center",padding:24,background:"radial-gradient(circle at 50% 20%,#25213c,#0b0d12 55%)",color:"#f4f3fa",fontFamily:"Inter,system-ui,sans-serif"}}><section style={{width:"min(100%,420px)",padding:30,border:"1px solid #343344",borderRadius:22,background:"#151620",boxShadow:"0 24px 80px #0008"}}><div style={{fontSize:12,letterSpacing:2,color:"#b9a4ff",fontWeight:700}}>LEHAN AI FILM STUDIO</div><h1 style={{fontSize:30,margin:"14px 0 8px"}}>Selamat datang</h1><p style={{color:"#a9a8b8",lineHeight:1.6}}>Masuk dengan akun Google untuk membuka workspace dan menyinkronkan data produksi Anda.</p><button onClick={loginWithGoogle} style={{width:"100%",marginTop:20,padding:14,border:0,borderRadius:12,background:"#f4f2fb",color:"#171520",fontWeight:700,fontSize:15}}>Lanjutkan dengan Google</button>{authError&&<p style={{color:"#ff9c9c",fontSize:13}}>{authError}</p>}<p style={{fontSize:12,color:"#777789",marginTop:18}}>Akses workspace dilindungi Firebase Authentication.</p></section></div>;
  return <div className="app-shell">
   <aside className={`sidebar ${menu?"sidebar-open":""}`}>
    <div className="brand"><div className="brand-mark"><Film size={21}/></div><div><strong>LEHAN<span> STUDIO</span></strong><small>AI FILM PRODUCTION</small></div><button className="icon-button mobile-close" onClick={()=>setMenu(false)}><X size={19}/></button></div>
@@ -109,7 +127,7 @@ export default function App() {
   </aside>
   {menu&&<button className="scrim" onClick={()=>setMenu(false)} aria-label="Tutup menu"/>}
   <main className="main-area">
-   <header className="topbar"><button className="icon-button mobile-menu" onClick={()=>setMenu(true)}><Menu size={21}/></button><div className="breadcrumbs">Workspace <span>/</span> <b>{pageText[page][0]}</b></div><div className="top-actions"><button className="search-button" onClick={()=>go("library")}><Search size={17}/><span>Search library</span></button><div className="avatar">LP</div></div></header>
+   <header className="topbar"><button className="icon-button mobile-menu" onClick={()=>setMenu(true)}><Menu size={21}/></button><div className="breadcrumbs">Workspace <span>/</span> <b>{pageText[page][0]}</b></div><div className="top-actions"><button className="search-button" onClick={()=>go("library")}><Search size={17}/><span>Search library</span></button><button className="avatar" title={user.email || "Google account"} onClick={logout} style={{border:0,cursor:"pointer"}}>{(user.displayName||user.email||"LP").slice(0,2).toUpperCase()}</button></div></header>
    <section className="page-content">
     <div className="page-heading"><div><div className="eyebrow"><Sparkles size={14}/> AI FILM PRODUCTION WORKSPACE</div><h1>{pageText[page][0]}</h1><p>{pageText[page][1]}</p></div><button className="primary-button" onClick={()=>{setNewTitle("PUTRI TUJUH");setShowCreate(true)}}><Plus size={17}/> New project</button></div>
     {page==="overview"&&<><div className="welcome-banner"><div className="welcome-copy"><span className="status-pill"><span/> FOUNDATION V2 · LOCAL WORKSPACE</span><h2>Your film production,<br/>organized in one studio.</h2><p>Workspace produksi film dengan pengelolaan cerita, referensi karakter, prompt, dan konsistensi visual.</p><button className="banner-button" onClick={()=>go("projects")}>Open film project <span>→</span></button></div><div className="banner-art"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="art-core"><Clapperboard size={48}/></div><div className="art-chip chip-a"><Sparkles size={15}/></div><div className="art-chip chip-b"><Film size={16}/></div><div className="art-chip chip-c"><AudioLines size={16}/></div></div></div>
@@ -123,7 +141,7 @@ export default function App() {
     {page==="prompts"&&<section className="panel"><div className="panel-heading"><div><h3>Prompt Studio · Episode 2</h3><p>Generator prompt mengikuti master reference dan aturan kontinuitas.</p></div><span className="todo">VALIDATION REQUIRED</span></div><div className="prompt-rules">{["Visual prompt lengkap dan photorealistic 16:9","Camera movement dan komposisi shot","Metode Ingredient atau Frame-to-frame disebutkan","Referensi karakter dan kostum harus disetujui","Dialog hanya jika diperlukan · Melayu Pesisir klasik","Sound effects, ambience, musik, mixing, transisi","Tidak menyertakan audio narator pada Google Flow"].map((s,i)=><div key={s}><span>{String(i+1).padStart(2,"0")}</span><p>{s}</p><Check size={16}/></div>)}</div><div className="policy-note"><CircleAlert size={17}/><div><b>Prompt belum dapat dibuat sebelum sumber storyline dan gambar master terpasang.</b><p>Ini mencegah prompt salah karakter, salah kostum, atau menyimpang dari alur resmi.</p></div></div></section>}
     {page==="production"&&<section className="panel module-placeholder"><div className="empty-icon"><Film size={25}/></div><h2>Production Hub</h2><p>Panel antrean render, hasil video, review, dan versi akan diaktifkan setelah koneksi penyimpanan dan provider render disiapkan.</p><span className="muted-tag">PRODUCTION PIPELINE · NOT CONNECTED</span></section>}
     {page==="audio"&&<section className="panel"><div className="panel-heading"><div><h3>Audio production rules</h3><p>Pengelolaan audio terpisah dari generasi visual.</p></div><AudioLines size={20}/></div><div className="prompt-rules">{["Narasi Bahasa Indonesia baku dengan nuansa Melayu Riau · ditambahkan di CapCut","Dialog karakter Bahasa Melayu klasik / Melayu Pesisir","Voice mapping mengikuti Master Character Sheet","Ambience dan efek aksi dapat dimasukkan ke prompt Flow","Musik latar, level mixing, dan transisi diperiksa per klip"].map((s,i)=><div key={s}><span>{String(i+1).padStart(2,"0")}</span><p>{s}</p><Check size={16}/></div>)}</div></section>}
-    {page==="settings"&&<section className="panel"><div className="panel-heading"><div><h3>Workspace & backup</h3><p>Versi awal menyimpan data proyek pada browser perangkat ini.</p></div><Settings2 size={20}/></div><div className="settings-row"><div><b>Export workspace JSON</b><small>Unduh proyek dan master asset metadata untuk backup.</small></div><button className="outline-button" onClick={exportData}><FileJson size={15}/> Export JSON</button></div><div className="settings-row"><div><b>Storage status</b><small>{storageStatus}. Data cloud memerlukan Cloudflare Worker, D1, dan Access aktif.</small></div><span className="todo">{cloudConnected?"CLOUD SYNC":"LOCAL CACHE"}</span></div><div className="policy-note"><CircleAlert size={17}/><div><b>Catatan keamanan dan persistensi</b><p>Jangan masukkan API key atau kata sandi ke data lokal. Sinkronisasi lintas perangkat memerlukan backend dan autentikasi.</p></div></div></section>}
+    {page==="settings"&&<section className="panel"><div className="panel-heading"><div><h3>Workspace & backup</h3><p>Versi awal menyimpan data proyek pada browser perangkat ini.</p></div><Settings2 size={20}/></div><div className="settings-row"><div><b>Export workspace JSON</b><small>Unduh proyek dan master asset metadata untuk backup.</small></div><button className="outline-button" onClick={exportData}><FileJson size={15}/> Export JSON</button></div><div className="settings-row"><div><b>Storage status</b><small>{storageStatus}. Data cloud memerlukan Cloudflare Worker dan D1 aktif. Login menggunakan Google melalui Firebase.</small></div><span className="todo">{cloudConnected?"CLOUD SYNC":"LOCAL CACHE"}</span></div><div className="policy-note"><CircleAlert size={17}/><div><b>Catatan keamanan dan persistensi</b><p>Jangan masukkan API key atau kata sandi ke data lokal. Sinkronisasi lintas perangkat memerlukan backend dan autentikasi.</p></div></div></section>}
     <footer className="app-footer"><span>LEHAN STUDIO V2.0 · FOUNDATION BUILD</span><span>Mobile-first film production workspace</span></footer>
    </section>
   </main>
