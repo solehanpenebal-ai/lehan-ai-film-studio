@@ -22,9 +22,11 @@ Mobile-first AI film production workspace built with React, TypeScript, Vite, an
 
 ## Firebase setup and deployment
 
-The application now reads and writes workspace data directly to Firebase Firestore. Cloudflare D1 is no longer used for workspace persistence. Follow [Firebase setup](docs/FIREBASE_SETUP.md), create the Firestore database in Jakarta, enable Google Authentication, and publish `firestore.rules`.
+The application reads and writes workspace data directly to Firebase Firestore. Cloudflare D1 is not used by this branch for workspace persistence. Follow [Firebase setup](docs/FIREBASE_SETUP.md), select the Firebase project configured in `src/firebase.ts`, enable Google Authentication, create Firestore in the region you choose, and publish `firestore.rules`.
 
-The current Cloudflare Worker configuration is only for static app hosting. Alternatively, `firebase.json` is configured for Firebase Hosting.
+The Cloudflare Worker is only the static app host. In Cloudflare Workers Builds, select branch `rebuild/v2-foundation`, leave Root directory blank (repository root), set Build command to `npm run build`, and Deploy command to `npx wrangler deploy`. The repository does not contain a `worker/` subdirectory; using that as Root directory causes `Failed: root directory not found`.
+
+Alternatively, `firebase.json` is configured for Firebase Hosting.
 
 ## Remaining implementation
 
