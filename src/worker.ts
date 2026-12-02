@@ -1,3 +1,5 @@
+import { createRemoteJWKSet, jwtVerify } from "jose";
+
 interface D1Statement {
   bind(...values: unknown[]): D1Statement;
   first<T>(): Promise<T | null>;
@@ -9,6 +11,8 @@ interface D1Database {
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
   DB: D1Database;
+  ACCESS_TEAM_DOMAIN: string;
+  ACCESS_AUD: string;
 }
 
 type WorkspacePayload = {
@@ -33,7 +37,7 @@ export default {
     const url = new URL(request.url);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
 
-    const owner = getOwner(request);
+    const owner = await getOwner(request, env);
     if (!owner) return json({ error: "unauthorized", message: "Cloudflare Access session required." }, 401);
 
     if (url.pathname === "/api/health" && request.method === "GET") {
