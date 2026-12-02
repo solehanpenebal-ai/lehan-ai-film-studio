@@ -1,15 +1,16 @@
 # Cloudflare deployment — Lehan Studio V2
 
-This application uses a Cloudflare Worker + D1 for durable workspace persistence. It is not live until the steps below are completed in the owner's Cloudflare account.
+This application uses a Cloudflare Worker + D1 for durable workspace persistence and Firebase Authentication for user sign-in. It is not live until Firebase is configured, the D1 migration is applied, and the Worker is deployed.
 
-## 1. Create the D1 database
-1. Open Cloudflare Dashboard → Workers & Pages → D1 SQL Database.
-2. Create a database named `lehan-studio`.
-3. Copy its database ID into `wrangler.toml`, replacing `REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID`.
+## 1. Firebase Authentication
+1. Create a dedicated Firebase project for Lehan Studio V2.
+2. In Firebase Console → Authentication → Sign-in method, enable the sign-in provider selected for the app (initially Email/Password).
+3. Register a Web App in Project settings and copy its Firebase web configuration into the app's Vite environment variables. Never commit private service-account keys.
+4. Copy the Firebase Project ID (not the web API key) into `FIREBASE_PROJECT_ID` in `wrangler.toml`.
+5. The frontend must sign in with Firebase and send the Firebase ID token as `Authorization: Bearer <ID_TOKEN>` on every `/api/*` request.
 
-## 2. Protect the application with Cloudflare Access
-Create a Cloudflare Zero Trust Access application for the deployed hostname. Require the owner's identity. Protect both the website and `/api/*`.
-The Worker reads `Cf-Access-Authenticated-User-Email`; this is only trusted when Cloudflare Access is enabled for this hostname. Do not expose the API publicly without Access.
+## 2. D1 database
+The dedicated D1 database is named `lehan-studio`. Its ID is configured in `wrangler.toml`. Do not point this Worker at the legacy app's database.
 
 ## 3. Install and migrate
 Run from the repository root:
@@ -19,21 +20,22 @@ npx wrangler d1 migrations apply lehan-studio --remote
 ```
 
 ## 4. Build and deploy
+Run from the repository root (not from the legacy `worker/` directory):
 ```bash
 npm run build
 npx wrangler deploy
 ```
-Use the Worker URL or attach the desired custom domain in Cloudflare.
+The Worker name is `lehan-studio`; with `workers_dev = true`, its expected address is `https://lehan-studio.<account-subdomain>.workers.dev` after a successful deployment.
 
-## 5. Verify persistence
-1. Sign in through the Cloudflare Access login.
-2. Open `https://YOUR_HOSTNAME/api/health` and confirm `{"ok":true,"storage":"cloudflare-d1"}`.
-3. Open the app and create/edit project data.
-4. Confirm `/api/workspace` returns the saved workspace.
-5. Refresh the page or open the same app on another device; the same Access identity should see the same workspace.
+## 5. Verify authentication and persistence
+1. Sign in to the app using Firebase Authentication.
+2. Confirm the frontend sends a current Firebase ID token in the Authorization header.
+3. Open `/api/health`; unauthenticated requests should return 401, authenticated requests should return the D1 health response.
+4. Create or edit workspace data, confirm the API reports a successful save, refresh, and confirm the same Firebase identity reads the saved workspace.
 
 ## Security and scope
-- Access identity scopes each snapshot by email address.
-- Do not store API keys or provider credentials in the workspace JSON.
-- The current API persists the workspace snapshot (projects and master asset metadata) in D1, scoped to the verified Access email identity. Binary image/audio/video uploads require a separate R2 bucket and signed upload endpoints; those are not included in this milestone.
-- Cloudflare D1 is durable remote storage. Browser localStorage remains a temporary offline cache/fallback only.
+- The Worker verifies Firebase ID tokens using Google's Secure Token public signing keys, checking issuer and audience against `FIREBASE_PROJECT_ID`.
+- D1 snapshots are scoped by the verified Firebase email address.
+- Never store Firebase service-account private keys or other provider secrets in browser code or workspace JSON.
+- The current API persists workspace JSON (projects and master asset metadata). Binary image/audio/video uploads require a separate R2 bucket and signed upload endpoints; these are not included in this milestone.
+- Browser localStorage is an offline cache only, not proof of cloud persistence.
