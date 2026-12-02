@@ -26,10 +26,24 @@ const json = (data: unknown, status = 200) =>
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
   });
 
-function getOwner(request: Request): string | null {
-  // Protect the application and /api/* route with Cloudflare Access.
-  // This header is trustworthy only when Access is enabled for the Worker hostname.
-  return request.headers.get("cf-access-authenticated-user-email");
+let jwks: ReturnType<typeof createRemoteJWKSet> | undefined;
+let jwksIssuer = "";
+
+async function getOwner(request: Request, env: Env): Promise<string | null> {
+  const token = request.headers.get("cf-access-jwt-assertion");
+  if (!token || !env.ACCESS_TEAM_DOMAIN || !env.ACCESS_AUD) return null;
+  const issuer = `https://${env.ACCESS_TEAM_DOMAIN.replace(/^https?:\\/\\//, "").replace(/\\/$/, "")}`;
+  try {
+    if (!jwks || jwksIssuer !== issuer) {
+      jwks = createRemoteJWKSet(new URL(`${issuer}/cdn-cgi/access/certs`));
+      jwksIssuer = issuer;
+    }
+    const verified = await jwtVerify(token, jwks, { issuer, audience: env.ACCESS_AUD });
+    const email = verified.payload.email;
+    return typeof email === "string" ? email.toLowerCase() : null;
+  } catch {
+    return null;
+  }
 }
 
 export default {
