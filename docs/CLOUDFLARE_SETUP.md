@@ -35,5 +35,5 @@ Use the Worker URL or attach the desired custom domain in Cloudflare.
 ## Security and scope
 - Access identity scopes each snapshot by email address.
 - Do not store API keys or provider credentials in the workspace JSON.
-- The current API persists the workspace snapshot (projects and master asset metadata). Binary image/audio/video uploads require a separate R2 bucket and signed upload endpoints; those are not included in this milestone.
+- The current API persists the workspace snapshot (projects and master asset metadata) in D1, scoped to the verified Access email identity. Binary image/audio/video uploads require a separate R2 bucket and signed upload endpoints; those are not included in this milestone.
 - Cloudflare D1 is durable remote storage. Browser localStorage remains a temporary offline cache/fallback only.
