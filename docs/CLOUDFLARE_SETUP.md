@@ -5,16 +5,9 @@ The app uses Firebase Authentication (Google sign-in) and a Cloudflare Worker + 
 ## 1. Firebase Authentication
 1. Use the Firebase project Lehan Studio V2 (lehan-studio-v2).
 2. In Firebase Console → Authentication → Sign-in method, enable Google and save the support email.
-3. In Firebase Console → Authentication → Settings → Authorized domains, add the exact app hostname used by the deployed app (for example, the Worker hostname). Do not add a URL path or protocol.
-4. In Project settings → General → Your apps, copy the Web App configuration values into the Cloudflare build environment as:
-   - VITE_FIREBASE_API_KEY
-   - VITE_FIREBASE_AUTH_DOMAIN
-   - VITE_FIREBASE_PROJECT_ID
-   - VITE_FIREBASE_STORAGE_BUCKET
-   - VITE_FIREBASE_MESSAGING_SENDER_ID
-   - VITE_FIREBASE_APP_ID
-5. These are Firebase Web SDK configuration values. Never add Firebase service-account JSON, private keys, or passwords to Vite variables or the repository.
-6. The frontend signs in with Google and sends the Firebase ID token as Authorization: Bearer <ID_TOKEN> on every /api/* request.
+3. The Firebase Web SDK client configuration supplied for this project is connected in `src/firebase.ts`. These values are public client identifiers; do not put service-account JSON, private keys, or passwords in the frontend.
+4. In Firebase Console → Authentication → Settings → Authorized domains, add the exact deployed app hostname (no protocol or URL path). For the configured Worker name and account subdomain, this is expected to be `lehan-studio.solehanpenebal.workers.dev`; confirm the final hostname in Cloudflare after deployment before adding it.
+5. The frontend signs in with Google and sends the Firebase ID token as Authorization: Bearer <ID_TOKEN> on every /api/* request.
 
 ## 2. D1 database
 The D1 database is named lehan-studio. Confirm that its ID in wrangler.toml belongs to the intended Cloudflare account before migrating. Do not point this Worker at a legacy app database.
