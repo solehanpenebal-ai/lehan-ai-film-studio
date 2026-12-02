@@ -1,16 +1,20 @@
 import { initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
 
-// Firebase Web SDK configuration. Web API keys identify the project; access is
-// protected by Firebase Authentication and the Worker verifies Firebase ID tokens.
+// Public Firebase Web SDK settings are supplied as Vite build-time variables.
+// Never put service-account credentials or private keys in this file.
 const firebaseConfig = {
-  apiKey: "AIzaSyD5YPRUSK4QaQRnCAQRLW9333dd54",
-  authDomain: "lehan-studio-v2.firebaseapp.com",
-  projectId: "lehan-studio-v2",
-  storageBucket: "lehan-studio-v2.firebasestorage.app",
-  messagingSenderId: "1018444936417",
-  appId: "1:1018444936417:web:33d81049d20055fe0e73a0"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "lehan-studio-v2.firebaseapp.com",
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "lehan-studio-v2",
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "lehan-studio-v2.firebasestorage.app",
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "1018444936417",
+  appId: import.meta.env.VITE_FIREBASE_APP_ID
 };
+
+if (!firebaseConfig.apiKey || !firebaseConfig.appId) {
+  console.warn("Firebase web configuration is incomplete. Set the VITE_FIREBASE_* build variables.");
+}
 
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
