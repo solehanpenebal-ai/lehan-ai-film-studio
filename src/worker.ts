@@ -1,5 +1,13 @@
-export interface Env {
-  ASSETS: Fetcher;
+interface D1Statement {
+  bind(...values: unknown[]): D1Statement;
+  first<T>(): Promise<T | null>;
+  run(): Promise<unknown>;
+}
+interface D1Database {
+  prepare(query: string): D1Statement;
+}
+interface Env {
+  ASSETS: { fetch(request: Request): Promise<Response> };
   DB: D1Database;
 }
 
@@ -79,4 +87,4 @@ export default {
 
     return json({ error: "not_found" }, 404);
   }
-} satisfies ExportedHandler<Env>;
+};
