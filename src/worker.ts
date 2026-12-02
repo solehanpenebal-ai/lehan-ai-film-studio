@@ -1,0 +1,82 @@
+export interface Env {
+  ASSETS: Fetcher;
+  DB: D1Database;
+}
+
+type WorkspacePayload = {
+  projects: unknown[];
+  assets: unknown[];
+};
+
+const json = (data: unknown, status = 200) =>
+  new Response(JSON.stringify(data), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
+  });
+
+function getOwner(request: Request): string | null {
+  // Protect the application and /api/* route with Cloudflare Access.
+  // This header is trustworthy only when Access is enabled for the Worker hostname.
+  return request.headers.get("cf-access-authenticated-user-email");
+}
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url);
+    if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
+
+    const owner = getOwner(request);
+    if (!owner) return json({ error: "unauthorized", message: "Cloudflare Access session required." }, 401);
+
+    if (url.pathname === "/api/health" && request.method === "GET") {
+      try {
+        const result = await env.DB.prepare("SELECT 1 AS ok").first<{ ok: number }>();
+        return json({ ok: result?.ok === 1, storage: "cloudflare-d1" });
+      } catch {
+        return json({ ok: false, storage: "cloudflare-d1", error: "database_unavailable" }, 503);
+      }
+    }
+
+    if (url.pathname === "/api/workspace" && request.method === "GET") {
+      try {
+        const row = await env.DB.prepare(
+          "SELECT data_json, updated_at FROM workspace_snapshots WHERE owner_email = ?"
+        ).bind(owner).first<{ data_json: string; updated_at: string }>();
+        if (!row) return json({ workspace: null, updatedAt: null, storage: "cloudflare-d1" });
+        return json({ workspace: JSON.parse(row.data_json), updatedAt: row.updated_at, storage: "cloudflare-d1" });
+      } catch {
+        return json({ error: "read_failed", message: "Could not read workspace from D1." }, 500);
+      }
+    }
+
+    if (url.pathname === "/api/workspace" && request.method === "PUT") {
+      let payload: { workspace?: WorkspacePayload };
+      try { payload = await request.json() as { workspace?: WorkspacePayload }; }
+      catch { return json({ error: "invalid_json" }, 400); }
+
+      const workspace = payload.workspace;
+      if (!workspace || !Array.isArray(workspace.projects) || !Array.isArray(workspace.assets)) {
+        return json({ error: "invalid_workspace", message: "Expected projects[] and assets[] arrays." }, 422);
+      }
+      if (JSON.stringify(workspace).length > 2_000_000) {
+        return json({ error: "payload_too_large", message: "Workspace JSON limit is 2 MB." }, 413);
+      }
+
+      const now = new Date().toISOString();
+      try {
+        await env.DB.prepare(`
+          INSERT INTO workspace_snapshots (owner_email, data_json, updated_at)
+          VALUES (?, ?, ?)
+          ON CONFLICT(owner_email) DO UPDATE SET
+            data_json = excluded.data_json,
+            updated_at = excluded.updated_at
+        `).bind(owner, JSON.stringify(workspace), now).run();
+        return json({ saved: true, updatedAt: now, storage: "cloudflare-d1" });
+      } catch {
+        return json({ error: "write_failed", message: "Could not save workspace to D1." }, 500);
+      }
+    }
+
+    return json({ error: "not_found" }, 404);
+  }
+} satisfies ExportedHandler<Env>;
