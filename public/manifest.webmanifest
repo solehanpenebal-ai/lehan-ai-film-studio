@@ -1,0 +1,11 @@
+{
+  "name": "Lehan Studio — AI Film Production",
+  "short_name": "Lehan Studio",
+  "description": "AI-powered film production workspace",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101114",
+  "theme_color": "#101114",
+  "orientation": "any",
+  "icons": []
+}
