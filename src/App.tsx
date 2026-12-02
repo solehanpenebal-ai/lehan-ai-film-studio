@@ -1,6 +1,6 @@
 import { useState } from "react";
 import {
-  AudioLines, BookOpen, Boxes, Clapperboard, CloudUpload, Film,
+  AudioLines, BookOpen, Boxes, Clapperboard, Film,
   FolderKanban, Gauge, Library, Menu, Plus, Search, Settings2,
   ShieldCheck, Sparkles, WandSparkles, X
 } from "lucide-react";
